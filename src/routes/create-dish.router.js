@@ -1,0 +1,142 @@
+import express from 'express';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+
+import * as board from '../board.js';
+import { UPLOADS_FOLDER_NAME } from '../load_data.js';
+import {
+    editUpload,
+    isValidPrice,
+    PENDING_UPLOADS_FOLDER_NAME,
+    getDishFormFields,
+    removePendingUpload,
+    renderConfirmation
+} from './route-helpers.js';
+
+const router = express.Router();
+
+router.get('/new_dish', (req, res) => {
+    res.render('new_dish', { showNewDish: false });
+});
+
+router.post('/new_dish', editUpload.single('newdishImage'), async (req, res) => {
+    const stagedImage = req.file?.filename || (typeof req.body.stagedImage === 'string' ? req.body.stagedImage : '');
+    const errorPage = async (status, errorMessage) => {
+        await removePendingUpload(stagedImage);
+        return res.status(status).render('error', {
+            errorMessage,
+            returnFormUrl: '/new_dish',
+            returnFormFields: getDishFormFields(req.body)
+        });
+    };
+    const name = typeof req.body.newdishName === 'string' ? req.body.newdishName.trim() : '';
+    const description = typeof req.body.newdishDescription === 'string'
+        ? req.body.newdishDescription.trim()
+        : '';
+    const numberPrice = isValidPrice(req.body.newdishPrice) ? Number(req.body.newdishPrice) : NaN;
+
+    if (req.body.confirmed === 'no') {
+        await removePendingUpload(stagedImage);
+        return res.render('new_dish', {
+            dish: {
+                name: req.body.newdishName,
+                healingProperties: req.body.newdishHealingProperties,
+                dishDescription: req.body.newdishDescription,
+                typeOfMeal: req.body.newdishTypeofmeal,
+                chef: req.body.newdishChef,
+                foodCriticReview: req.body.newdishReview,
+                price: req.body.newdishPrice
+            },
+            hasFormValues: true,
+            isBreakfast: req.body.newdishTypeofmeal === 'Desserts',
+            isDrinks: req.body.newdishTypeofmeal === 'Drinks',
+            isMainCourse: req.body.newdishTypeofmeal === 'Main Courses',
+            isSideDish: req.body.newdishTypeofmeal === 'Side Dishes',
+            isTonio: req.body.newdishChef === 'Tonio Trussardi',
+            isJoestar: req.body.newdishChef === 'Joestar Giovanna',
+            isBruno: req.body.newdishChef === 'Bruno Bucciarati',
+            isGioGio: req.body.newdishChef === 'Gio-Gio Gourmand',
+            isBrando: req.body.newdishChef === "Brando d'Abruzzo",
+            isCiocolata: req.body.newdishChef === 'Ciocolata Sorbett'
+        });
+    }
+
+    if (!name) return errorPage(400, 'The dish name cannot be empty.');
+    if (!description) return errorPage(400, 'The dish description cannot be empty.');
+    if (!Number.isFinite(numberPrice) || numberPrice < 0 || numberPrice > 1000) {
+        return errorPage(400, 'The price must be between 0 and 1000, with at most two decimal places.');
+    }
+    if (!req.body.newdishTypeofmeal) return errorPage(400, 'You must choose a type of meal.');
+    if (description.length < 5 || description.length > 30) {
+        return errorPage(400, 'The description must be between 5 and 30 characters.');
+    }
+    if (name[0] !== name[0].toUpperCase()) {
+        return errorPage(400, 'The first letter of the dish name must be uppercase.');
+    }
+    if (!stagedImage) return errorPage(400, 'Please upload an image for the dish.');
+
+    let promotedImage = false;
+    try {
+        const allDishes = await board.getPosts();
+        const dishExists = allDishes.some(dish =>
+            typeof dish.name === 'string' && dish.name.trim().toLowerCase() === name.toLowerCase()
+        );
+        if (dishExists) return errorPage(400, 'A dish with this name already exists.');
+
+        const dish = {
+            name,
+            healingProperties: req.body.newdishHealingProperties,
+            dishDescription: description,
+            typeOfMeal: req.body.newdishTypeofmeal,
+            chef: req.body.newdishChef,
+            foodCriticReview: req.body.newdishReview,
+            price: numberPrice,
+            imageFilename: stagedImage
+        };
+
+        if (req.body.confirmed !== 'yes' || req.file) {
+            return renderConfirmation(res, {
+                title: `Add ${name} to the menu?`,
+                message: 'Save this new dish to the menu?',
+                confirmUrl: '/new_dish',
+                fields: [
+                    ['newdishName', name],
+                    ['newdishHealingProperties', req.body.newdishHealingProperties || ''],
+                    ['newdishDescription', description],
+                    ['newdishTypeofmeal', req.body.newdishTypeofmeal],
+                    ['newdishChef', req.body.newdishChef],
+                    ['newdishReview', req.body.newdishReview || ''],
+                    ['newdishPrice', String(numberPrice)],
+                    ['stagedImage', stagedImage]
+                ]
+            });
+        }
+
+        if (path.basename(stagedImage) !== stagedImage) {
+            return errorPage(400, 'The uploaded image is invalid.');
+        }
+        await fs.access(path.join(PENDING_UPLOADS_FOLDER_NAME, stagedImage));
+        await fs.rename(
+            path.join(PENDING_UPLOADS_FOLDER_NAME, stagedImage),
+            path.join(UPLOADS_FOLDER_NAME, stagedImage)
+        );
+        promotedImage = true;
+
+        const saved = await board.saveDish(dish);
+        if (!saved) {
+            await fs.rm(path.join(UPLOADS_FOLDER_NAME, stagedImage), { force: true });
+            return errorPage(500, 'The dish could not be saved.');
+        }
+
+        return res.redirect(303, '/');
+    } catch (error) {
+        console.error(error);
+        await removePendingUpload(stagedImage);
+        if (promotedImage) {
+            await fs.rm(path.join(UPLOADS_FOLDER_NAME, stagedImage), { force: true });
+        }
+        return errorPage(500, 'Error al guardar el plato.');
+    }
+});
+
+export default router;
