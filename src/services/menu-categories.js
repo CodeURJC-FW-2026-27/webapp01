@@ -1,0 +1,18 @@
+export const MENU_CATEGORIES = [
+    { value: 'Drinks', label: 'Drinks' },
+    { value: 'Starters', label: 'Starters' },
+    { value: 'Main Courses', label: 'Main Courses' },
+    { value: 'Side Dishes', label: 'Side Dishes' },
+    { value: 'Desserts', label: 'Desserts / Breakfast' }
+];
+
+export function getMenuCategories(activeCategory) {
+    return MENU_CATEGORIES.map(({ value, label }) => ({
+        value,
+        label,
+        active: value === activeCategory,
+        url: value === activeCategory
+            ? '/'
+            : `/categoryFilter?category=${encodeURIComponent(value)}`
+    }));
+}

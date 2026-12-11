@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import multer from 'multer';
 
-import { UPLOADS_FOLDER_NAME } from '../load_data.js';
+import { UPLOADS_FOLDER_NAME } from '../services/load_initdata.js';
 
 export const PENDING_UPLOADS_FOLDER_NAME = path.join(UPLOADS_FOLDER_NAME, '.pending');
 await fs.mkdir(PENDING_UPLOADS_FOLDER_NAME, { recursive: true });

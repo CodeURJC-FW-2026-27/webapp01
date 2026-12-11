@@ -62,8 +62,8 @@
       {{/categories}}
 
       <!-- input search modification in order to be able to filter by dishName-->
-      <form class="d-flex" role="search" method="post" action="/index/buscar">
-        <input class="form-control me-2" type="search" name="fragmentoBusqueda" placeholder="Buscar...">
+      <form class="d-flex" role="search" method="GET" action="/nameFilter">
+        <input class="form-control me-2" type="search" name="fragmentoBusqueda" placeholder="Buscar..." value="{{searchTerm}}">
         <button class="btn btn-primary" type="submit">Buscar</button>
       </form>
 
@@ -78,39 +78,10 @@
           </a>
         </div>
       </div>
-      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 menu-list menu-paginated-list">
-         {{#dishes}}
-        <a href="/show_dish?dishId={{_id}}" class="dish-link">
-            <article class="menu-dish">
-              <img src="/image/{{_id}}" alt="{{imageFilename}}" />
-              <div class="menu-dish-details">
-                <div class="menu-dish-heading">
-                  <h3>{{name}}</h3><span>€{{price}}</span>
-                </div>
-                <p>{{dishDescription}}</p>
-              </div>
-            </article>
-          </a>
-          {{/dishes}}
+      <div id="dishes" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 menu-list menu-paginated-list">
+        {{>dishIndex}}
       </div>
-      <nav class="menu-pagination" aria-label="Dish pages">
-        {{#pagination.previous}}
-        <a href="{{url}}" rel="prev">Previous</a>
-        {{/pagination.previous}}
-        <div class="menu-pagination-pages">
-          {{#pagination.pages}}
-            {{#current}}
-            <span aria-current="page">{{number}}</span>
-            {{/current}}
-            {{^current}}
-            <a href="{{url}}">{{number}}</a>
-            {{/current}}
-          {{/pagination.pages}}
-        </div>
-        {{#pagination.next}}
-        <a href="{{url}}" rel="next">Next</a>
-        {{/pagination.next}}
-      </nav>
+      <div id="loadMoreElement"> </div>
     </div> 
   </main>
 

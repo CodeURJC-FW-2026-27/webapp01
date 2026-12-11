@@ -2,7 +2,7 @@ import express from 'express';
 import fs from 'node:fs/promises';
 
 import * as board from '../board.js';
-import { UPLOADS_FOLDER_NAME } from '../load_data.js';
+import { UPLOADS_FOLDER_NAME } from '../services/load_initdata.js';
 import { renderConfirmation } from './route-helpers.js';
 
 const router = express.Router();

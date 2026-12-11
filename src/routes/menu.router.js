@@ -2,79 +2,85 @@ import express from 'express';
 import path from 'node:path';
 
 import * as board from '../board.js';
-import { getMenuCategories, UPLOADS_FOLDER_NAME } from '../load_data.js';
+import { getMenuCategories } from '../services/menu-categories.js';
+import { UPLOADS_FOLDER_NAME } from '../services/load_initdata.js';
 import { PENDING_UPLOADS_FOLDER_NAME } from './route-helpers.js';
 
 const router = express.Router();
 
-router.get('/', async (req, res) => {
-    const { dishes, pagination } = await board.getPaginatedDishes(req.query.page);
+async function renderIndex(res, typefilter) {
+  
+}
 
+router.get('/', async (req, res) =>{
+    const {dishes} = await board.getDishesPage();
     res.render('index', {
         isHome: true,
         dishes,
-        pagination,
+        typefilter: '',
         categories: getMenuCategories()
     });
 });
 
-async function renderFilteredDishes(res, filteredDishes, requestedPage, pageUrl, activeCategory) {
-    const { dishes, pagination } = await board.getPaginatedDishes(requestedPage, filteredDishes, pageUrl);
+router.get('/categoryFilter', async (req, res) => {
+    // Validate the category query parameter
+    if(typeof req.query.category !== 'string' || req.query.category.trim() === ''){
+        return res.status(400).render('error', {
+            errorMessage: 'Category filter is missing or invalid.'
+        });
+    }
+
+    const category = req.query.category;
+    const {dishes} = await board.getDishesPage(category);
 
     res.render('index', {
+        isHome: true,
         dishes,
-        pagination,
-        categories: getMenuCategories(activeCategory)
+        typefilter: 'categoryFilter',
+        categories: getMenuCategories(category),
     });
-}
-
-async function renderSearchResults(res, searchTerm, requestedPage) {
-    const filteredDishes = await board.getElementsByName(searchTerm);
-    const pageUrl = page => `/index/buscar?fragmentoBusqueda=${encodeURIComponent(searchTerm)}&page=${page}#menu`;
-    await renderFilteredDishes(res, filteredDishes, requestedPage, pageUrl);
-}
-
-router.get('/index', async (req, res) => {
-    const category = typeof req.query.category === 'string' ? req.query.category : '';
-    const filteredDishes = await board.getElementsByCategory(category);
-    const pageUrl = page => `/index?category=${encodeURIComponent(category)}&page=${page}#menu`;
-    await renderFilteredDishes(res, filteredDishes, req.query.page, pageUrl, category);
 });
 
-router.post('/index/buscar', async (req, res) => {
+//JAVI CREO QUE ESTO NO SE UTILIZA PARA NADA SI ES ASI BORRARLO
+router.post('/nameFilter', async (req, res) => {
+    // Validate the search term from the request body
     const searchTerm = typeof req.body.fragmentoBusqueda === 'string'
         ? req.body.fragmentoBusqueda
         : '';
 
-    if (searchTerm.trim() === '') {
-        const { dishes, pagination } = await board.getPaginatedDishes(req.query.page);
-        return res.render('index', {
+    if (searchTerm.trim() === '') {  
+            alert("You need to introduce the name of the dish to filter");
+    } else{
+        const {dishes} = await board.getDishesPage(searchTerm);
+
+        res.render('index', {
             isHome: true,
             dishes,
-            pagination,
-            categories: getMenuCategories()
+            typefilter: 'nameFilter',
+            categories: getMenuCategories(),
         });
-    }
-
-    await renderSearchResults(res, searchTerm, req.query.page);
+   } 
 });
 
-router.get('/index/buscar', async (req, res) => {
+
+router.get('/nameFilter', async (req, res) => {
+       // Validate the search term from the request body
     const searchTerm = typeof req.query.fragmentoBusqueda === 'string'
         ? req.query.fragmentoBusqueda
         : '';
 
-    if (searchTerm.trim() === '') {
-        const { dishes, pagination } = await board.getPaginatedDishes(req.query.page);
-        return res.render('index', {
+    if (searchTerm.trim() === '') {  
+            alert("You need to introduce the name of the dish to filter");
+    } else{
+        const {dishes} = await board.getDishesPage(searchTerm);
+
+        res.render('index', {
             isHome: true,
             dishes,
-            pagination,
-            categories: getMenuCategories()
+            typefilter: 'nameFilter',
+            categories: getMenuCategories(),
         });
-    }
-
-    await renderSearchResults(res, searchTerm, req.query.page);
+   } 
 });
 
 router.get('/about', async (req, res) => {

@@ -169,7 +169,9 @@ Durante el desarrollo también se puede usar `npm run watch` para reiniciar auto
 - `src/app.js`: configura Express, el motor de plantillas Mustache, los ficheros estáticos y el procesamiento de formularios; inicia el servidor en el puerto 3000.
 - `src/router.js`: define las rutas de la aplicación para mostrar y filtrar el menú, buscar platos, ver detalles y crear, editar o borrar platos e ingredientes. También selecciona las vistas de confirmación y error.
 - `src/board.js`: encapsula el acceso a MongoDB y las operaciones sobre platos e ingredientes, como consultas, paginación, inserciones, actualizaciones y borrados.
-- `src/load_data.js`: configura las categorías del menú, crea la carpeta de imágenes subidas y carga los datos e imágenes de ejemplo cuando la colección está vacía.
+- `src/service/load_initdata.js`: crea la carpeta de imágenes subidas y carga los datos e imágenes de ejemplo cuando la colección está vacía.
+- `src/service/index.service.js`: prepara los primeros seis platos del menú según el filtro activo.
+- `src/service/menu-categories.js`: define los valores y etiquetas de las categorías del menú.
 
 ### Vistas HTML de Express
 

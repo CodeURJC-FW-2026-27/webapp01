@@ -1,17 +1,10 @@
-import express from 'express';
 import { MongoClient, ObjectId } from 'mongodb';
-
-const router = express.Router();
-export default router;
+import { MENU_CATEGORIES } from './services/menu-categories.js';
 
 const client = new MongoClient('mongodb://localhost:27017');
 
 const db = client.db('RISTORANTE');
 const posts = db.collection('DISHES');
-
-//Search bar's configuration
-await posts.createIndex({ name: 'text' });
-
 
 export async function addPost(post) {
     return await posts.insertOne(post);
@@ -37,69 +30,54 @@ export async function getPosts() {
     return await posts.find().toArray();
 }
 
-export async function getPostCount() {
-
-    return await posts.countDocuments();
-}
-
-export async function getPagePost(page = 1) {
+//Its gets a Page of Dishes || NO FILTERS
+async function getPagePost(page = 1) {
 
     return await posts.find().limit(6).skip((page - 1) * 6).toArray();
 }
 
-
-/**
- * Returns one page of up to six dishes and the matching navigation links.
- * Without `filteredDishes`, it paginates the full collection; when a filtered
- * list is provided, it slices that list instead. `pageUrl` builds links for
- * the current view, so searches and categories can preserve their filter.
- * `requestedPage` is the page number and defaults to page 1 when falsy.
- */
-export async function getPaginatedDishes(requestedPage = 1, filteredDishes = null, pageUrl = page => `/?page=${page}#menu`) {
-    const page = requestedPage || 1;
-    const currentPage = Number(page);
-    const totalDishes = Array.isArray(filteredDishes) ? filteredDishes.length : await getPostCount();
-    const totalPages = Math.ceil(totalDishes / 6);
-    const dishes = Array.isArray(filteredDishes)
-        ? filteredDishes.slice((currentPage - 1) * 6, currentPage * 6)
-        : await getPagePost(page);
-    const pagination = {
-        previous: currentPage > 1 ? { url: pageUrl(currentPage - 1) } : null,
-        pages: Array.from({ length: totalPages }, (_, index) => ({
-            number: index + 1,
-            url: pageUrl(index + 1),
-            current: index + 1 === currentPage
-        })),
-        next: currentPage < totalPages ? { url: pageUrl(currentPage + 1) } : null
-    };
-
-    return { dishes, pagination };
-}
-
-export async function getElementsByName(name) {
+//Its gets a Page of Dishes by its name ||NAME FILTER  
+async function getPagePostByName(name ,page = 1) {
     let result;
+
     if (name) {
         // resultados = await posts.find({ $text: { $search: name } }).toArray();
         result= await posts.find({
             name:{$regex:name, $options:'i'}//i makes the function do not care about capital letters
-        }).toArray(); //Maybe a kind of sort?
+        }).limit(6).skip((page - 1) * 6).toArray(); 
     }
     return result;
 }
 
-export async function getElementsByCategory(category){
-    let results;
-    if(category){
-        results=await posts.find({
-            typeOfMeal:{$regex:category, $options:'i'}
-        }).toArray();
-    }
-    return results;
+//Its gets a Page of Dishes by its category ||CATEGORY FILTER
+async function getPagePostByCategory(category, page = 1){
+    let result;
 
+    if (category) {
+        result= await posts.find({
+            typeOfMeal: category
+        }).limit(6).skip((page - 1) * 6).toArray(); 
+    }
+    return result;
 }
 
-export async function getPost(id) {
+//This function builds a query object for filtering or not filtering dishes based on name or category
+export async function getDishesPage(filter, page = 1) {
+    let dishes;
 
+    if (filter === undefined || filter === '') {
+        dishes = await getPagePost(page);
+    } else if (MENU_CATEGORIES.some(({ value }) => value === filter)) { //Check if the filter is a valid category in a map
+        dishes = await getPagePostByCategory(filter, page);
+    } else {
+        dishes = await getPagePostByName(filter, page);
+    }
+
+    return { dishes };
+}
+
+
+export async function getPost(id) {
     return await posts.findOne({ _id: new ObjectId(id) });
 }
 

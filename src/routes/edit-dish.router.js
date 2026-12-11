@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 import * as board from '../board.js';
-import { UPLOADS_FOLDER_NAME } from '../load_data.js';
+import { UPLOADS_FOLDER_NAME } from '../services/load_initdata.js';
 import {
     editUpload,
     isValidPrice,

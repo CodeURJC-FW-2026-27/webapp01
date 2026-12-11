@@ -1,0 +1,13 @@
+         {{#dishes}}
+        <a href="/show_dish?dishId={{_id}}" class="dish-link">
+            <article class="menu-dish">
+              <img src="/image/{{_id}}" alt="{{imageFilename}}" />
+              <div class="menu-dish-details">
+                <div class="menu-dish-heading">
+                  <h3>{{name}}</h3><span>€{{price}}</span>
+                </div>
+                <p>{{dishDescription}}</p>
+              </div>
+            </article>
+          </a>
+          {{/dishes}}

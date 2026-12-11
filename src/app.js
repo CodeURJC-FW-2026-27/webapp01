@@ -3,7 +3,7 @@ import mustacheExpress from 'mustache-express';
 import bodyParser from 'body-parser';
 
 import router from './router.js';
-import './load_data.js';
+import './services/load_initdata.js';
 
 const app = express();
 
