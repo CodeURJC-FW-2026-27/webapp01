@@ -17,7 +17,6 @@ router.get('/', async (req, res) =>{
     res.render('index', {
         isHome: true,
         dishes,
-        typefilter: '',
         categories: getMenuCategories()
     });
 });
@@ -36,16 +35,15 @@ router.get('/categoryFilter', async (req, res) => {
     res.render('index', {
         isHome: true,
         dishes,
-        typefilter: 'categoryFilter',
-        categories: getMenuCategories(category),
+        categories: getMenuCategories(category)
     });
 });
 
 
 router.get('/nameFilter', async (req, res) => {
        // Validate the search term from the request body
-    const searchTerm = typeof req.query.fragmentoBusqueda === 'string'
-        ? req.query.fragmentoBusqueda
+    const searchTerm = typeof req.query.searchTerm === 'string'
+        ? req.query.searchTerm
         : '';
 
     if (searchTerm.trim() !== '') {  
@@ -54,8 +52,8 @@ router.get('/nameFilter', async (req, res) => {
         res.render('index', {
             isHome: true,
             dishes,
-            typefilter: 'nameFilter',
-            categories: getMenuCategories(),
+            searchTerm,
+            categories: getMenuCategories()
         });
    } else {
         // If the search term is empty, redirect to the home page or render an error message

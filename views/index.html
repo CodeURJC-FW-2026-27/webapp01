@@ -59,12 +59,12 @@
     <!-- Mini menu for id addressing -->
     <nav class="container menu-jump" aria-label="Menu categories">
       {{#categories}}
-      <a href="{{url}}" class="{{#active}}is-active{{/active}}" {{#active}}aria-current="true"{{/active}}>{{label}}</a>
+      <a href="{{url}}" class="{{#active}}is-active{{/active}}" {{#active}}aria-current="true"{{/active}} value ="{{value}}">{{label}}</a>
       {{/categories}}
 
       <!-- input search modification in order to be able to filter by dishName-->
       <form class="d-flex" role="search" method="GET" action="/nameFilter#menu">
-        <input class="form-control me-2" type="search" name="fragmentoBusqueda" placeholder="Buscar..." value="{{searchTerm}}">
+        <input class="form-control me-2" id="searchTerm" type="search" name="searchTerm" placeholder="Buscar..." value="{{searchTerm}}">
         <button class="btn btn-primary" type="submit">Buscar</button>
       </form>
 
@@ -82,7 +82,11 @@
       <div id="dishes" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 menu-list menu-paginated-list">
         {{>dishIndex}}
       </div>
-      <div id="loadMoreElement"> </div>
+      <div id="loadingSpinner" class="text-center py-4" role="status" hidden>
+        <div class="spinner-border text-primary" aria-hidden="true"></div>
+        <span class="visually-hidden">Cargando platos...</span>
+      </div>
+      <div id="loadMoreElement" class="infinite-scroll-sentinel" aria-hidden="true"></div>
     </div> 
   </main>
 
