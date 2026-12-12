@@ -3,7 +3,7 @@ let hasMore=true;
 let typeFilter;
 
 document.addEventListener('DOMContentLoaded', () => {
-   // 
+   
   const  loadMoreElement = document.getElementById('loadMoreElement');
   // The div with all the dishes, we will append the new dishes to this div when the user scrolls down
   const dishesElements = document.getElementById('dishes');

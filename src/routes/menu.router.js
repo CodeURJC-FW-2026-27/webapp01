@@ -41,27 +41,6 @@ router.get('/categoryFilter', async (req, res) => {
     });
 });
 
-//JAVI CREO QUE ESTO NO SE UTILIZA PARA NADA SI ES ASI BORRARLO
-router.post('/nameFilter', async (req, res) => {
-    // Validate the search term from the request body
-    const searchTerm = typeof req.body.fragmentoBusqueda === 'string'
-        ? req.body.fragmentoBusqueda
-        : '';
-
-    if (searchTerm.trim() === '') {  
-            alert("You need to introduce the name of the dish to filter");
-    } else{
-        const {dishes} = await board.getDishesPage(searchTerm);
-
-        res.render('index', {
-            isHome: true,
-            dishes,
-            typefilter: 'nameFilter',
-            categories: getMenuCategories(),
-        });
-   } 
-});
-
 
 router.get('/nameFilter', async (req, res) => {
        // Validate the search term from the request body
@@ -69,9 +48,7 @@ router.get('/nameFilter', async (req, res) => {
         ? req.query.fragmentoBusqueda
         : '';
 
-    if (searchTerm.trim() === '') {  
-            alert("You need to introduce the name of the dish to filter");
-    } else{
+    if (searchTerm.trim() !== '') {  
         const {dishes} = await board.getDishesPage(searchTerm);
 
         res.render('index', {
@@ -80,7 +57,11 @@ router.get('/nameFilter', async (req, res) => {
             typefilter: 'nameFilter',
             categories: getMenuCategories(),
         });
-   } 
+   } else {
+        // If the search term is empty, redirect to the home page or render an error message
+        res.redirect('/#menu');
+    }
+
 });
 
 router.get('/about', async (req, res) => {

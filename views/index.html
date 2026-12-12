@@ -17,6 +17,7 @@
   <!-- Core theme CSS (includes Bootstrap)-->
   <link href="/css/styles.css" rel="stylesheet" />
   <link href="/css/menu.css" rel="stylesheet" />
+  <script src="/js/scrollIndex.js"></script>
 </head>
 
 <body>
@@ -62,7 +63,7 @@
       {{/categories}}
 
       <!-- input search modification in order to be able to filter by dishName-->
-      <form class="d-flex" role="search" method="GET" action="/nameFilter">
+      <form class="d-flex" role="search" method="GET" action="/nameFilter#menu">
         <input class="form-control me-2" type="search" name="fragmentoBusqueda" placeholder="Buscar..." value="{{searchTerm}}">
         <button class="btn btn-primary" type="submit">Buscar</button>
       </form>

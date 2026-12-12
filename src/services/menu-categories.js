@@ -12,7 +12,7 @@ export function getMenuCategories(activeCategory) {
         label,
         active: value === activeCategory,
         url: value === activeCategory
-            ? '/'
-            : `/categoryFilter?category=${encodeURIComponent(value)}`
+            ? '/#menu'
+            : `/categoryFilter?category=${encodeURIComponent(value)}#menu`
     }));
 }

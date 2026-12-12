@@ -33,5 +33,4 @@ export async function checkAndLoadExampleDishes(dishes) {
         await board.addManyPosts(dishesFromFile);
         console.log('No habia platos en la base de datos, se han cargado los platos de ejemplo desde el archivo JSON. En total se han cargado ' + dishesFromFile.length + ' platos.');
     }
-    console.log("PASO POR AQUI");
 }
