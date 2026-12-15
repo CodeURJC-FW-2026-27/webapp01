@@ -8,7 +8,7 @@ const UPLOADS_FOLDER = new URL('../../uploads/', import.meta.url);
 
 await fs.mkdir(UPLOADS_FOLDER, { recursive: true });
 
-const firstPageDishes  = await board.getDishesPage();
+const firstPageDishes  = await board.getPosts();
 await checkAndLoadExampleDishes(firstPageDishes);
 
 export async function getDishes() {
