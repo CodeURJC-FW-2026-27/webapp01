@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
          page: String(page), //Int to String because URLSearchParams only accepts strings
          filter
       });
-
+      
       try {
          const responseHasMore = await fetch(`/indexHasMore?${params}`);
          if (!responseHasMore.ok) {
@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
          }
 
          const dishesHTML = await responseDishes.text();
-         dishesElements.insertAdjacentHTML('beforeend', dishesHTML);
+         dishesElements.innerHTML += dishesHTML;
          //When all is finish page++ to load the next page when the user scrolls down again
          page++;
 
