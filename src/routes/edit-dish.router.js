@@ -29,9 +29,8 @@ router.get('/edit_dish', async (req, res) => {
 
     if (!dish) return res.status(404).render('error', { errorMessage: 'Dish not found.' });
 
-    return res.render('new_dish', {
+    return res.render('edit_dish', {
         dish,
-        isEdit: true,
         showNewDish: false,
         isBreakfast: dish.typeOfMeal === 'Desserts',
         isDrinks: dish.typeOfMeal === 'Drinks',
@@ -49,7 +48,7 @@ router.get('/edit_dish', async (req, res) => {
 router.post('/dish/:id/edit', editUpload.single('newdishImage'), async (req, res) => {
     const dishId = req.params.id;
     const name = typeof req.body.newdishName === 'string' ? req.body.newdishName.trim() : '';
-    const numberPrice = isValidPrice(req.body.newdishPrice) ? Number(req.body.newdishPrice) : NaN;
+    const numberPrice = isValidPrice(req.body.newdishPrice) ? Number(req.body.newdishPrice) : NaN;  //Mirar luego como se tiene que poner 
     const previousStagedImage = typeof req.body.stagedImage === 'string' ? req.body.stagedImage : '';
     const stagedImage = req.file?.filename || previousStagedImage;
     if (req.file && previousStagedImage && previousStagedImage !== req.file.filename) {
@@ -76,10 +75,10 @@ router.post('/dish/:id/edit', editUpload.single('newdishImage'), async (req, res
             foodCriticReview: req.body.newdishReview,
             price: req.body.newdishPrice
         };
-        return res.render('new_dish', {
+        
+        return res.render('edit_dish', {
             dish: formDish,
-            isEdit: true,
-            showNewDish: false,
+            showNewDish: false, //>headerMenu variable for button visibility
             stagedImage,
             isBreakfast: formDish.typeOfMeal === 'Desserts',
             isDrinks: formDish.typeOfMeal === 'Drinks',

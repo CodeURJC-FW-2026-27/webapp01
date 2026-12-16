@@ -47,17 +47,7 @@ router.post('/new_dish', editUpload.single('newdishImage'), async (req, res) => 
                 foodCriticReview: req.body.newdishReview,
                 price: req.body.newdishPrice
             },
-            hasFormValues: true,
-            isBreakfast: req.body.newdishTypeofmeal === 'Desserts',
-            isDrinks: req.body.newdishTypeofmeal === 'Drinks',
-            isMainCourse: req.body.newdishTypeofmeal === 'Main Courses',
-            isSideDish: req.body.newdishTypeofmeal === 'Side Dishes',
-            isTonio: req.body.newdishChef === 'Tonio Trussardi',
-            isJoestar: req.body.newdishChef === 'Joestar Giovanna',
-            isBruno: req.body.newdishChef === 'Bruno Bucciarati',
-            isGioGio: req.body.newdishChef === 'Gio-Gio Gourmand',
-            isBrando: req.body.newdishChef === "Brando d'Abruzzo",
-            isCiocolata: req.body.newdishChef === 'Ciocolata Sorbett'
+            hasFormValues: true
         });
     }
 

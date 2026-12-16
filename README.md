@@ -177,7 +177,8 @@ Durante el desarrollo también se puede usar `npm run watch` para reiniciar auto
 
 - `views/index.html`: página principal con el menú, los resultados de búsqueda y los controles de paginación y filtrado.
 - `views/dish_detail.html`: muestra la información de un plato y permite gestionar sus ingredientes.
-- `views/new_dish.html`: formulario compartido para crear un plato y editar uno existente.
+- `views/new_dish.html`: formulario para crear un plato.
+- `views/edit_dish.html`: formulario para editar un plato existente.
 - `views/edit_ingredients.html`: formulario precargado para editar un ingrediente.
 - `views/about.html`: página informativa del restaurante.
 - `views/store.html`: página de reservas e información del establecimiento.
