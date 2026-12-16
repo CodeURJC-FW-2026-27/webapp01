@@ -12,24 +12,44 @@ import {
     removePendingUpload,
     renderConfirmation
 } from './route-helpers.js';
+import { error } from 'node:console';
 
 const router = express.Router();
+
 
 router.get('/new_dish', (req, res) => {
     res.render('new_dish', { showNewDish: false });
 });
 
 router.post('/new_dish', editUpload.single('newdishImage'), async (req, res) => {
+    console.log("ENTRA AL SERVER");
+    const response = {
+        nameError: '',
+        healingPropertiesError: '',
+        typeOfMealError: '',
+        chefError: '',
+        foodCriticReviewError: '',
+        dishPriceError: '',
+        descriptionError: '',
+        errorImage: '',
+    }
+    let errorFlag = false;
+
+
     const stagedImage = req.file?.filename || (typeof req.body.stagedImage === 'string' ? req.body.stagedImage : '');
-    const errorPage = async (status, errorMessage) => {
-        await removePendingUpload(stagedImage);
-        return res.status(status).render('error', {
-            errorMessage,
-            returnFormUrl: '/new_dish',
-            returnFormFields: getDishFormFields(req.body)
-        });
-    };
+
+    // const errorPage = async (status, errorMessage) => {
+    //     await removePendingUpload(stagedImage);
+    //     return res.status(status).render('error', {
+    //         errorMessage,
+    //         returnFormUrl: '/new_dish',
+    //         returnFormFields: getDishFormFields(req.body)
+    //     });
+    // };
+
+
     const name = typeof req.body.newdishName === 'string' ? req.body.newdishName.trim() : '';
+    const healingProperties= typeof req.body.newdishHealingProperties=== 'string' ? req.body.newdishHealingProperties.trim() : '';
     const description = typeof req.body.newdishDescription === 'string'
         ? req.body.newdishDescription.trim()
         : '';
@@ -51,19 +71,50 @@ router.post('/new_dish', editUpload.single('newdishImage'), async (req, res) => 
         });
     }
 
-    if (!name) return errorPage(400, 'The dish name cannot be empty.');
-    if (!description) return errorPage(400, 'The dish description cannot be empty.');
-    if (!Number.isFinite(numberPrice) || numberPrice < 0 || numberPrice > 1000) {
-        return errorPage(400, 'The price must be between 0 and 1000, with at most two decimal places.');
+    // if (!name) return errorPage(400, 'The dish name cannot be empty.');
+    if (!name) {
+        response.nameError = "The dish name cannot be empty";
+        errorFlag = true;
+    } else if (name != '' && (name[0] !== name[0].toUpperCase())) {
+        // return errorPage(400, 'The first letter of the dish name must be uppercase.');
+        response.nameError = "The first letter of the dish name must be uppercarse";
+        errorFlag = true;
     }
-    if (!req.body.newdishTypeofmeal) return errorPage(400, 'You must choose a type of meal.');
-    if (description.length < 5 || description.length > 30) {
-        return errorPage(400, 'The description must be between 5 and 30 characters.');
+
+    if (!healingProperties) {
+        response.healingPropertiesError = "The healing properties cannot be empty";
+        errorFlag = true;
     }
-    if (name[0] !== name[0].toUpperCase()) {
-        return errorPage(400, 'The first letter of the dish name must be uppercase.');
+
+    // if (!description) return errorPage(400, 'The dish description cannot be empty.');
+    if (!description) {
+        response.descriptionError = "The description cannot be empty";
+        errorFlag = true;
+    } else if (description.length < 5 || description.length > 30) {
+        // return errorPage(400, 'The description must be between 5 and 30 characters.');
+        response.descriptionError = "The description must be between 5 and 30 characters.";
+        errorFlag = true;
+
+        if (!Number.isFinite(numberPrice) || numberPrice < 0 || numberPrice > 1000) {
+            // return errorPage(400, 'The price must be between 0 and 1000, with at most two decimal places.');
+            response.dishPriceError = "The price must be between 0 and 1000, with at most two decimal places";
+            errorFlag = true;
+        }
+        if (!req.body.newdishTypeofmeal) {
+            // return errorPage(400, 'You must choose a type of meal.');
+            response.typeOfMealError = "You must choose a type of meal";
+            errorFlag = true;
+        }
+
     }
-    if (!stagedImage) return errorPage(400, 'Please upload an image for the dish.');
+
+
+    if (!stagedImage) {
+        // return errorPage(400, 'Please upload an image for the dish.');
+        response.errorImage = "Please upload an image for the dish";
+        errorFlag = true;
+    }
+    if (errorFlag) return res.status(400).json(response);
 
     let promotedImage = false;
     try {
