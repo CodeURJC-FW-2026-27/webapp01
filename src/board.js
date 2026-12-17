@@ -41,7 +41,6 @@ async function getPagePostByName(name ,page = 1) {
     let result;
 
     if (name) {
-        // resultados = await posts.find({ $text: { $search: name } }).toArray();
         result= await posts.find({
             name:{$regex:name, $options:'i'}//i makes the function do not care about capital letters
         }).limit(6).skip((page - 1) * 6).toArray(); 

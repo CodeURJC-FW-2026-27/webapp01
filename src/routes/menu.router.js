@@ -1,10 +1,7 @@
 import express from 'express';
-import path from 'node:path';
 
 import * as board from '../board.js';
 import { getMenuCategories } from '../services/menu-categories.js';
-import { UPLOADS_FOLDER_NAME } from '../services/load_initdata.js';
-import { PENDING_UPLOADS_FOLDER_NAME } from './route-helpers.js';
 
 const router = express.Router();
 
@@ -97,30 +94,6 @@ router.get('/show_dish', async (req, res) => {
     res.render('dish_detail', {
         showNewDish: false,
         dish: { ...dish, ingredients, dietaryLabels, hasDietaryLabels: dietaryLabels.length > 0 }
-    });
-});
-
-router.get('/image/:id', async (req, res) => {
-    const post = await board.getPost(req.params.id);
-    if (!post?.imageFilename) {
-        return res.sendStatus(404);
-    }
-
-    return res.sendFile(post.imageFilename, {
-        root: path.resolve(UPLOADS_FOLDER_NAME)
-    });
-});
-
-router.get('/pending-image/:filename', (req, res) => {
-    const filename = req.params.filename;
-    if (path.basename(filename) !== filename) {
-        return res.status(404).render('error', {
-            errorMessage: 'The requested image could not be found.'
-        });
-    }
-
-    return res.sendFile(filename, {
-        root: path.resolve(PENDING_UPLOADS_FOLDER_NAME)
     });
 });
 

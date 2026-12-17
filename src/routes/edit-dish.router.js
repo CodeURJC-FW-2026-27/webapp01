@@ -4,12 +4,10 @@ import path from 'node:path';
 
 import * as board from '../board.js';
 import { UPLOADS_FOLDER_NAME } from '../services/load_initdata.js';
+import { editUpload, PENDING_UPLOADS_FOLDER_NAME, removePendingUpload } from './images.router.js';
 import {
-    editUpload,
     isValidPrice,
-    PENDING_UPLOADS_FOLDER_NAME,
     getDishFormFields,
-    removePendingUpload,
     renderConfirmation
 } from './route-helpers.js';
 

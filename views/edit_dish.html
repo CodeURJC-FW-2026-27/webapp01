@@ -16,6 +16,7 @@
         href="https://fonts.googleapis.com/css?family=Raleway:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i"
         rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css?family=Lora:400,400i,700,700i" rel="stylesheet" />
+    <script src="/js/dish-image-manager.js"></script>
 </head>
 
 <body>
@@ -77,15 +78,17 @@
                                 placeholder="Tell us about your dish!" required>{{dish.dishDescription}}</textarea>
 
                             <label for="newdishImage" class="form-label text-start d-block">Dish Image</label>
-                            <input type="file" name="newdishImage" id="newDishImage" accept=".jpg, .jpeg" class="form-control mb-4">
-                            <input type="hidden" name="stagedImage" value="{{stagedImage}}">
+                            <input type="file" name="newdishImage" id="newDishImage" accept=".jpg, .jpeg" class="form-control mb-4" onchange="changePrewiewImage()">
                             <div class="d-flex align-items-start gap-3 mb-4 pb-2">
-                                <span class="fw-normal">{{#stagedImage}}Preview:{{/stagedImage}}{{^stagedImage}}Current:{{/stagedImage}}</span>
-                                <img id="dishImagePreview"
-                                    {{#stagedImage}}src="/pending-image/{{stagedImage}}"{{/stagedImage}}
-                                    {{^stagedImage}}src="/image/{{dish._id}}"{{/stagedImage}}
-                                    alt="Dish image preview"
-                                    class="dish-current-image img-fluid rounded">
+                                <span class="form-label text-start d-block" >Current:</span>
+                                <label class="fw-normal" hidden id="notImageSelected">There ins`t any image selected</label>
+                                <div class="dish-image-preview" id="imageAndButtonPreview" >
+                                    <img id="dishImagePreview" src="/image/{{dish._id}}"
+                                        alt="Dish image preview"
+                                        class="dish-current-image img-fluid rounded">
+                                    <button type="button" class="dish-image-dismiss" aria-label="Delete image" onclick="removeImage()"></button>  
+                                    </img>
+                                </div>
                             </div>
 
                             <div class="row g-3">
