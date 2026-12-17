@@ -23,6 +23,9 @@ router.get('/new_dish', (req, res) => {
 
 router.post('/new_dish', editUpload.single('newdishImage'), async (req, res) => {
     console.log("ENTRA AL SERVER");
+
+
+    //The object response does NOT include the image error. @Alvaro
     const response = {
         nameError: '',
         healingPropertiesError: '',
@@ -31,7 +34,6 @@ router.post('/new_dish', editUpload.single('newdishImage'), async (req, res) => 
         foodCriticReviewError: '',
         dishPriceError: '',
         descriptionError: '',
-        errorImage: '',
     }
     let errorFlag = false;
 
@@ -49,7 +51,7 @@ router.post('/new_dish', editUpload.single('newdishImage'), async (req, res) => 
 
 
     const name = typeof req.body.newdishName === 'string' ? req.body.newdishName.trim() : '';
-    const healingProperties= typeof req.body.newdishHealingProperties=== 'string' ? req.body.newdishHealingProperties.trim() : '';
+    const healingProperties = typeof req.body.newdishHealingProperties === 'string' ? req.body.newdishHealingProperties.trim() : '';
     const description = typeof req.body.newdishDescription === 'string'
         ? req.body.newdishDescription.trim()
         : '';
@@ -70,7 +72,7 @@ router.post('/new_dish', editUpload.single('newdishImage'), async (req, res) => 
             hasFormValues: true
         });
     }
-
+    //TODO TERMINAR VALIDACIONES(SALTA ERROR DE IMAGEN CUANDO NO DEBERIA) 
     // if (!name) return errorPage(400, 'The dish name cannot be empty.');
     if (!name) {
         response.nameError = "The dish name cannot be empty";
@@ -95,25 +97,28 @@ router.post('/new_dish', editUpload.single('newdishImage'), async (req, res) => 
         response.descriptionError = "The description must be between 5 and 30 characters.";
         errorFlag = true;
 
-        if (!Number.isFinite(numberPrice) || numberPrice < 0 || numberPrice > 1000) {
-            // return errorPage(400, 'The price must be between 0 and 1000, with at most two decimal places.');
-            response.dishPriceError = "The price must be between 0 and 1000, with at most two decimal places";
-            errorFlag = true;
-        }
-        if (!req.body.newdishTypeofmeal) {
-            // return errorPage(400, 'You must choose a type of meal.');
-            response.typeOfMealError = "You must choose a type of meal";
-            errorFlag = true;
-        }
 
     }
 
-
-    if (!stagedImage) {
-        // return errorPage(400, 'Please upload an image for the dish.');
-        response.errorImage = "Please upload an image for the dish";
+    if (!Number.isFinite(numberPrice) || numberPrice < 0 || numberPrice > 1000) {
+        // return errorPage(400, 'The price must be between 0 and 1000, with at most two decimal places.');
+        response.dishPriceError = "The price must be between 0 and 1000, with at most two decimal places";
         errorFlag = true;
     }
+    if (!req.body.newdishTypeofmeal) {
+        // return errorPage(400, 'You must choose a type of meal.');
+        response.typeOfMealError = "You must choose a type of meal";
+        errorFlag = true;
+    }
+
+    //This is commented because the image error is NOT implemented YET
+    // if (!stagedImage) {
+    //     // return errorPage(400, 'Please upload an image for the dish.');
+    //     response.errorImage = "Please upload an image for the dish";
+    //     errorFlag = true;
+    // }
+
+    
     if (errorFlag) return res.status(400).json(response);
 
     let promotedImage = false;

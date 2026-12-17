@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -35,31 +34,42 @@
                 <div class="col-xl-9 mx-auto">
                     <div class="cta-inner bg-white text-center rounded">
                         <h2 class="section-heading mb-4">
-                             <span class="section-heading-upper">Got a recipe?</span> 
-                             <span class="section-heading-lower text-decoration-soft-underline">Try submitting your idea!</span>
+                            <span class="section-heading-upper">Got a recipe?</span>
+                            <span class="section-heading-lower text-decoration-soft-underline">Try submitting your
+                                idea!</span>
                         </h2>
-                        <form class="dish-form" id="productForm" method="post" action="/new_dish" enctype="multipart/form-data" novalidate>
+                        <form class="dish-form" id="productForm" method="post" action="/new_dish"
+                            enctype="multipart/form-data" novalidate>
                             <label for="newdishName" class="form-label text-start d-block">Enter Dish Name</label>
-                            <input type="text" class="form-control mb-3" name="newdishName" id="newdishName" value="{{dish.name}}" required placeholder="Be creative!">
+                            <input type="text" class="form-control mb-3" name="newdishName" id="newdishName"
+                                value="{{dish.name}}" required placeholder="Be creative!">
                             <!-- Healing properties!, Dish description!, Type of meal!, Chef!, Food critic review!, Price ....-->
+                              <label for="newdishReview" id="newDishNameErrorLabel" class="form-label text-start d-none" style="color: red;">ERROR</label>
 
                             <label for="newdishHealingProperties" class="form-label text-start d-block">Enter Dish
                                 Healing Properties</label>
                             <input type="text" class="form-control mb-3" name="newdishHealingProperties"
-                                placeholder="Remember to be specific" id="newdishHealingProperties" value="{{dish.healingProperties}}" required>
+                                placeholder="Remember to be specific" id="newdishHealingProperties"
+                                value="{{dish.healingProperties}}" required>
+                             <label for="newdishReview" id="newdishHealingPropertiesErrorLabel" class="form-label text-start d-none" style="color: red; display: none;">ERROR</label>
 
                             <label for="newdishTypeofmeal" class="form-label text-start d-block">Type of Meal</label>
-                            <select aria-required="true" name="newdishTypeofmeal" id="newdishTypeofmeal" data-selected="{{dish.typeOfMeal}}" required class="form-select mb-3">
-                                <option value="" {{^hasFormValues}}disabled selected{{/hasFormValues}}>--Selecciona--</option>
+                            <select aria-required="true" name="newdishTypeofmeal" id="newdishTypeofmeal"
+                                data-selected="{{dish.typeOfMeal}}" required class="form-select mb-3">
+                                <option value="" {{^hasFormValues}}disabled selected{{/hasFormValues}}>--Selecciona--
+                                </option>
                                 <option value="Desserts">Breakfast/Dessert</option>
                                 <option value="Drinks">Drinks</option>
                                 <option value="Main Courses">Main courses</option>
                                 <option value="Side Dishes">Side dishes</option>
                             </select>
+                             <label for="newdishReview" id="newdishTypeofmealErrorLabel" class="form-label text-start d-none" style="color: red; display: none;">ERROR</label>
 
                             <label for="newdishChef" class="form-label text-start d-block">Chef</label>
-                            <select name="newdishChef" id="newdishChef" data-selected="{{dish.chef}}" required class="form-select mb-3">
-                                <option value="" {{^hasFormValues}}disabled selected{{/hasFormValues}}>--Selecciona--</option>
+                            <select name="newdishChef" id="newdishChef" data-selected="{{dish.chef}}" required
+                                class="form-select mb-3">
+                                <option value="" {{^hasFormValues}}disabled selected{{/hasFormValues}}>--Selecciona--
+                                </option>
                                 <option value="Tonio Trussardi">Tonio Trussardi</option>
                                 <option value="Joestar Giovanna">Joestar Giovanna</option>
                                 <option value="Bruno Bucciarati">Bruno Bucciarati</option>
@@ -67,24 +77,32 @@
                                 <option value="Brando d'Abruzzo">Brando d'Abruzzo</option>
                                 <option value="Ciocolata Sorbett">Ciocolata Sorbett</option>
                             </select>
+                             <label for="newdishReview" id="newdishChefErrorLabel" class="form-label text-start d-none" style="color: red; display: none;">ERROR</label>
 
                             <label for="newdishReview" class="form-label text-start d-block">Food Critic
                                 Review</label>
                             <input type="number" name="newdishReview" id="newdishReview" step="0.5" min="1" max="5"
                                 class="form-control mb-3" value="{{dish.foodCriticReview}}">
+                            <label for="newdishReview" id="newdishReviewErrorLabel" class="form-label text-start d-none" style="color: red; display: none;">ERROR</label>
+
+
 
                             <label for="newdishPrice" class="form-label text-start d-block">Dish Price</label>
                             <input type="number" class="form-control mb-3" name="newdishPrice" step="1"
                                 id="newdishPrice" min="0" max="1000" value="{{dish.price}}" required>
+                                 <label for="newdishReview" id="newdishPriceErrorLabel" class="form-label text-start d-none" style="color: red; display: none;">ERROR</label>
 
                             <label for="newdishDescription" class="form-label text-start d-block">Enter Dish
                                 Description</label>
                             <textarea class="form-control mb-3" name="newdishDescription" id="newdishDescription"
                                 placeholder="Tell us about your dish!" required>{{dish.dishDescription}}</textarea>
+                                 <label for="newdishReview" id="newdishDescriptionErrorLabel" class="form-label text-start d-none" style="color: red; display: none;">ERROR</label>
 
 
                             <label for="newdishImage" class="form-label text-start d-block">Dish Image</label>
-                            <input type="file" name="newdishImage" id="newDishImage" accept=".jpg, .jpeg" class="form-control mb-4" required>
+                            <input type="file" name="newdishImage" id="newDishImage" accept=".jpg, .jpeg"
+                                class="form-control mb-4" required>
+                                 <label for="newdishReview" id="newdishImageErrorLabel" class="form-label text-start d-none" style="color: red; display: none;">ERROR</label>
 
                             <div class="row g-3">
                                 <div class="col-12 col-sm-6">
@@ -107,8 +125,7 @@
                 <div class="bg-faded rounded p-4">
                     <div class="row">
                         <div class="col-lg-6 mx-auto mt-5 imagen_newdish">
-                            <img class="img-fluid rounded mb-3 mb-lg-0 w-75" src="/images/chibitonio.png"
-                                alt="..." />
+                            <img class="img-fluid rounded mb-3 mb-lg-0 w-75" src="/images/chibitonio.png" alt="..." />
                         </div>
                         <div class="col-lg-6 mx-auto mt-5 d-flex">
                             <div class="col-lg-10 ps-lg-0 text-start mt-4">
