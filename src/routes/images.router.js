@@ -6,21 +6,25 @@ import multer from 'multer';
 import * as board from '../board.js';
 import { UPLOADS_FOLDER_NAME } from '../services/load_initdata.js';
 
-export const PENDING_UPLOADS_FOLDER_NAME = path.join(UPLOADS_FOLDER_NAME, '.pending');
+export const PENDING_UPLOADS_FOLDER_NAME = path.join(UPLOADS_FOLDER_NAME, 'pending');
 await fs.mkdir(PENDING_UPLOADS_FOLDER_NAME, { recursive: true });
 
 export const editUpload = multer({ dest: PENDING_UPLOADS_FOLDER_NAME });
 
-export async function removePendingUpload(filename) {
+export async function removeImageUpload(filename) {
     if (typeof filename === 'string' && filename && path.basename(filename) === filename) {
-        await fs.rm(path.join(PENDING_UPLOADS_FOLDER_NAME, filename), { force: true });
+        await fs.rm(path.join(UPLOADS_FOLDER_NAME, filename), { force: true });
+    }else{
+        console.error(`Invalid filename provided for deletion: ${filename}`);
     }
 }
 
 
-async function removePendingImage(filename){
+export async function removeImagePending(filename){
     if (typeof filename === 'string' && filename && path.basename(filename) === filename) {
         await fs.rm(path.join(PENDING_UPLOADS_FOLDER_NAME, filename), { force: true });
+    }else{
+        console.error(`Invalid filename provided for deletion: ${filename}`);
     }
 } 
 
@@ -43,7 +47,10 @@ router.get('/pending-image/:filename', (req, res) => {
             errorMessage: 'The requested image could not be found.'
         });
     }
-
+    console.log({
+        requested: filename,
+        path: path.join(PENDING_UPLOADS_FOLDER_NAME, filename)
+    });
     return res.download(path.join(PENDING_UPLOADS_FOLDER_NAME, filename));
 });
 

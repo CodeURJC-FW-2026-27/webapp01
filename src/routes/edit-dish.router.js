@@ -4,7 +4,7 @@ import path from 'node:path';
 
 import * as board from '../board.js';
 import { UPLOADS_FOLDER_NAME } from '../services/load_initdata.js';
-import { editUpload, PENDING_UPLOADS_FOLDER_NAME, removePendingUpload } from './images.router.js';
+import { editUpload, PENDING_UPLOADS_FOLDER_NAME, removeImagePending } from './images.router.js';
 import {
     isValidPrice,
     getDishFormFields,
@@ -50,7 +50,7 @@ router.post('/dish/:id/edit', editUpload.single('newdishImage'), async (req, res
     const previousStagedImage = typeof req.body.stagedImage === 'string' ? req.body.stagedImage : '';
     const stagedImage = req.file?.filename || previousStagedImage;
     if (req.file && previousStagedImage && previousStagedImage !== req.file.filename) {
-        await removePendingUpload(previousStagedImage);
+        await removeImagePending(previousStagedImage);
     }
 
     if (req.body.confirmed === 'no') {
@@ -92,7 +92,7 @@ router.post('/dish/:id/edit', editUpload.single('newdishImage'), async (req, res
     }
 
     if (!name) {
-        await removePendingUpload(stagedImage);
+        await removeImagePending(stagedImage);
         return res.status(400).render('error', {
             errorMessage: 'The dish name cannot be empty.',
             returnFormUrl: `/dish/${encodeURIComponent(dishId)}/edit`,
@@ -100,7 +100,7 @@ router.post('/dish/:id/edit', editUpload.single('newdishImage'), async (req, res
         });
     }
     if (!Number.isFinite(numberPrice) || numberPrice < 0 || numberPrice > 1000) {
-        await removePendingUpload(stagedImage);
+        await removeImagePending(stagedImage);
         return res.status(400).render('error', {
             errorMessage: 'The price must be between 0 and 1000, with at most two decimal places.',
             returnFormUrl: `/dish/${encodeURIComponent(dishId)}/edit`,
@@ -113,14 +113,14 @@ router.post('/dish/:id/edit', editUpload.single('newdishImage'), async (req, res
         currentDish = await board.getPost(dishId);
     } catch (error) {
         console.error(error);
-        await removePendingUpload(stagedImage);
+        await removeImagePending(stagedImage);
         return res.status(500).render('error', {
             errorMessage: 'A database error occurred while loading the dish for editing.'
         });
     }
 
     if (!currentDish) {
-        await removePendingUpload(stagedImage);
+        await removeImagePending(stagedImage);
         return res.status(404).render('error', { errorMessage: 'Dish not found.' });
     }
 
@@ -131,7 +131,7 @@ router.post('/dish/:id/edit', editUpload.single('newdishImage'), async (req, res
         dish.name.trim().toLowerCase() === name.toLowerCase()
     );
     if (dishExists) {
-        await removePendingUpload(stagedImage);
+        await removeImagePending(stagedImage);
         return res.status(400).render('error', {
             errorMessage: 'A dish with this name already exists.',
             returnFormUrl: `/dish/${encodeURIComponent(dishId)}/edit`,

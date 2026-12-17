@@ -2,7 +2,6 @@ import express from 'express';
 import fs from 'node:fs/promises';
 
 import * as board from '../board.js';
-import { UPLOADS_FOLDER_NAME } from '../services/load_initdata.js';
 import { renderConfirmation } from './route-helpers.js';
 
 const router = express.Router();
@@ -49,7 +48,7 @@ router.post('/delete_dish', async (req, res) => {
             });
         }
         if (dish.imageFilename) {
-            await fs.rm(UPLOADS_FOLDER_NAME + '/' + dish.imageFilename, { force: true });
+            await removeImageUpload(dish.imageFilename);
         }
         return res.redirect(303, '/');
     } catch (error) {

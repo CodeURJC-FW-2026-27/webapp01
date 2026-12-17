@@ -16,17 +16,28 @@
         const dishImagePreview = document.getElementById('dishImagePreview');
         
         if(imageInput.files && imageInput.files[0]){
-            const savePrewiewImageResponse = await fetch(`/save-pending-image`, {
-                method: 'POST',
-                body: new FormData(imageInput.value)
-            });
 
-            if(savePrewiewImageResponse.ok){
+        const formData = new FormData();
+        formData.append('dishImage', imageInput.files[0]);
 
-                const savePrewiewImageData = await savePrewiewImageResponse.json();
-                const imageUrl = URL.createObjectURL(`/pending-image/:${savePrewiewImageData.filename}`);
+        const response = await fetch('/save-pending-image', {
+            method: 'POST',
+            body: formData
+        });
 
-                dishImagePreview.src = imageUrl;    
+            if(response.ok){
+
+                const savePrewiewImageData = await response.json();
+                
+                try {
+                    dishImagePreview.src = `/pending-image/${savePrewiewImageData.filename}`;  
+                }catch (error) {
+                    console.error('Error setting image preview:', error);
+                    alert('Error previewing the image. Please try again.');
+                    imageInput.value = '';
+                    return;
+                }
+                 
 
                 imageAndButtonPreview.hidden=false;
                 textNotImage.hidden=true;

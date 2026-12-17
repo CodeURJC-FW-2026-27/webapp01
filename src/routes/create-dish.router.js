@@ -4,7 +4,7 @@ import path from 'node:path';
 
 import * as board from '../board.js';
 import { UPLOADS_FOLDER_NAME } from '../services/load_initdata.js';
-import { editUpload, PENDING_UPLOADS_FOLDER_NAME, removePendingUpload } from './images.router.js';
+import { editUpload, PENDING_UPLOADS_FOLDER_NAME, removeImagePending } from './images.router.js';
 import {
     isValidPrice,
     getDishFormFields,
@@ -39,7 +39,7 @@ router.post('/new_dish', editUpload.single('newdishImage'), async (req, res) => 
     const stagedImage = req.file?.filename || (typeof req.body.stagedImage === 'string' ? req.body.stagedImage : '');
 
     // const errorPage = async (status, errorMessage) => {
-    //     await removePendingUpload(stagedImage);
+    //     await removeImagePending(stagedImage);
     //     return res.status(status).render('error', {
     //         errorMessage,
     //         returnFormUrl: '/new_dish',
@@ -56,7 +56,7 @@ router.post('/new_dish', editUpload.single('newdishImage'), async (req, res) => 
     const numberPrice = isValidPrice(req.body.newdishPrice) ? Number(req.body.newdishPrice) : NaN;
 
     if (req.body.confirmed === 'no') {
-        await removePendingUpload(stagedImage);
+        await removeImagePending(stagedImage);
         return res.render('new_dish', {
             dish: {
                 name: req.body.newdishName,
@@ -175,7 +175,7 @@ router.post('/new_dish', editUpload.single('newdishImage'), async (req, res) => 
         return res.redirect(303, '/');
     } catch (error) {
         console.error(error);
-        await removePendingUpload(stagedImage);
+        await removeImagePending(stagedImage);
         if (promotedImage) {
             await fs.rm(path.join(UPLOADS_FOLDER_NAME, stagedImage), { force: true });
         }
