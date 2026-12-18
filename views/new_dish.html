@@ -54,7 +54,7 @@
                             <input type="text" class="form-control mb-3" name="newdishHealingProperties"
                                 placeholder="Remember to be specific" id="newdishHealingProperties"
                                 value="{{dish.healingProperties}}" required>
-                             <label for="newdishReview" id="newdishHealingPropertiesErrorLabel" class="form-label text-start d-none" style="color: red; display: none;">ERROR</label>
+                             <label for="newdishReview" id="newdishHealingPropertiesErrorLabel" class="form-label text-start d-none" style="color: red;">ERROR</label>
 
                             <label for="newdishTypeofmeal" class="form-label text-start d-block">Type of Meal</label>
                             <select aria-required="true" name="newdishTypeofmeal" id="newdishTypeofmeal"
@@ -66,7 +66,7 @@
                                 <option value="Main Courses">Main courses</option>
                                 <option value="Side Dishes">Side dishes</option>
                             </select>
-                             <label for="newdishReview" id="newdishTypeofmealErrorLabel" class="form-label text-start d-none" style="color: red; display: none;">ERROR</label>
+                             <label for="newdishReview" id="newdishTypeofmealErrorLabel" class="form-label text-start d-none" style="color: red;">ERROR</label>
 
                             <label for="newdishChef" class="form-label text-start d-block">Chef</label>
                             <select name="newdishChef" id="newdishChef" data-selected="{{dish.chef}}" required
@@ -80,26 +80,26 @@
                                 <option value="Brando d'Abruzzo">Brando d'Abruzzo</option>
                                 <option value="Ciocolata Sorbett">Ciocolata Sorbett</option>
                             </select>
-                             <label for="newdishReview" id="newdishChefErrorLabel" class="form-label text-start d-none" style="color: red; display: none;">ERROR</label>
+                             <label for="newdishReview" id="newdishChefErrorLabel" class="form-label text-start d-none" style="color: red;">ERROR</label>
 
                             <label for="newdishReview" class="form-label text-start d-block">Food Critic
                                 Review</label>
                             <input type="number" name="newdishReview" id="newdishReview" step="0.5" min="1" max="5"
                                 class="form-control mb-3" value="{{dish.foodCriticReview}}">
-                            <label for="newdishReview" id="newdishReviewErrorLabel" class="form-label text-start d-none" style="color: red; display: none;">ERROR</label>
+                            <label for="newdishReview" id="newdishReviewErrorLabel" class="form-label text-start d-none" style="color: red;">ERROR</label>
 
 
 
                             <label for="newdishPrice" class="form-label text-start d-block">Dish Price</label>
                             <input type="number" class="form-control mb-3" name="newdishPrice" step="1"
                                 id="newdishPrice" min="0" max="1000" value="{{dish.price}}" required>
-                                 <label for="newdishReview" id="newdishPriceErrorLabel" class="form-label text-start d-none" style="color: red; display: none;">ERROR</label>
+                                 <label for="newdishReview" id="newdishPriceErrorLabel" class="form-label text-start d-none" style="color: red;">ERROR</label>
 
                             <label for="newdishDescription" class="form-label text-start d-block">Enter Dish
                                 Description</label>
                             <textarea class="form-control mb-3" name="newdishDescription" id="newdishDescription"
                                 placeholder="Tell us about your dish!" required>{{dish.dishDescription}}</textarea>
-                                 <label for="newdishReview" id="newdishDescriptionErrorLabel" class="form-label text-start d-none" style="color: red; display: none;">ERROR</label>
+                                 <label for="newdishReview" id="newdishDescriptionErrorLabel" class="form-label text-start d-none" style="color: red;">ERROR</label>
 
 
                             <label for="newdishImage" class="form-label text-start d-block">Dish Image</label>
