@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
     formulario.addEventListener('submit', async (event) => {//Careful with the async
         event.preventDefault();
 
+        console.log("ENTRO A LA FUNCION DE VALIDACION");
         const formData = new FormData(event.target);
         let errorFlag = false;
 
@@ -29,10 +30,10 @@ document.addEventListener('DOMContentLoaded', () => {
         let errorName = document.getElementById("newDishNameErrorLabel");
         errorName.classList.replace("d-block", "d-none");
 
-        let errorHealingProperties = document.getElementById("newDishHealingPropertiesErrorLabel");
+        let errorHealingProperties = document.getElementById("newdishHealingPropertiesErrorLabel");
         errorHealingProperties.classList.replace("d-block", "d-none");
 
-        let errorTypeOfMeal = document.getElementById("newdishTypeofMealErrorLabel");
+        let errorTypeOfMeal = document.getElementById("newdishTypeofmealErrorLabel");
         errorTypeOfMeal.classList.replace("d-block", "d-none");
 
         let errorChef = document.getElementById("newdishChefErrorLabel");
@@ -46,6 +47,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         let errorDescription = document.getElementById("newdishDescriptionErrorLabel");
         errorDescription.classList.replace("d-block", "d-none");
+
+        let errorImage = document.getElementById("newdishImageErrorLabel");
+        errorImage.classList.replace("d-block", "d-none");
         //----------------------
 
 
@@ -91,8 +95,8 @@ document.addEventListener('DOMContentLoaded', () => {
             errorDishPrice.classList.replace("d-none", "d-block");
         } else if (!Number.isFinite(infoDishPriceNumber) || infoDishPriceNumber < 0 || infoDishPriceNumber > 1000) {
             errorFlag = true;
-            errorDishReview.innerHTML = "The price must be between 0 and 1000, with at most two decimal places";
-            errorDishReview.classList.replace("d-none", "d-block");
+            errorDishPrice.innerHTML = "The price must be between 0 and 1000, with at most two decimal places";
+            errorDishPrice.classList.replace("d-none", "d-block");
         }
 
         if (!infoDishDescription) {
@@ -101,11 +105,36 @@ document.addEventListener('DOMContentLoaded', () => {
             errorDescription.classList.replace("d-none", "d-block");
         }
 
+        if (!document.getElementById("newDishImage").files.length) {
+            errorFlag = true;
+            errorImage.innerHTML = "Please select an image";
+            errorImage.classList.replace("d-none", "d-block");
+        }
+
         if (!errorFlag) {
-            const response = await fetch("/new_dish", {
+            let endpoint;
+            console.log("HOLAA")
+            console.log(document.getElementById("formMode").getAttribute("value"));
+
+            if (document.getElementById("formMode").getAttribute("value") === "edit") {
+                console.log(document.getElementById("dishId").getAttribute("value"));
+                endpoint = `/edit_dish/${document.getElementById("dishId").getAttribute("value")}`;
+            } else {
+                endpoint = "/new_dish";
+            }
+
+            const response = await fetch(endpoint, {
                 method: "POST",
-                body: new URLSearchParams(formData)
+                 body: formData
             });
+            
+            //To remove the pending image (on the pending folder) if the dish was created successfully
+            if (response.ok) {
+                const cleanupResponse = await fetch('/remove-pending-image');
+                if (!cleanupResponse.ok) {
+                    console.error('Could not remove pending images.');
+                }
+            }
 
             console.log(response.status);
             console.log(response.ok);

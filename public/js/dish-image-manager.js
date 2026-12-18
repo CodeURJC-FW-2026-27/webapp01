@@ -14,6 +14,8 @@
         const textNotImage = document.getElementById('notImageSelected');
         const imageInput = document.getElementById('newDishImage');
         const dishImagePreview = document.getElementById('dishImagePreview');
+        const errorImage = document.getElementById('newdishImageErrorLabel');
+
         
         if(imageInput.files && imageInput.files[0]){
 
@@ -38,7 +40,7 @@
                     return;
                 }
                  
-
+                errorImage.hidden = true;
                 imageAndButtonPreview.hidden=false;
                 textNotImage.hidden=true;
 

@@ -4,7 +4,7 @@ import path from 'node:path';
 
 import * as board from '../board.js';
 import { UPLOADS_FOLDER_NAME } from '../services/load_initdata.js';
-import { editUpload, PENDING_UPLOADS_FOLDER_NAME, removeImagePending } from './images.router.js';
+import { editUpload, PENDING_UPLOADS_FOLDER_NAME, removeAllPendingImages, removeImagePending } from './images.router.js';
 import {
     isValidPrice,
     getDishFormFields,
@@ -43,7 +43,7 @@ router.get('/edit_dish', async (req, res) => {
     });
 });
 
-router.post('/dish/:id/edit', editUpload.single('newdishImage'), async (req, res) => {
+router.post('/edit_dish/:id', editUpload.single('newdishImage'), async (req, res) => {
     const dishId = req.params.id;
     const name = typeof req.body.newdishName === 'string' ? req.body.newdishName.trim() : '';
     const numberPrice = isValidPrice(req.body.newdishPrice) ? Number(req.body.newdishPrice) : NaN;  //Mirar luego como se tiene que poner 
@@ -95,7 +95,7 @@ router.post('/dish/:id/edit', editUpload.single('newdishImage'), async (req, res
         await removeImagePending(stagedImage);
         return res.status(400).render('error', {
             errorMessage: 'The dish name cannot be empty.',
-            returnFormUrl: `/dish/${encodeURIComponent(dishId)}/edit`,
+            returnFormUrl: `/edit_dish?dishId=${encodeURIComponent(dishId)}`,
             returnFormFields: getDishFormFields(req.body)
         });
     }
@@ -103,7 +103,7 @@ router.post('/dish/:id/edit', editUpload.single('newdishImage'), async (req, res
         await removeImagePending(stagedImage);
         return res.status(400).render('error', {
             errorMessage: 'The price must be between 0 and 1000, with at most two decimal places.',
-            returnFormUrl: `/dish/${encodeURIComponent(dishId)}/edit`,
+            returnFormUrl: `/edit_dish?dishId=${encodeURIComponent(dishId)}`,
             returnFormFields: getDishFormFields(req.body)
         });
     }
@@ -134,7 +134,7 @@ router.post('/dish/:id/edit', editUpload.single('newdishImage'), async (req, res
         await removeImagePending(stagedImage);
         return res.status(400).render('error', {
             errorMessage: 'A dish with this name already exists.',
-            returnFormUrl: `/dish/${encodeURIComponent(dishId)}/edit`,
+            returnFormUrl: `/edit_dish?dishId=${encodeURIComponent(dishId)}`,
             returnFormFields: getDishFormFields(req.body)
         });
     }
@@ -154,7 +154,7 @@ router.post('/dish/:id/edit', editUpload.single('newdishImage'), async (req, res
         return renderConfirmation(res, {
             title: `Save changes to ${name}?`,
             message: 'Update this dish with the submitted details?',
-            confirmUrl: `/dish/${encodeURIComponent(dishId)}/edit`,
+            confirmUrl: `/edit_dish/${encodeURIComponent(dishId)}`,
             fields: [
                 ['newdishName', name],
                 ['newdishHealingProperties', req.body.newdishHealingProperties || ''],
@@ -172,7 +172,7 @@ router.post('/dish/:id/edit', editUpload.single('newdishImage'), async (req, res
         if (path.basename(stagedImage) !== stagedImage) {
             return res.status(400).render('error', {
                 errorMessage: 'The uploaded image is invalid.',
-                returnFormUrl: `/dish/${encodeURIComponent(dishId)}/edit`,
+                returnFormUrl: `/edit_dish?dishId=${encodeURIComponent(dishId)}`,
                 returnFormFields: getDishFormFields(req.body)
             });
         }
@@ -186,7 +186,7 @@ router.post('/dish/:id/edit', editUpload.single('newdishImage'), async (req, res
             console.error(error);
             return res.status(400).render('error', {
                 errorMessage: 'The uploaded image is no longer available. Please try again.',
-                returnFormUrl: `/dish/${encodeURIComponent(dishId)}/edit`,
+                returnFormUrl: `/edit_dish?dishId=${encodeURIComponent(dishId)}`,
                 returnFormFields: getDishFormFields(req.body)
             });
         }
@@ -200,7 +200,7 @@ router.post('/dish/:id/edit', editUpload.single('newdishImage'), async (req, res
         if (stagedImage) await fs.rm(path.join(UPLOADS_FOLDER_NAME, stagedImage), { force: true });
         return res.status(500).render('error', {
             errorMessage: 'A database error occurred while updating the dish.',
-            returnFormUrl: `/dish/${encodeURIComponent(dishId)}/edit`,
+            returnFormUrl: `/edit_dish?dishId=${encodeURIComponent(dishId)}`,
             returnFormFields: getDishFormFields(req.body)
         });
     }
@@ -209,7 +209,7 @@ router.post('/dish/:id/edit', editUpload.single('newdishImage'), async (req, res
         if (stagedImage) await fs.rm(path.join(UPLOADS_FOLDER_NAME, stagedImage), { force: true });
         return res.status(400).render('error', {
             errorMessage: 'The dish could not be updated.',
-            returnFormUrl: `/dish/${encodeURIComponent(dishId)}/edit`,
+            returnFormUrl: `/edit_dish?dishId=${encodeURIComponent(dishId)}`,
             returnFormFields: getDishFormFields(req.body)
         });
     }
@@ -217,6 +217,7 @@ router.post('/dish/:id/edit', editUpload.single('newdishImage'), async (req, res
     if (stagedImage && currentDish.imageFilename && currentDish.imageFilename !== stagedImage) {
         await fs.rm(path.join(UPLOADS_FOLDER_NAME, currentDish.imageFilename), { force: true });
     }
+    await removeAllPendingImages();
     return res.redirect(303, `/show_dish?dishId=${encodeURIComponent(dishId)}`);
 });
 

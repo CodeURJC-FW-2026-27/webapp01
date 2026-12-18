@@ -20,7 +20,7 @@ router.get('/scrollIndex', async (req, res) => {
 
     const { dishes } = await board.getDishesPage(filter, page);
 
-    res.render('dishIndex', { dishes });
+    res.render('dishItem', { dishes });
 });
 
 export default router;

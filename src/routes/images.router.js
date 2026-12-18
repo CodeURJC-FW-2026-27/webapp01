@@ -28,6 +28,13 @@ export async function removeImagePending(filename){
     }
 } 
 
+export async function removeAllPendingImages() {
+    const filenames = await fs.readdir(PENDING_UPLOADS_FOLDER_NAME);
+    await Promise.all(filenames.map(filename =>
+        fs.rm(path.join(PENDING_UPLOADS_FOLDER_NAME, filename), { recursive: true, force: true })
+    ));
+}
+
 const router = express.Router();
 
 // Routes to return the download image
@@ -70,16 +77,14 @@ router.post('/save-pending-image', editUpload.single('dishImage'), async (req, r
 });
 
 
-//todavia no hice nada con esto, pero lo dejo preparado para cuando haga la funcionalidad de eliminar imagenes pendientes
-router.get('/remove-pending-image/:filename', (req, res) => {
-    const filename = req.params.filename;
-    if (path.basename(filename) !== filename) {
-        return res.status(404).render('error', {
-            errorMessage: 'The requested image could not be found.'
-        });
+router.get('/remove-pending-image', async (req, res) => {
+    try {
+        await removeAllPendingImages();
+        return res.sendStatus(204);
+    } catch (error) {
+        console.error('Could not remove pending images:', error);
+        return res.sendStatus(500);
     }
-
-    
 });
 
 export default router;

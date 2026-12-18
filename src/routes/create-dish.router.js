@@ -4,7 +4,7 @@ import path from 'node:path';
 
 import * as board from '../board.js';
 import { UPLOADS_FOLDER_NAME } from '../services/load_initdata.js';
-import { editUpload, PENDING_UPLOADS_FOLDER_NAME, removeImagePending } from './images.router.js';
+import { editUpload, PENDING_UPLOADS_FOLDER_NAME, removeAllPendingImages, removeImagePending } from './images.router.js';
 import {
     isValidPrice,
     getDishFormFields,
@@ -172,6 +172,7 @@ router.post('/new_dish', editUpload.single('newdishImage'), async (req, res) => 
             return errorPage(500, 'The dish could not be saved.');
         }
 
+        await removeAllPendingImages();
         return res.redirect(303, '/');
     } catch (error) {
         console.error(error);
