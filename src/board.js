@@ -20,6 +20,13 @@ export async function deletePost(id) {
     return await posts.findOneAndDelete({ _id: new ObjectId(id) });
 }
 
+export async function getLastID(){
+     let lastDish= await posts.findOne({}, {
+        sort: { _id: -1 }
+    });
+    return lastDish._id;
+}
+
 export async function deletePosts() {
 
     return await posts.deleteMany();

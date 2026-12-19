@@ -1,15 +1,12 @@
-//TODO falta redirigir de nuevo a index despues de meter un plato
+
 document.addEventListener('DOMContentLoaded', () => {
     var formulario = document.getElementById("productForm");
     formulario.addEventListener('submit', async (event) => {//Careful with the async
         event.preventDefault();
 
-        console.log("ENTRO A LA FUNCION DE VALIDACION");
         const formData = new FormData(event.target);
         let errorFlag = false;
         let dialogMessage = "";
-        console.log(formData);
-        console.log('------------------');
         //------------------------
         //Form values:
         let infoName = document.getElementById("newdishName")?.value.trim();
@@ -62,14 +59,14 @@ document.addEventListener('DOMContentLoaded', () => {
             errorFlag = true;
             errorName.innerHTML = "The first letter must be a capital letter!";
             errorName.classList.replace("d-none", "d-block");
-            // errorName.hidden=false;
+
             dialogMessage += "The first letter of the name must be a capital letter!\n";
         }
         if (!infoHealingProperties) {
             errorFlag = true;
             errorHealingProperties.innerHTML = "This cannot be empty!";
             errorHealingProperties.classList.replace("d-none", "d-block");
-            // errorHealingProperties.hidden=false;
+
             dialogMessage += "You cant skip the Healing Properties!\n";
         }
 
@@ -77,14 +74,14 @@ document.addEventListener('DOMContentLoaded', () => {
             errorFlag = true;
             errorTypeOfMeal.innerHTML = "This must be selected!";
             errorTypeOfMeal.classList.replace("d-none", "d-block");
-            // errorTypeOfMeal.hidden=false;
+
             dialogMessage += "The type of meal must be selected!\n";
         }
         if (!infoChef) {
             errorFlag = true;
             errorChef.innerHTML = "This must be selected!";
             errorChef.classList.replace("d-none", "d-block");
-            // errorChef.hidden=false;
+
             dialogMessage += "The chef must be selected!\n";
         }
 
@@ -93,14 +90,12 @@ document.addEventListener('DOMContentLoaded', () => {
             errorFlag = true;
             errorDishReview.innerHTML = "This cannot be empty";
             errorDishReview.classList.replace("d-none", "d-block");
-            // errorDishReview.hidden=false;
             dialogMessage += "The food critic review can't be empty!\n";
         } else if (!Number.isFinite(infoFoodCriticReviewNumber) || infoFoodCriticReviewNumber < 0 || infoFoodCriticReviewNumber > 1000) {
             errorFlag = true;
-            //TODO comprobar si era esta tambien la comprobacion pa la review
             errorDishReview.innerHTML = "The review must be between 0 and 1000, with at most two decimal places";
             errorDishReview.classList.replace("d-none", "d-block");
-            // errorDishReview.hidden=false;
+
             dialogMessage += "The review must be between 0 and 1000, with at most two decimal places!\n";
         }
 
@@ -109,13 +104,11 @@ document.addEventListener('DOMContentLoaded', () => {
             errorFlag = true;
             errorDishPrice.innerHTML = "This cannot be empty";
             errorDishPrice.classList.replace("d-none", "d-block");
-            // errorDishPrice.hidden=false;
             dialogMessage += "The dish price can't be empty!\n";
         } else if (!Number.isFinite(infoDishPriceNumber) || infoDishPriceNumber < 0 || infoDishPriceNumber > 1000) {
             errorFlag = true;
             errorDishPrice.innerHTML = "The price must be between 0 and 1000, with at most two decimal places";
             errorDishPrice.classList.replace("d-none", "d-block");
-            // errorDishPrice.hidden=false;
             dialogMessage += "The price must be between 0 and 1000, with at most two decimal places\n";
         }
 
@@ -123,7 +116,6 @@ document.addEventListener('DOMContentLoaded', () => {
             errorFlag = true;
             errorDescription.innerHTML = "This cannot be empty";
             errorDescription.classList.replace("d-none", "d-block");
-            // errorDescription.hidden=false;
             dialogMessage += "The description can't be empty!\n";
         }
 
@@ -131,17 +123,13 @@ document.addEventListener('DOMContentLoaded', () => {
             errorFlag = true;
             errorImage.innerHTML = "Please select an image";
             errorImage.classList.replace("d-none", "d-block");
-            // errorImage.hidden=false;
             dialogMessage += "Select an image!\n";
         }
 
         if (!errorFlag) {
             let endpoint;
-            console.log("HOLAA")
-            console.log(document.getElementById("formMode").getAttribute("value"));
 
             if (document.getElementById("formMode").getAttribute("value") === "edit") {
-                console.log(document.getElementById("dishId").getAttribute("value"));
                 endpoint = `/edit_dish/${document.getElementById("dishId").getAttribute("value")}`;
             } else {
                 endpoint = "/new_dish";
@@ -156,32 +144,42 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
                 var dishData = await response.json();
+                console.log(dishData);
+                console.log(response.status);
+                console.log(response.ok);
 
                 //To remove the pending image (on the pending folder) if the dish was created successfully
                 if (response.ok) {
+                    console.log("DishErrorMessage: " + dishData.dishErrorMessage);
                     const cleanupResponse = await fetch('/remove-pending-image');
                     if (!cleanupResponse.ok) {
                         console.error('Could not remove pending images.');
                     }
+
                     alert("Plato insertado correctamente!");
                     //Relocates to INDEX if everything's ok from ajax (No need to touch router for this)
-                    window.location.href = "/";
+                    // window.location.href = "/";
+                    console.log("ANTES DEL SEGUNDO FETCH");
+                    let response2 = await fetch('/new_dish/toEdit', {
+                        method: "POST",
+                        body: formData
+                    })
+                    console.log("DESPUES DEL SEGUNDO FETCH");
+                    const data=await response2.json();
+
+                    //This goes to the edit router
+                    if(response2.ok){
+                        window.location.href=`/edit_dish?dishId=${data.newId}`;
+                    }
 
 
                 } else {
                     if (dishData.dishErrorMessage !== '') {
                         errorName.innerHTML = 'This dish name already exists!';
-                        // errorName.hidden = false;
                         errorName.classList.replace("d-none", "d-block");
 
                     }
                 }
-                console.log(response.status);
-                console.log(response.ok);
-
-
-                console.log("Llega hasta aqui");
-                console.log(dishData);
             }
 
 
