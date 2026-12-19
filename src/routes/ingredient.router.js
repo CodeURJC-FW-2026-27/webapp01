@@ -7,115 +7,70 @@ const router = express.Router();
 
 router.post('/dish/:id/ingredient', async (req, res) => {
     const dishId = req.params.id;
-    if (req.body.confirmed === 'no') {
-        return res.redirect(303, `/show_dish?dishId=${encodeURIComponent(dishId)}`);
-    }
     const ingredientName = typeof req.body.name === 'string' ? req.body.name.trim() : '';
 
     if (!ingredientName) {
-        return res.status(400).render('error', { dishId, errorMessage: 'The ingredient name cannot be empty.' });
+        return res.status(400).json({ errors: { name: "Ingredient name can't be empty." } });
     }
 
-    const dish = await board.getPost(dishId);
-    if (!dish) {
-        return res.status(404).render('error', { errorMessage: 'Dish not found.' });
-    }
-
-    const dishIngredients = Array.isArray(dish.ingredients) ? dish.ingredients : [];
-    const ingredientExists = dishIngredients.some(ingredient =>
-        ingredient.name.toLowerCase() === ingredientName.toLowerCase()
-    );
-    if (ingredientExists) {
-        return res.status(400).render('error', { dishId, errorMessage: 'This ingredient already exists in the dish.' });
-    }
-
-    const newIngredient = {
-        name: ingredientName,
-        lactoseIntolerancy: req.body.lactoseIntolerancy === 'true',
-        celiac: req.body.celiac === 'true',
-        organic: req.body.organic === 'true',
-        vegan: req.body.vegan === 'true'
-    };
-
-    if (req.body.confirmed !== 'yes') {
-        return renderConfirmation(res, {
-            title: `Add ${ingredientName}?`,
-            message: 'Add this ingredient to the dish?',
-            confirmUrl: `/dish/${encodeURIComponent(dishId)}/ingredient`,
-            fields: [
-                ['name', newIngredient.name],
-                ['lactoseIntolerancy', String(newIngredient.lactoseIntolerancy)],
-                ['celiac', String(newIngredient.celiac)],
-                ['organic', String(newIngredient.organic)],
-                ['vegan', String(newIngredient.vegan)]
-            ]
-        });
-    }
-
-    const success = await board.addIngredientDish(dishId, newIngredient);
-    if (success) {
-        return res.redirect(303, `/show_dish?dishId=${encodeURIComponent(dishId)}`);
-    }
-    return res.status(400).render('error', {
-        dishId,
-        errorMessage: 'The ingredient could not be added to the dish.'
-    });
-});
-
-router.get('/dish/:id/ingredient/delete', async (req, res) => {
-    const dishId = req.params.id;
-    const ingredientName = req.query.name;
-    try {
+    try { // We add a try catch in case the error doesn't come from the form, but instead from board functions.
         const dish = await board.getPost(dishId);
-        if (!dish || !dish.ingredients?.some(ingredient => ingredient.name === ingredientName)) {
-            return res.status(404).render('error', {
-                dishId,
-                errorMessage: 'The ingredient could not be found in this dish.'
-            });
+        if (!dish) {
+            return res.status(404).json({ errors: { reason: 'Dish not found.' } });
         }
 
-        return renderConfirmation(res, {
-            title: `Remove ${ingredientName}?`,
-            message: 'This will remove the ingredient from the dish.',
-            confirmUrl: `/dish/${encodeURIComponent(dishId)}/ingredient/delete?name=${encodeURIComponent(ingredientName)}`
-        });
+        const dishIngredients = Array.isArray(dish.ingredients) ? dish.ingredients : [];
+        const ingredientExists = dishIngredients.some(ingredient =>
+            ingredient.name.toLowerCase() === ingredientName.toLowerCase()
+        );
+        if (ingredientExists) {
+            return res.status(400).json({ errors: { name: 'This ingredient already exists in the dish.' } });
+        }
+
+        const newIngredient = {
+            name: ingredientName,
+            lactoseIntolerancy: req.body.lactoseIntolerancy === 'true',
+            celiac: req.body.celiac === 'true',
+            organic: req.body.organic === 'true',
+            vegan: req.body.vegan === 'true'
+        };
+
+        const success = await board.addIngredientDish(dishId, newIngredient);
+        if (!success) {
+            return res.status(400).json({ errors: { reason: "The ingredient couldn't be added to the dish." } });
+        }
+        else {
+            return res.status(201).json({ ingredient: newIngredient });
+        };
+
     } catch (error) {
         console.error(error);
-        return res.status(500).render('error', {
-            dishId,
-            errorMessage: 'A database error occurred while deleting the ingredient.'
-        });
-    }
+        return res.status(500).json({ errors: { reason: 'A database error occurred while adding the ingredient.' } });
+    };
 });
+
+
 
 router.post('/dish/:id/ingredient/delete', async (req, res) => {
     const dishId = req.params.id;
     const ingredientName = req.query.name;
-    if (req.body.confirmed === 'no') {
-        return res.redirect(303, `/show_dish?dishId=${encodeURIComponent(dishId)}`);
-    }
-    if (req.body.confirmed !== 'yes') {
-        return res.status(400).render('error', {
-            dishId,
-            errorMessage: 'Choose whether to continue with the operation.'
-        });
-    }
 
-    try {
+    try { // We add a try catch in case the error doesn't come from deleting the ingredient, but instead from board functions.
+       
+        const dish = await board.getPost(dishId);
+        if (!dish || !dish.ingredients?.some(ingredient => ingredient.name === ingredientName)) {
+            return res.status(400).json( { errors: { reason: "This ingredient couldn't be found on the dish"} });
+        }
+       
         const success = await board.deleteIngredientDish(dishId, ingredientName);
         if (!success) {
-            return res.status(404).render('error', {
-                dishId,
-                errorMessage: 'The ingredient could not be found or deleted from the dish.'
-            });
+            return res.status(400).json({ errors: { reason: "The ingredient couldn't be deleted from the dish." } });
         }
-        return res.redirect(303, `/show_dish?dishId=${encodeURIComponent(dishId)}`);
+        return res.sendStatus(204); // Returns a 204 No Content status code to indicate successful deletion without returning any content.
     } catch (error) {
         console.error(error);
-        return res.status(500).render('error', {
-            dishId,
-            errorMessage: 'A database error occurred while deleting the ingredient.'
-        });
+        return res.status(500).json({ errors: { reason: 'A database error occurred while deleting the ingredient.' } });
+
     }
 });
 
