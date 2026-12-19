@@ -1,5 +1,3 @@
-
-
 # Name: Diamond Is Unbreakable
 
 ## Team members:
@@ -166,12 +164,20 @@ Durante el desarrollo también se puede usar `npm run watch` para reiniciar auto
 
 ### Aplicación y acceso a datos
 
-- `src/app.js`: configura Express, el motor de plantillas Mustache, los ficheros estáticos y el procesamiento de formularios; inicia el servidor en el puerto 3000.
-- `src/router.js`: define las rutas de la aplicación para mostrar y filtrar el menú, buscar platos, ver detalles y crear, editar o borrar platos e ingredientes. También selecciona las vistas de confirmación y error.
+- `src/app.js`: configura Express, Mustache, los archivos estáticos y el análisis de formularios; inicia el servidor en el puerto 3000.
+- `src/router.js`: reúne los routers de menú, platos, ingredientes e imágenes y los registra en la aplicación.
 - `src/board.js`: encapsula el acceso a MongoDB y las operaciones sobre platos e ingredientes, como consultas, paginación, inserciones, actualizaciones y borrados.
-- `src/service/load_initdata.js`: crea la carpeta de imágenes subidas y carga los datos e imágenes de ejemplo cuando la colección está vacía.
-- `src/service/index.service.js`: prepara los primeros seis platos del menú según el filtro activo.
-- `src/service/menu-categories.js`: define los valores y etiquetas de las categorías del menú.
+- `src/config/load_initdata.js`: crea las carpetas de imágenes y carga los datos e imágenes de ejemplo cuando la colección `DISHES` está vacía.
+- `src/config/menu-categories.js`: define las categorías disponibles en el menú y sus enlaces de filtrado.
+- `src/routes/menu.router.js`: gestiona las páginas principales, los filtros por categoría y nombre, y la vista de detalle de un plato.
+- `src/routes/create-dish.router.js`: gestiona la creación de platos y sus validaciones.
+- `src/routes/edit-dish.router.js`: gestiona la carga y actualización de platos existentes.
+- `src/routes/delete-dish.router.js`: gestiona la confirmación y eliminación de platos.
+- `src/routes/ingredient.router.js`: gestiona la creación y edición de ingredientes asociados a un plato.
+- `src/routes/images.router.js`: gestiona imágenes pendientes, imágenes definitivas y las rutas de descarga de imágenes.
+- `src/routes/route-helpers.js`: contiene validaciones y funciones auxiliares compartidas por los routers, como la generación de páginas de confirmación.
+- `src/routes/ajax/ingredient.router.js`: gestiona mediante AJAX la eliminación de ingredientes.
+- `src/routes/ajax/scrollRouter.js`: atiende las peticiones AJAX para comprobar y cargar nuevas páginas del menú.
 
 ### Vistas HTML de Express
 
@@ -192,8 +198,12 @@ Durante el desarrollo también se puede usar `npm run watch` para reiniciar auto
 - `public/css/styles.css`: estilos generales y tema visual compartido.
 - `public/css/menu.css`: estilos del menú y sus elementos.
 - `public/css/details.css`: estilos de la página de detalle del plato y sus ingredientes.
-- `public/css/new_dish.css`: estilos de los formularios de platos.
-- `public/js/scripts.js`: comportamiento JavaScript del lado del cliente.
+- `public/css/new_dish.css`: estilos de los formularios de creación y edición de platos.
+- `public/js/scripts.js`: comportamiento JavaScript común del lado del cliente.
+- `public/js/scrollIndex.js`: implementa la carga dinámica de nuevas páginas del menú mediante AJAX.
+- `public/js/dish-detail-ingredients.js`: gestiona la creación y edición de ingredientes desde la vista de detalle.
+- `public/js/dish-image-manager.js`: gestiona la carga, previsualización y eliminación de imágenes pendientes.
+- `public/js/validationsElementNew_Edit.js`: contiene las validaciones del cliente para formularios de platos.
 - `public/jsonfiles/dishesbbdd_mongodb.json`: datos iniciales de los platos de ejemplo que se insertan en MongoDB si la colección está vacía.
 - `public/images/example_dishes/`: imágenes asociadas a los platos de ejemplo; se copian a `uploads/` para que la aplicación pueda servirlas.
 - `public/images/`: imágenes decorativas del restaurante, fondos, iconos y otros recursos gráficos usados por las vistas.

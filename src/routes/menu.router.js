@@ -1,7 +1,7 @@
 import express from 'express';
 
 import * as board from '../board.js';
-import { getMenuCategories } from '../services/menu-categories.js';
+import { getMenuCategories } from '../config/menu-categories.js';
 
 const router = express.Router();
 

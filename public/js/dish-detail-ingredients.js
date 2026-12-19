@@ -84,7 +84,7 @@ async function deleteIngredient(id, ingredientName) {
 
     try {
 
-        const url = `/dish/${id}/ingredient/delete?name=${ingredientName}`;
+        const url = `/delete_dish_ingredient/${id}?name=${ingredientName}`;
         const response = await fetch(url, { method: 'POST' }); // The navegator can anticipate get requests, so it's safer to use a post method even if it's not a form
 
         if (response.ok) {

@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 import * as board from '../board.js';
-import { UPLOADS_FOLDER_NAME } from '../services/load_initdata.js';
+import { UPLOADS_FOLDER_NAME } from '../config/load_initdata.js';
 import { editUpload, PENDING_UPLOADS_FOLDER_NAME, removeAllPendingImages, removeImagePending } from './images.router.js';
 import {
     isValidPrice,

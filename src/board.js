@@ -1,5 +1,5 @@
 import { MongoClient, ObjectId } from 'mongodb';
-import { MENU_CATEGORIES } from './services/menu-categories.js';
+import { MENU_CATEGORIES } from './config/menu-categories.js';
 
 const client = new MongoClient('mongodb://localhost:27017');
 

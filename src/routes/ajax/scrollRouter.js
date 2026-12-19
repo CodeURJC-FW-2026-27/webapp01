@@ -1,5 +1,5 @@
 import express from 'express';
-import * as board from '../board.js';
+import * as board from '../../board.js';
 
 const router = express.Router();
 

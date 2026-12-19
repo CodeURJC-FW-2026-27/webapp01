@@ -4,7 +4,7 @@ import path from 'node:path';
 import multer from 'multer';
 
 import * as board from '../board.js';
-import { UPLOADS_FOLDER_NAME } from '../services/load_initdata.js';
+import { UPLOADS_FOLDER_NAME } from '../config/load_initdata.js';
 
 export const PENDING_UPLOADS_FOLDER_NAME = path.join(UPLOADS_FOLDER_NAME, 'pending');
 await fs.mkdir(PENDING_UPLOADS_FOLDER_NAME, { recursive: true });
