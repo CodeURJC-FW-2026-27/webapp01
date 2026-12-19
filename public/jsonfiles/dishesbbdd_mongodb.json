@@ -1146,5 +1146,724 @@
         "vegan": true
       }
     ]
+  },
+  {
+    "name": "Sticky Fingers Supplì al Telefono",
+    "healingProperties": "A fictional burst of stamina that makes even the longest journey feel like a short stroll.",
+    "dishDescription": "Roman-style fried rice croquettes with a crisp golden crust, a tomato and rice filling, and a molten mozzarella centre that stretches when pulled apart. Served with a spoonful of rich tomato sauce.",
+    "typeOfMeal": "Starters",
+    "chef": "Bruno Bucciarati",
+    "foodCriticReview": 4.8,
+    "price": 9.5,
+    "imageFilename": "sticky_fingers_suppli_al_telefono.png",
+    "ingredients": [
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd5012e"
+        },
+        "name": "Arborio rice",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": false,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd5012f"
+        },
+        "name": "Tomato passata",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": true,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50130"
+        },
+        "name": "Mozzarella",
+        "lactoseIntolerancy": true,
+        "celiac": true,
+        "organic": false,
+        "vegan": false
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50131"
+        },
+        "name": "Breadcrumbs",
+        "lactoseIntolerancy": false,
+        "celiac": false,
+        "organic": false,
+        "vegan": false
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50132"
+        },
+        "name": "Egg",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": false,
+        "vegan": false
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50133"
+        },
+        "name": "Vegetable broth",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": false,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50134"
+        },
+        "name": "Parsley",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": true,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50135"
+        },
+        "name": "Olive oil",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": true,
+        "vegan": true
+      }
+    ]
+  },
+  {
+    "name": "Crazy Diamond Bruschetta al Pomodoro",
+    "healingProperties": "Its bright flavours are said to bring a gloomy appetite back to life.",
+    "dishDescription": "Toasted slices of rustic Italian bread topped with diced ripe tomatoes, fresh basil, finely chopped garlic, and a generous drizzle of extra virgin olive oil.",
+    "typeOfMeal": "Starters",
+    "chef": "Tonio Trussardi",
+    "foodCriticReview": 4.6,
+    "price": 8.0,
+    "imageFilename": "crazy_diamond_bruschetta_al_pomodoro.png",
+    "ingredients": [
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50136"
+        },
+        "name": "Rustic wheat bread",
+        "lactoseIntolerancy": false,
+        "celiac": false,
+        "organic": false,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50137"
+        },
+        "name": "Cherry tomatoes",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": true,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50138"
+        },
+        "name": "Garlic",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": true,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50139"
+        },
+        "name": "Fresh basil",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": true,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd5013a"
+        },
+        "name": "Extra virgin olive oil",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": true,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd5013b"
+        },
+        "name": "Sea salt",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": false,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd5013c"
+        },
+        "name": "Black pepper",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": false,
+        "vegan": true
+      }
+    ]
+  },
+  {
+    "name": "Echoes Act III Spaghetti alla Carbonara",
+    "healingProperties": "A legendary comfort dish believed to silence the loudest rumbling stomach.",
+    "dishDescription": "Al dente spaghetti coated in a silky sauce of egg yolks and Pecorino Romano, finished with crisp guanciale and freshly cracked black pepper. No cream is needed for this Roman classic.",
+    "typeOfMeal": "Main Courses",
+    "chef": "Tonio Trussardi",
+    "foodCriticReview": 4.9,
+    "price": 17.5,
+    "imageFilename": "echoes_act_iii_spaghetti_alla_carbonara.png",
+    "ingredients": [
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd5013d"
+        },
+        "name": "Spaghetti",
+        "lactoseIntolerancy": false,
+        "celiac": false,
+        "organic": false,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd5013e"
+        },
+        "name": "Guanciale",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": false,
+        "vegan": false
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd5013f"
+        },
+        "name": "Egg yolk",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": false,
+        "vegan": false
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50140"
+        },
+        "name": "Pecorino Romano",
+        "lactoseIntolerancy": true,
+        "celiac": true,
+        "organic": false,
+        "vegan": false
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50141"
+        },
+        "name": "Black pepper",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": false,
+        "vegan": true
+      }
+    ]
+  },
+  {
+    "name": "Golden Wind Pizza Margherita",
+    "healingProperties": "A fictional golden aura of optimism accompanies every freshly baked slice.",
+    "dishDescription": "A classic Neapolitan pizza with a soft, blistered crust, San Marzano tomato sauce, creamy mozzarella, fresh basil leaves, and a light drizzle of extra virgin olive oil.",
+    "typeOfMeal": "Main Courses",
+    "chef": "Gio-Gio Gourmand",
+    "foodCriticReview": 4.8,
+    "price": 14.5,
+    "imageFilename": "golden_wind_pizza_margherita.png",
+    "ingredients": [
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50142"
+        },
+        "name": "Wheat pizza dough",
+        "lactoseIntolerancy": false,
+        "celiac": false,
+        "organic": false,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50143"
+        },
+        "name": "San Marzano tomatoes",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": true,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50144"
+        },
+        "name": "Mozzarella",
+        "lactoseIntolerancy": true,
+        "celiac": true,
+        "organic": false,
+        "vegan": false
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50145"
+        },
+        "name": "Fresh basil",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": true,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50146"
+        },
+        "name": "Extra virgin olive oil",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": true,
+        "vegan": true
+      }
+    ]
+  },
+  {
+    "name": "King Crimson Risotto allo Zafferano",
+    "healingProperties": "Said to grant a moment of perfect focus before the next great decision.",
+    "dishDescription": "Creamy Carnaroli rice slowly cooked with saffron and warm broth, then finished with butter and Parmigiano Reggiano for a rich Milanese-style risotto.",
+    "typeOfMeal": "Main Courses",
+    "chef": "Tonio Trussardi",
+    "foodCriticReview": 4.9,
+    "price": 19.0,
+    "imageFilename": "king_crimson_risotto_allo_zafferano.png",
+    "ingredients": [
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50147"
+        },
+        "name": "Carnaroli rice",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": false,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50148"
+        },
+        "name": "Saffron",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": false,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50149"
+        },
+        "name": "Beef broth",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": false,
+        "vegan": false
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd5014a"
+        },
+        "name": "Butter",
+        "lactoseIntolerancy": true,
+        "celiac": true,
+        "organic": false,
+        "vegan": false
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd5014b"
+        },
+        "name": "Onion",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": true,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd5014c"
+        },
+        "name": "Parmigiano Reggiano",
+        "lactoseIntolerancy": true,
+        "celiac": true,
+        "organic": false,
+        "vegan": false
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd5014d"
+        },
+        "name": "Dry white wine",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": false,
+        "vegan": true
+      }
+    ]
+  },
+  {
+    "name": "The World Ossobuco alla Milanese",
+    "healingProperties": "Its slow-cooked richness is rumoured to make time stand still at the dinner table.",
+    "dishDescription": "Tender braised veal shank cooked slowly with carrot, celery, onion, white wine, and tomato. Served with its glossy pan sauce and a fresh lemon-parsley gremolata.",
+    "typeOfMeal": "Main Courses",
+    "chef": "Brando d'Abruzzo",
+    "foodCriticReview": 4.9,
+    "price": 26.5,
+    "imageFilename": "the_world_ossobuco_alla_milanese.png",
+    "ingredients": [
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd5014e"
+        },
+        "name": "Veal shank",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": false,
+        "vegan": false
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd5014f"
+        },
+        "name": "Carrot",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": true,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50150"
+        },
+        "name": "Celery",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": true,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50151"
+        },
+        "name": "Onion",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": true,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50152"
+        },
+        "name": "White wine",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": false,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50153"
+        },
+        "name": "Beef broth",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": false,
+        "vegan": false
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50154"
+        },
+        "name": "Tomato paste",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": false,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50155"
+        },
+        "name": "Wheat flour",
+        "lactoseIntolerancy": false,
+        "celiac": false,
+        "organic": false,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50156"
+        },
+        "name": "Olive oil",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": true,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50157"
+        },
+        "name": "Lemon zest",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": true,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50158"
+        },
+        "name": "Parsley",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": true,
+        "vegan": true
+      }
+    ]
+  },
+  {
+    "name": "Cream Starter Cannoli Siciliani",
+    "healingProperties": "A sweet reward that supposedly turns any defeat into a stylish comeback.",
+    "dishDescription": "Crisp, golden Sicilian pastry tubes filled with sweetened sheep-milk ricotta, dotted with dark chocolate chips, and finished with orange zest and chopped pistachios.",
+    "typeOfMeal": "Desserts",
+    "chef": "Ciocolata Sorbett",
+    "foodCriticReview": 4.9,
+    "price": 7.5,
+    "imageFilename": "cream_starter_cannoli_siciliani.png",
+    "ingredients": [
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50160"
+        },
+        "name": "Cannoli pastry shell",
+        "lactoseIntolerancy": false,
+        "celiac": false,
+        "organic": false,
+        "vegan": false
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50161"
+        },
+        "name": "Sheep milk ricotta",
+        "lactoseIntolerancy": true,
+        "celiac": true,
+        "organic": false,
+        "vegan": false
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50162"
+        },
+        "name": "Powdered sugar",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": false,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50163"
+        },
+        "name": "Dark chocolate chips",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": false,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50164"
+        },
+        "name": "Orange zest",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": true,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50165"
+        },
+        "name": "Pistachios",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": false,
+        "vegan": true
+      }
+    ]
+  },
+  {
+    "name": "Heaven Ascension Tiramisu",
+    "healingProperties": "One spoonful is said to make an ordinary afternoon feel transcendent.",
+    "dishDescription": "Layers of espresso-soaked ladyfingers and airy mascarpone cream, finished with a generous dusting of bitter cocoa powder and a delicate hint of Marsala.",
+    "typeOfMeal": "Desserts",
+    "chef": "Ciocolata Sorbett",
+    "foodCriticReview": 4.8,
+    "price": 7.0,
+    "imageFilename": "heaven_ascension_tiramisu.png",
+    "ingredients": [
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50166"
+        },
+        "name": "Mascarpone",
+        "lactoseIntolerancy": true,
+        "celiac": true,
+        "organic": false,
+        "vegan": false
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50167"
+        },
+        "name": "Ladyfingers",
+        "lactoseIntolerancy": false,
+        "celiac": false,
+        "organic": false,
+        "vegan": false
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50168"
+        },
+        "name": "Espresso coffee",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": false,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50169"
+        },
+        "name": "Egg",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": false,
+        "vegan": false
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd5016a"
+        },
+        "name": "Sugar",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": false,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd5016b"
+        },
+        "name": "Cocoa powder",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": false,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd5016c"
+        },
+        "name": "Marsala wine",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": false,
+        "vegan": true
+      }
+    ]
+  },
+  {
+    "name": "Soft and Wet Limonata al Basilico",
+    "healingProperties": "A refreshing fictional boost that makes summer heat seem to disappear.",
+    "dishDescription": "Freshly squeezed lemon juice shaken with chilled water and a touch of sugar, then infused with fragrant basil leaves and served over ice.",
+    "typeOfMeal": "Drinks",
+    "chef": "Tonio Trussardi",
+    "foodCriticReview": 4.7,
+    "price": 4.0,
+    "imageFilename": "soft_and_wet_limonata_al_basilico.png",
+    "ingredients": [
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd5016d"
+        },
+        "name": "Lemon juice",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": true,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd5016e"
+        },
+        "name": "Water",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": false,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd5016f"
+        },
+        "name": "Sugar",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": false,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50170"
+        },
+        "name": "Fresh basil",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": true,
+        "vegan": true
+      },
+      {
+        "_id": {
+          "$oid": "6af79c4aadfb412bddd50171"
+        },
+        "name": "Ice",
+        "lactoseIntolerancy": false,
+        "celiac": true,
+        "organic": false,
+        "vegan": true
+      }
+    ]
   }
+
 ]
