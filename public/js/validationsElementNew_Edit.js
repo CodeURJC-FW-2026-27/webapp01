@@ -161,6 +161,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!cleanupResponse.ok) {
                     console.error('Could not remove pending images.');
                 }
+                //Relocates to INDEX if everything's ok from ajax (No need to touch router for this)
+                window.location.href="/";
+
 
             } else {
                 if (dishData.dishErrorMessage !== '') {
