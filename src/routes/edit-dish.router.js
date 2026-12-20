@@ -44,6 +44,8 @@ router.get('/edit_dish', async (req, res) => {
 router.post('/edit_dish/:id', uploadMulter.single('newdishImage'), async (req, res) => {
 
     const dishId = req.params.id;
+    const currentDish = await board.getPost(dishId);
+    if (!currentDish) return res.status(404).json({ dishErrorMessage: 'Dish not found.' });
 
     //The object response does NOT include the image error. @Alvaro
     const response = {
@@ -62,7 +64,7 @@ router.post('/edit_dish/:id', uploadMulter.single('newdishImage'), async (req, r
     response.errorFlag = false;
 
 
-    const imageDish = req.file?.filename || (typeof req.body.stagedImage === 'string' ? req.body.stagedImage : '');
+    const imageDish = req.file?.filename || (typeof req.body.stagedImage === 'string' ? req.body.stagedImage : currentDish.imageFilename || '');
     const name = typeof req.body.newdishName === 'string' ? req.body.newdishName.trim() : '';
     const healingProperties = typeof req.body.newdishHealingProperties === 'string' ? req.body.newdishHealingProperties.trim() : '';
     const description = typeof req.body.newdishDescription === 'string'
@@ -113,11 +115,10 @@ router.post('/edit_dish/:id', uploadMulter.single('newdishImage'), async (req, r
         response.chefError = "You must choose a type of meal";
         response.errorFlag = true;
     }
-    if(!imageDish) {
-        await fs.rm(path.join(UPLOADS_FOLDER_NAME, imageDish), { force: true });
+    if (!imageDish) {
         response.imageError = "You must upload an image";
         response.errorFlag = true;
-    } else if(path.basename(imageDish) !== imageDish) {
+    } else if (imageDish && path.basename(imageDish) !== imageDish) {
         await fs.rm(path.join(UPLOADS_FOLDER_NAME, imageDish), { force: true });
         response.imageError = "Invalid image filename";
         response.errorFlag = true;

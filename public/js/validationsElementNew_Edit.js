@@ -118,7 +118,13 @@ document.addEventListener('DOMContentLoaded', () => {
             dialogMessage += "The description can't be empty!\n";
         }
 
-        if (!document.getElementById("newDishImage").files.length) {
+        // Check whether this form can use an existing image or needs a new file.
+        const typeForm = document.getElementById("formMode").getAttribute("value");
+        const hasSavedImage = Boolean(document.getElementById("previous-image")?.getAttribute("value"));
+        // The edit form sets this flag when its image preview is cleared with the X.
+        const imageCleared = document.getElementById("imageCleared")?.value === "true";
+        // Require a file unless edit mode still has its saved image intact.
+        if (!document.getElementById("newDishImage").files.length && !(typeForm === "edit" && hasSavedImage && !imageCleared)) {
             errorFlag = true;
             errorImage.innerHTML = "Please select an image";
             errorImage.classList.replace("d-none", "d-block");
@@ -127,11 +133,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (!errorFlag) {
 
-            let endpoint;
+            let endpoint = "/new_dish";
             let confirmMessage = "¿Seguro que quieres realizar la accion?";
             let finishMessage = "Accion realizada correctamente";
             
-            const typeForm = document.getElementById("formMode").getAttribute("value");
             if (typeForm === "edit") {
                 confirmMessage = "¿Seguro que quieres editar el plato?";
                 finishMessage = "Plato editado correctamente!"
@@ -160,8 +165,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (response.ok) {
                     console.log("DishErrorMessage: " + dishData.dishErrorMessage);
 
-                    //If we are in the edit version we need to delete the previus image that is on the upload folder, becaouse we didnt need any more
-                    if (typeForm === "edit") {
+                    // Remove the previous upload only when a replacement was sent.
+                    if (typeForm === "edit" && document.getElementById("newDishImage").files.length) {
 
                         const imageFileName = document.getElementById('previous-image')?.getAttribute('value') || '';
                         if(imageFileName){

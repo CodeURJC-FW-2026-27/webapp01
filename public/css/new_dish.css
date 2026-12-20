@@ -34,6 +34,24 @@ h1, h2, h3, h4, h5, h6 {
     min-height: 48px;
 }
 
+.dish-image-dropzone {
+    padding: 1rem;
+    border: 2px dashed rgba(47, 21, 15, 0.35);
+    border-radius: 0.5rem;
+    background: rgba(215, 167, 94, 0.08);
+    transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.dish-image-dropzone.is-dragging {
+    border-color: var(--tonio-gold);
+    background: rgba(215, 167, 94, 0.2);
+}
+
+.dish-image-dropzone p {
+    color: var(--tonio-brown);
+    font-weight: 500;
+}
+
 .dish-current-image {
     display: block;
     box-sizing: border-box;
