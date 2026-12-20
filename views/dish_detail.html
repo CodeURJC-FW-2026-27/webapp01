@@ -33,7 +33,7 @@
                 <h1 id="home-menu-title" class="mb-0">{{dish.typeOfMeal}}</h1>
                 <div class="d-flex align-items-center gap-2">
                     <a href="/edit_dish?dishId={{dish._id}}" class="btn dish-action ">Edit</a>
-                    <a href="/delete_dish?dishId={{dish._id}}" class="btn dish-action ">Delete</a>
+                    <button type="button" class="btn dish-action" onclick="deleteDish('{{dish._id}}')">Delete</button>
                 </div>
             </div>
         </div>
@@ -59,6 +59,12 @@
         </div>
     </section>
 
+    <!-- Spinner -->
+    <div id="dish-spinner" class="position-fixed top-0 start-0 w-100 h-100" hidden>
+        <div class="position-absolute top-50 start-50 translate-middle text-center">
+            <div class="spinner-border text-primary" aria-hidden="true"></div>
+        </div>
+    </div>
 
     <!-- Container with all the info -->
     <main class="container">
@@ -180,6 +186,7 @@
     <!-- Core theme JS-->
     <script src="../js/scripts.js"></script>
     <script src="/js/dish-detail-ingredients.js"></script>
+    <script src="/js/delete-edit-dish.js"></script>
 
 </body>
 

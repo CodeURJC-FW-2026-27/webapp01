@@ -104,6 +104,9 @@ async function newIngredient(event) {
         return;
     }
 
+    const spinner = document.getElementById('dish-spinner');
+
+    spinner.hidden = false;
 
     const form = event.currentTarget;
     const errorInName = document.getElementById("error_name");
@@ -148,6 +151,8 @@ async function newIngredient(event) {
         console.error(error);
         alert("An error has ocurred trying to reach the router or with json files.");
     }
+
+    spinner.hidden = true;
 
 };
 
