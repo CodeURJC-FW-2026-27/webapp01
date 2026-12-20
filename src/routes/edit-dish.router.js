@@ -4,12 +4,8 @@ import path from 'node:path';
 
 import * as board from '../board.js';
 import { UPLOADS_FOLDER_NAME } from '../config/load_initdata.js';
-import { editUpload, PENDING_UPLOADS_FOLDER_NAME, removeAllPendingImages, removeImagePending } from './images.router.js';
-import {
-    isValidPrice,
-    getDishFormFields,
-    renderConfirmation
-} from './route-helpers.js';
+import { uploadMulter, removeAllPendingImages } from './images.router.js';
+import { isValidPrice, isValidReview } from '../services/route-helpers.js';
 
 const router = express.Router();
 
@@ -31,6 +27,7 @@ router.get('/edit_dish', async (req, res) => {
         dish,
         showNewDish: false,
         isBreakfast: dish.typeOfMeal === 'Desserts',
+        isStarter: dish.typeOfMeal === 'Starters',
         isDrinks: dish.typeOfMeal === 'Drinks',
         isMainCourse: dish.typeOfMeal === 'Main Courses',
         isSideDish: dish.typeOfMeal === 'Side Dishes',
@@ -43,182 +40,135 @@ router.get('/edit_dish', async (req, res) => {
     });
 });
 
-router.post('/edit_dish/:id', editUpload.single('newdishImage'), async (req, res) => {
+
+router.post('/edit_dish/:id', uploadMulter.single('newdishImage'), async (req, res) => {
+
     const dishId = req.params.id;
+
+    //The object response does NOT include the image error. @Alvaro
+    const response = {
+        nameError: '',
+        healingPropertiesError: '',
+        typeOfMealError: '',
+        chefError: '',
+        foodCriticReviewError: '',
+        dishPriceError: '',
+        descriptionError: '',
+        imageError: '',
+        errorFlag: false,
+        dishExists: false,
+        dishErrorMessage: ''
+    }
+    response.errorFlag = false;
+
+
+    const imageDish = req.file?.filename || (typeof req.body.stagedImage === 'string' ? req.body.stagedImage : '');
     const name = typeof req.body.newdishName === 'string' ? req.body.newdishName.trim() : '';
-    const numberPrice = isValidPrice(req.body.newdishPrice) ? Number(req.body.newdishPrice) : NaN;  //Mirar luego como se tiene que poner 
-    const previousStagedImage = typeof req.body.stagedImage === 'string' ? req.body.stagedImage : '';
-    const stagedImage = req.file?.filename || previousStagedImage;
-    if (req.file && previousStagedImage && previousStagedImage !== req.file.filename) {
-        await removeImagePending(previousStagedImage);
-    }
+    const healingProperties = typeof req.body.newdishHealingProperties === 'string' ? req.body.newdishHealingProperties.trim() : '';
+    const description = typeof req.body.newdishDescription === 'string'
+        ? req.body.newdishDescription.trim()
+        : '';
+    const numberPrice = isValidPrice(req.body.newdishPrice) ? Number(req.body.newdishPrice) : NaN;
 
-    if (req.body.confirmed === 'no') {
-        let currentDish;
-        try {
-            currentDish = await board.getPost(dishId);
-        } catch (error) {
-            console.error(error);
-            return res.status(500).render('error', { errorMessage: 'A database error occurred while loading the dish.' });
-        }
-        if (!currentDish) return res.status(404).render('error', { errorMessage: 'Dish not found.' });
+    const numberReview = isValidReview(req.body.newdishReview) ? Number(req.body.newdishReview) : NaN;
 
-        const formDish = {
-            _id: dishId,
-            name: req.body.newdishName,
-            healingProperties: req.body.newdishHealingProperties,
-            dishDescription: req.body.newdishDescription,
-            typeOfMeal: req.body.newdishTypeofmeal,
-            chef: req.body.newdishChef,
-            foodCriticReview: req.body.newdishReview,
-            price: req.body.newdishPrice
-        };
-        
-        return res.render('edit_dish', {
-            dish: formDish,
-            showNewDish: false, //>headerMenu variable for button visibility
-            stagedImage,
-            isBreakfast: formDish.typeOfMeal === 'Desserts',
-            isDrinks: formDish.typeOfMeal === 'Drinks',
-            isMainCourse: formDish.typeOfMeal === 'Main Courses',
-            isSideDish: formDish.typeOfMeal === 'Side Dishes',
-            isTonio: formDish.chef === 'Tonio Trussardi',
-            isJoestar: formDish.chef === 'Joestar Giovanna',
-            isBruno: formDish.chef === 'Bruno Bucciarati',
-            isGioGio: formDish.chef === 'Gio-Gio Gourmand',
-            isBrando: formDish.chef === "Brando d'Abruzzo",
-            isCiocolata: formDish.chef === 'Ciocolata Sorbett'
-        });
-    }
+
 
     if (!name) {
-        await removeImagePending(stagedImage);
-        return res.status(400).render('error', {
-            errorMessage: 'The dish name cannot be empty.',
-            returnFormUrl: `/edit_dish?dishId=${encodeURIComponent(dishId)}`,
-            returnFormFields: getDishFormFields(req.body)
-        });
+        response.nameError = "The dish name cannot be empty";
+        response.errorFlag = true;
+    } else if (name != '' && (name[0] !== name[0].toUpperCase())) {
+        response.nameError = "The first letter of the dish name must be uppercarse";
+        response.errorFlag = true;
     }
+
+    if (!healingProperties) {
+        response.healingPropertiesError = "The healing properties cannot be empty";
+        response.errorFlag = true;
+    }
+
+    if (!description) {
+        response.descriptionError = "The description cannot be empty";
+        response.errorFlag = true;
+    } else if (description.length < 5 || description.length > 30) {
+        response.descriptionError = "The description must be between 5 and 30 characters.";
+        response.errorFlag = true;
+    }
+
     if (!Number.isFinite(numberPrice) || numberPrice < 0 || numberPrice > 1000) {
-        await removeImagePending(stagedImage);
-        return res.status(400).render('error', {
-            errorMessage: 'The price must be between 0 and 1000, with at most two decimal places.',
-            returnFormUrl: `/edit_dish?dishId=${encodeURIComponent(dishId)}`,
-            returnFormFields: getDishFormFields(req.body)
-        });
+        response.dishPriceError = "The price must be between 0 and 1000, with at most two decimal places";
+        response.errorFlag = true;
     }
 
-    let currentDish;
+    if (!Number.isFinite(numberReview) || numberReview < 0 || numberReview > 5) {
+        response.foodCriticReviewError = "The review must be between 0 and 5";
+        response.errorFlag = true;
+    }
+
+    if (!req.body.newdishTypeofmeal) {
+        response.typeOfMealError = "You must choose a type of meal";
+        response.errorFlag = true;
+    }
+    if (!req.body.newdishChef) {
+        response.chefError = "You must choose a type of meal";
+        response.errorFlag = true;
+    }
+    if(!imageDish) {
+        await fs.rm(path.join(UPLOADS_FOLDER_NAME, imageDish), { force: true });
+        response.imageError = "You must upload an image";
+        response.errorFlag = true;
+    } else if(path.basename(imageDish) !== imageDish) {
+        await fs.rm(path.join(UPLOADS_FOLDER_NAME, imageDish), { force: true });
+        response.imageError = "Invalid image filename";
+        response.errorFlag = true;
+    }
+
+    //If something went wrong with the validations returns this
+    if (response.errorFlag) return res.status(400).json(response);
+
     try {
-        currentDish = await board.getPost(dishId);
+        const allDishes = await board.getPosts();
+        const dishExists = allDishes.some(dish =>
+            typeof dish.name === 'string' && dish.name.trim().toLowerCase() === name.toLowerCase() && dish.name !== name
+        );
+        //If the dishName already exists returns here
+        if (dishExists) {
+            response.dishExists = true;
+            response.dishErrorMessage = 'This dish name already exists!';
+            response.errorFlag = true;
+            return res.status(400).json(response);
+        }
+
+
+        const updateDish = {
+            name,
+            healingProperties: req.body.newdishHealingProperties,
+            dishDescription: description,
+            typeOfMeal: req.body.newdishTypeofmeal,
+            chef: req.body.newdishChef,
+            foodCriticReview: numberReview,
+            price: numberPrice,
+            imageFilename: imageDish
+        };
+
+        const saved = await board.updateDish(dishId,updateDish);
+        if (!saved) {
+            response.dishErrorMessage = 'The dish could not be saved. Please try again.';
+            response.errorFlag = true;
+            return res.status(500).json(response);
+        }
+
+        await removeAllPendingImages();
+
+        //If the fetch is OK:
+        if (!response.errorFlag) return res.json(response);
+
     } catch (error) {
         console.error(error);
-        await removeImagePending(stagedImage);
-        return res.status(500).render('error', {
-            errorMessage: 'A database error occurred while loading the dish for editing.'
-        });
+        await removeAllPendingImages(imageDish);
+        response.dishErrorMessage = 'The dish could not be saved. Please try again.';
+        return res.status(400).json(response);
     }
-
-    if (!currentDish) {
-        await removeImagePending(stagedImage);
-        return res.status(404).render('error', { errorMessage: 'Dish not found.' });
-    }
-
-    const allDishes = await board.getPosts();
-    const dishExists = allDishes.some(dish =>
-        dish._id.toString() !== dishId &&
-        typeof dish.name === 'string' &&
-        dish.name.trim().toLowerCase() === name.toLowerCase()
-    );
-    if (dishExists) {
-        await removeImagePending(stagedImage);
-        return res.status(400).render('error', {
-            errorMessage: 'A dish with this name already exists.',
-            returnFormUrl: `/edit_dish?dishId=${encodeURIComponent(dishId)}`,
-            returnFormFields: getDishFormFields(req.body)
-        });
-    }
-
-    const updatedDish = {
-        name,
-        healingProperties: req.body.newdishHealingProperties,
-        dishDescription: req.body.newdishDescription,
-        typeOfMeal: req.body.newdishTypeofmeal,
-        chef: req.body.newdishChef,
-        foodCriticReview: req.body.newdishReview,
-        price: numberPrice,
-        imageFilename: stagedImage || currentDish.imageFilename
-    };
-
-    if (req.body.confirmed !== 'yes') {
-        return renderConfirmation(res, {
-            title: `Save changes to ${name}?`,
-            message: 'Update this dish with the submitted details?',
-            confirmUrl: `/edit_dish/${encodeURIComponent(dishId)}`,
-            fields: [
-                ['newdishName', name],
-                ['newdishHealingProperties', req.body.newdishHealingProperties || ''],
-                ['newdishDescription', req.body.newdishDescription || ''],
-                ['newdishTypeofmeal', req.body.newdishTypeofmeal || ''],
-                ['newdishChef', req.body.newdishChef || ''],
-                ['newdishReview', req.body.newdishReview || ''],
-                ['newdishPrice', String(numberPrice)],
-                ['stagedImage', stagedImage]
-            ]
-        });
-    }
-
-    if (stagedImage) {
-        if (path.basename(stagedImage) !== stagedImage) {
-            return res.status(400).render('error', {
-                errorMessage: 'The uploaded image is invalid.',
-                returnFormUrl: `/edit_dish?dishId=${encodeURIComponent(dishId)}`,
-                returnFormFields: getDishFormFields(req.body)
-            });
-        }
-        try {
-            await fs.access(path.join(PENDING_UPLOADS_FOLDER_NAME, stagedImage));
-            await fs.rename(
-                path.join(PENDING_UPLOADS_FOLDER_NAME, stagedImage),
-                path.join(UPLOADS_FOLDER_NAME, stagedImage)
-            );
-        } catch (error) {
-            console.error(error);
-            return res.status(400).render('error', {
-                errorMessage: 'The uploaded image is no longer available. Please try again.',
-                returnFormUrl: `/edit_dish?dishId=${encodeURIComponent(dishId)}`,
-                returnFormFields: getDishFormFields(req.body)
-            });
-        }
-    }
-
-    let success;
-    try {
-        success = await board.updateDish(dishId, updatedDish);
-    } catch (error) {
-        console.error(error);
-        if (stagedImage) await fs.rm(path.join(UPLOADS_FOLDER_NAME, stagedImage), { force: true });
-        return res.status(500).render('error', {
-            errorMessage: 'A database error occurred while updating the dish.',
-            returnFormUrl: `/edit_dish?dishId=${encodeURIComponent(dishId)}`,
-            returnFormFields: getDishFormFields(req.body)
-        });
-    }
-
-    if (!success) {
-        if (stagedImage) await fs.rm(path.join(UPLOADS_FOLDER_NAME, stagedImage), { force: true });
-        return res.status(400).render('error', {
-            errorMessage: 'The dish could not be updated.',
-            returnFormUrl: `/edit_dish?dishId=${encodeURIComponent(dishId)}`,
-            returnFormFields: getDishFormFields(req.body)
-        });
-    }
-
-    if (stagedImage && currentDish.imageFilename && currentDish.imageFilename !== stagedImage) {
-        await fs.rm(path.join(UPLOADS_FOLDER_NAME, currentDish.imageFilename), { force: true });
-    }
-    await removeAllPendingImages();
-    return res.redirect(303, `/show_dish?dishId=${encodeURIComponent(dishId)}`);
 });
 
 export default router;

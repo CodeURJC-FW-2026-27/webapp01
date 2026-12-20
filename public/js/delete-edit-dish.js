@@ -25,7 +25,7 @@ async function deleteDish(dishId) {
 
     } catch (error) {
         console.error(error);
-        alert("An error has ocurred trying to reach the router or with json files.");
+        alert("An error has ocurred trying to do the delete of the dish");
     }
     
     spinner.hidden = true;

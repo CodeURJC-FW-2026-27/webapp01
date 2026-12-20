@@ -20,10 +20,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         let infoDishPriceNumber = parseFloat(infoDishPrice);
         let infoDishDescription = document.getElementById("newdishDescription").value.trim();
-        //--------------------
+
 
         //--------------------
-        //Form ErrorLabels:
+        //Form ErrorLabels: (d-none is the class that hides the error labels)
         let errorName = document.getElementById("newDishNameErrorLabel");
         errorName.classList.replace("d-block", "d-none");
 
@@ -86,17 +86,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (!infoFoodCriticReview) {
-
             errorFlag = true;
             errorDishReview.innerHTML = "This cannot be empty";
             errorDishReview.classList.replace("d-none", "d-block");
             dialogMessage += "The food critic review can't be empty!\n";
-        } else if (!Number.isFinite(infoFoodCriticReviewNumber) || infoFoodCriticReviewNumber < 0 || infoFoodCriticReviewNumber > 1000) {
+        } else if (!Number.isFinite(infoFoodCriticReviewNumber) || infoFoodCriticReviewNumber < 0 || infoFoodCriticReviewNumber > 5) {
             errorFlag = true;
-            errorDishReview.innerHTML = "The review must be between 0 and 1000, with at most two decimal places";
+            errorDishReview.innerHTML = "The review must be between 0 and 5";
             errorDishReview.classList.replace("d-none", "d-block");
 
-            dialogMessage += "The review must be between 0 and 1000, with at most two decimal places!\n";
+            dialogMessage += "The review must be between 0 and 5!\n";
         }
 
 
@@ -127,16 +126,25 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (!errorFlag) {
-            let endpoint;
 
-            if (document.getElementById("formMode").getAttribute("value") === "edit") {
+            let endpoint;
+            let confirmMessage = "¿Seguro que quieres realizar la accion?";
+            let finishMessage = "Accion realizada correctamente";
+            
+            const typeForm = document.getElementById("formMode").getAttribute("value");
+            if (typeForm === "edit") {
+                confirmMessage = "¿Seguro que quieres editar el plato?";
+                finishMessage = "Plato editado correctamente!"
                 endpoint = `/edit_dish/${document.getElementById("dishId").getAttribute("value")}`;
             } else {
+                confirmMessage = "¿Seguro que quieres añadir el nuevo plato?";
+                finishMessage = "Plato insertado correctamente!";
                 endpoint = "/new_dish";
             }
 
-            const confirm = window.confirm("Seguro que quieres añadir el plato?");
+            const confirm = window.confirm(confirmMessage);
             if (confirm) {
+                document.getElementById("dish-spinner").hidden = false;
                 const response = await fetch(endpoint, {
                     method: "POST",
                     body: formData
@@ -151,45 +159,59 @@ document.addEventListener('DOMContentLoaded', () => {
                 //To remove the pending image (on the pending folder) if the dish was created successfully
                 if (response.ok) {
                     console.log("DishErrorMessage: " + dishData.dishErrorMessage);
-                    const cleanupResponse = await fetch('/remove-pending-image');
-                    if (!cleanupResponse.ok) {
+
+                    //If we are in the edit version we need to delete the previus image that is on the upload folder, becaouse we didnt need any more
+                    if (typeForm === "edit") {
+
+                        const imageFileName = document.getElementById('previous-image')?.getAttribute('value') || '';
+                        if(imageFileName){
+                         const cleanupUploadResponse = await fetch(`/remove-previous-upload-image?imageFileName=${imageFileName}`);
+                         if (!cleanupUploadResponse.ok) {
+                            console.error('Could not remove upload images.');
+                        }
+                        } else {
+                             console.error('The previous image name couldnot be found');
+                        } 
+                    }     
+
+                    const cleanupPendindResponse = await fetch('/remove-pending-image');
+                    if (!cleanupPendindResponse.ok) {
                         console.error('Could not remove pending images.');
                     }
 
-                    alert("Plato insertado correctamente!");
+                    alert(finishMessage);
                     //Relocates to INDEX if everything's ok from ajax (No need to touch router for this)
                     // window.location.href = "/";
-                    console.log("ANTES DEL SEGUNDO FETCH");
-                    let response2 = await fetch('/new_dish/toEdit', {
-                        method: "POST",
-                        body: formData
-                    })
-                    console.log("DESPUES DEL SEGUNDO FETCH");
-                    const data=await response2.json();
+                    if (typeForm === "edit") {
+                        const editedDishId = document.getElementById("dishId").getAttribute("value");
+                        window.location.href = `/show_dish?dishId=${editedDishId}`;
+                    }else{
+                        let responseLastId = await fetch('/new_dish/toEdit', {
+                            method: "POST",
+                            body: formData
+                        });
+                        const data = await responseLastId.json();
 
-                    //This goes to the edit router
-                    if(response2.ok){
-                        window.location.href=`/edit_dish?dishId=${data.newId}`;
+                        if (responseLastId.ok) {
+                            window.location.href = `/show_dish?dishId=${data.newId}`;
+                        } else {
+                            document.getElementById("dish-spinner").hidden = true;
+                            alert("Error al redirigir al plato creado");
+                        }
                     }
 
 
                 } else {
+                    document.getElementById("dish-spinner").hidden = true;
                     if (dishData.dishErrorMessage !== '') {
                         errorName.innerHTML = 'This dish name already exists!';
-                        errorName.classList.replace("d-none", "d-block");
-
-                    }
+                        errorName.classList.replace("d-none", "d-block"); }  
                 }
             }
-
 
         } else {
             alert(dialogMessage);
         }
-
-
-
-
 
     });
 

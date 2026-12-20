@@ -1,4 +1,5 @@
 export function getDietaryLabels(ingredient) {
+    // Example: lactoseIntolerancy=true and organic=true returns "Lactose intolerance, Organic".
     return [
             ingredient.lactoseIntolerancy === true && 'Lactose intolerance',
             ingredient.celiac === true && 'Celiac',

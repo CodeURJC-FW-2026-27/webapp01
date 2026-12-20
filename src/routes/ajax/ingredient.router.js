@@ -8,7 +8,7 @@ const router = express.Router();
 
 
 // Create new ingredient
-router.post('/dish/:id/ingredient', async (req, res) => {
+router.post('/new_dish_ingredient/:id', async (req, res) => {
     const dishId = req.params.id;
     const ingredientName = typeof req.body.name === 'string' ? req.body.name.trim() : '';
 
@@ -38,12 +38,14 @@ router.post('/dish/:id/ingredient', async (req, res) => {
         }
         else {
             const updatedDish = await board.getPost(dishId);  // We get the updated dish and it's ingredients to renderize the new list of ingredients
+            // Each ingredient keeps its existing fields and gains its labels, for example:
+            // { name: 'Leche', lactoseIntolerancy: true, dietaryLabels: 'Lactose intolerance' }
             const newDishIngredients = updatedDish.ingredients.map(ingredient => ({
                 ...ingredient,
                 dietaryLabels: ingredientHelpers.getDietaryLabels(ingredient)
             }));
 
-            return res.render("dish_ingredients", { dish: { ingredients: newDishIngredients, _id: dishId, dietaryLabels: newDishIngredients.dietaryLabels } });
+            return res.render("dish_ingredients", { dish: { ingredients: newDishIngredients, _id: dishId } });
         };
 
     } catch (error) {

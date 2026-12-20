@@ -25,6 +25,13 @@
 
     </div>
 
+    <!-- Spinner -->
+    <div id="dish-spinner" class="position-fixed top-0 start-0 w-100 h-100" hidden>
+        <div class="position-absolute top-50 start-50 translate-middle text-center">
+            <div class="spinner-border text-primary" aria-hidden="true"></div>
+        </div>
+    </div>
+
     <section class="page-section cta">
         <div class="container">
             <div class="row">
@@ -37,7 +44,8 @@
                         <form class="dish-form" id="productForm" method="post" action="/edit_dish/{{dish._id}}" enctype="multipart/form-data" novalidate>
                             <div id="formMode" value="edit" hidden></div>
                             <div id="dishId" value="{{dish._id}}" hidden></div>
-                            
+                            <div id="previous-image" value="{{dish.imageFilename}}" hidden></div>
+
                             <label for="newdishName" class="form-label text-start d-block">Enter Dish Name</label>
                             <input type="text" class="form-control mb-3" name="newdishName" id="newdishName" value="{{dish.name}}" required placeholder="Be creative!">
                             <label for="newdishName" id="newDishNameErrorLabel" class="form-label text-start d-none" style="color: red;">ERROR</label>
@@ -51,6 +59,7 @@
                             <label for="newdishTypeofmeal" class="form-label text-start d-block">Type of Meal</label>
                             <select aria-required="true" name="newdishTypeofmeal" id="newdishTypeofmeal" required class="form-select mb-3">
                                 <option value="">--Selecciona--</option>
+                                <option value="Starters" {{#isStarter}}selected{{/isStarter}}>Starters</option>
                                 <option value="Desserts" {{#isBreakfast}}selected{{/isBreakfast}}>Breakfast/Dessert</option>
                                 <option value="Drinks" {{#isDrinks}}selected{{/isDrinks}}>Drinks</option>
                                 <option value="Main Courses" {{#isMainCourse}}selected{{/isMainCourse}}>Main courses</option>
@@ -72,7 +81,7 @@
 
                             <label for="newdishReview" class="form-label text-start d-block">Food Critic
                                 Review</label>
-                            <input type="number" name="newdishReview" id="newdishReview" step="0.5" min="1" max="5"
+                            <input type="number" name="newdishReview" id="newdishReview" step="0.1" min="0" max="5"
                                 class="form-control mb-3" value="{{dish.foodCriticReview}}">
                             <label for="newdishReview" id="newdishReviewErrorLabel" class="form-label text-start d-none" style="color: red;">ERROR</label>
 

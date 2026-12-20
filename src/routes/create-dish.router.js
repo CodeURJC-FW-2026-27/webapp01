@@ -4,13 +4,8 @@ import path from 'node:path';
 
 import * as board from '../board.js';
 import { UPLOADS_FOLDER_NAME } from '../config/load_initdata.js';
-import { editUpload, PENDING_UPLOADS_FOLDER_NAME, removeAllPendingImages, removeImagePending } from './images.router.js';
-import {
-    isValidPrice,
-    getDishFormFields,
-    renderConfirmation
-} from './route-helpers.js';
-import { error } from 'node:console';
+import { uploadMulter, removeAllPendingImages } from './images.router.js';
+import { isValidPrice, isValidReview } from '../services/route-helpers.js';
 
 const router = express.Router();
 
@@ -18,6 +13,7 @@ const router = express.Router();
 router.get('/new_dish', (req, res) => {
     res.render('new_dish', { showNewDish: false });
 });
+
 router.post('/new_dish/toEdit', async (req, res) => {
     let idResponse = {
         newId: ''
@@ -30,7 +26,7 @@ router.post('/new_dish/toEdit', async (req, res) => {
     res.json(idResponse);
 });
 
-router.post('/new_dish', editUpload.single('newdishImage'), async (req, res) => {
+router.post('/new_dish', uploadMulter.single('newdishImage'), async (req, res) => {
     console.log("ENTRA AL SERVER");
 
     //The object response does NOT include the image error. @Alvaro
@@ -42,6 +38,7 @@ router.post('/new_dish', editUpload.single('newdishImage'), async (req, res) => 
         foodCriticReviewError: '',
         dishPriceError: '',
         descriptionError: '',
+        imageError: '',
         errorFlag: false,
         dishExists: false,
         dishErrorMessage: ''
@@ -49,7 +46,7 @@ router.post('/new_dish', editUpload.single('newdishImage'), async (req, res) => 
     response.errorFlag = false;
 
 
-    const stagedImage = req.file?.filename || (typeof req.body.stagedImage === 'string' ? req.body.stagedImage : '');
+    const imageDish = req.file?.filename || (typeof req.body.stagedImage === 'string' ? req.body.stagedImage : '');
     const name = typeof req.body.newdishName === 'string' ? req.body.newdishName.trim() : '';
     const healingProperties = typeof req.body.newdishHealingProperties === 'string' ? req.body.newdishHealingProperties.trim() : '';
     const description = typeof req.body.newdishDescription === 'string'
@@ -57,7 +54,7 @@ router.post('/new_dish', editUpload.single('newdishImage'), async (req, res) => 
         : '';
     const numberPrice = isValidPrice(req.body.newdishPrice) ? Number(req.body.newdishPrice) : NaN;
 
-    const numberReview = isValidPrice(req.body.newdishReview) ? Number(req.body.newdishPrice) : NaN;
+    const numberReview = isValidReview(req.body.newdishReview) ? Number(req.body.newdishReview) : NaN;
 
 
 
@@ -77,9 +74,6 @@ router.post('/new_dish', editUpload.single('newdishImage'), async (req, res) => 
     if (!description) {
         response.descriptionError = "The description cannot be empty";
         response.errorFlag = true;
-    } else if (description.length < 5 || description.length > 30) {
-        response.descriptionError = "The description must be between 5 and 30 characters.";
-        response.errorFlag = true;
     }
 
     if (!Number.isFinite(numberPrice) || numberPrice < 0 || numberPrice > 1000) {
@@ -87,8 +81,8 @@ router.post('/new_dish', editUpload.single('newdishImage'), async (req, res) => 
         response.errorFlag = true;
     }
 
-    if (!Number.isFinite(numberReview) || numberReview < 0 || numberReview > 1000) {
-        response.foodCriticReviewError = "The price must be between 0 and 1000, with at most two decimal places";
+    if (!Number.isFinite(numberReview) || numberReview < 0 || numberReview > 5) {
+        response.foodCriticReviewError = "The review must be between 0 and 5";
         response.errorFlag = true;
     }
 
@@ -100,11 +94,19 @@ router.post('/new_dish', editUpload.single('newdishImage'), async (req, res) => 
         response.chefError = "You must choose a type of meal";
         response.errorFlag = true;
     }
+    if(!imageDish) {
+        await fs.rm(path.join(UPLOADS_FOLDER_NAME, imageDish), { force: true });
+        response.imageError = "You must upload an image";
+        response.errorFlag = true;
+    } else if(path.basename(imageDish) !== imageDish) {
+        await fs.rm(path.join(UPLOADS_FOLDER_NAME, imageDish), { force: true });
+        response.imageError = "Invalid image filename";
+        response.errorFlag = true;
+    }
 
     //If something went wrong with the validations returns this
     if (response.errorFlag) return res.status(400).json(response);
 
-    let promotedImage = false;
     try {
         const allDishes = await board.getPosts();
         const dishExists = allDishes.some(dish =>
@@ -125,41 +127,28 @@ router.post('/new_dish', editUpload.single('newdishImage'), async (req, res) => 
             dishDescription: description,
             typeOfMeal: req.body.newdishTypeofmeal,
             chef: req.body.newdishChef,
-            foodCriticReview: req.body.newdishReview,
+            foodCriticReview: numberReview,
             price: numberPrice,
-            imageFilename: stagedImage
+            imageFilename: imageDish
         };
 
-        if (path.basename(stagedImage) !== stagedImage) {
-            console.log("entra 1")
-            return errorPage(400, 'The uploaded image is invalid.');
-        }
-        await fs.access(path.join(PENDING_UPLOADS_FOLDER_NAME, stagedImage));
-        await fs.rename(
-            path.join(PENDING_UPLOADS_FOLDER_NAME, stagedImage),
-            path.join(UPLOADS_FOLDER_NAME, stagedImage)
-        );
-        promotedImage = true;
-
         const saved = await board.saveDish(dish);
-        // if (!saved) {
-        //     await fs.rm(path.join(UPLOADS_FOLDER_NAME, stagedImage), { force: true });
-        //     console.log("entra 2")
-        //     return errorPage(500, 'The dish could not be saved.');
-        // }
+        if (!saved) {
+            response.dishErrorMessage = 'The dish could not be saved. Please try again.';
+            response.errorFlag = true;
+            return res.status(500).json(response);
+        }
 
         await removeAllPendingImages();
 
         //If the fetch is OK:
         if (!response.errorFlag) return res.json(response);
+
     } catch (error) {
         console.error(error);
-        await removeImagePending(stagedImage);
-        if (promotedImage) {
-            await fs.rm(path.join(UPLOADS_FOLDER_NAME, stagedImage), { force: true });
-        }
-        console.log("entra 3")
-        return errorPage(500, 'Error al guardar el plato.');
+        await removeAllPendingImages(imageDish);
+        response.dishErrorMessage = 'The dish could not be saved. Please try again.';
+        return res.status(400).json(response);
     }
 });
 

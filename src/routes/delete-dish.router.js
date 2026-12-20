@@ -2,32 +2,9 @@ import express from 'express';
 import fs from 'node:fs/promises';
 
 import * as board from '../board.js';
-import { renderConfirmation } from './route-helpers.js';
-
+import { removeImageUpload } from './images.router.js';
 const router = express.Router();
 
-router.get('/delete_dish', async (req, res) => {
-    const dishId = req.query.dishId;
-    try {
-        const dish = await board.getPost(dishId);
-        if (!dish) {
-            return res.status(404).render('error', {
-                errorMessage: 'The dish could not be found.'
-            });
-        }
-
-        return renderConfirmation(res, {
-            title: `Delete ${dish.name}?`,
-            message: 'This will permanently remove the dish from the menu.',
-            confirmUrl: `/delete_dish?dishId=${encodeURIComponent(dishId)}`
-        });
-    } catch (error) {
-        console.error(error);
-        return res.status(500).render('error', {
-            errorMessage: 'A database error occurred while loading the dish.'
-        });
-    }
-});
 
 router.post('/delete_dish', async (req, res) => {
     const dishId = req.query.dishId;

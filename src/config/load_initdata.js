@@ -11,7 +11,7 @@ await fs.mkdir(UPLOADS_FOLDER, { recursive: true });
 const firstPageDishes  = await board.getPosts();
 await checkAndLoadExampleDishes(firstPageDishes);
 
-export async function getDishes() {
+async function getJSONDishes() {
     const data = await fs.readFile(DATA_FILE, 'utf8');
     const dishes = JSON.parse(data);
 
@@ -29,7 +29,7 @@ export async function checkAndLoadExampleDishes(dishes) {
             force: false,
             errorOnExist: false
         });
-        const dishesFromFile = await getDishes();
+        const dishesFromFile = await getJSONDishes();
         await board.addManyPosts(dishesFromFile);
         console.log('No habia platos en la base de datos, se han cargado los platos de ejemplo desde el archivo JSON. En total se han cargado ' + dishesFromFile.length + ' platos.');
     }

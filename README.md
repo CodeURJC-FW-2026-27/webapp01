@@ -175,7 +175,7 @@ Durante el desarrollo también se puede usar `npm run watch` para reiniciar auto
 - `src/routes/delete-dish.router.js`: gestiona la confirmación y eliminación de platos.
 - `src/routes/ingredient.router.js`: gestiona la creación y edición de ingredientes asociados a un plato.
 - `src/routes/images.router.js`: gestiona imágenes pendientes, imágenes definitivas y las rutas de descarga de imágenes.
-- `src/routes/route-helpers.js`: contiene validaciones y funciones auxiliares compartidas por los routers, como la generación de páginas de confirmación.
+- `src/services/route-helpers.js`: contiene validaciones compartidas por los routers, como la validación del precio.
 - `src/routes/ajax/ingredient.router.js`: gestiona mediante AJAX la eliminación de ingredientes.
 - `src/routes/ajax/scrollRouter.js`: atiende las peticiones AJAX para comprobar y cargar nuevas páginas del menú.
 

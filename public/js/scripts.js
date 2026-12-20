@@ -17,6 +17,8 @@ window.addEventListener('DOMContentLoaded', event => {
             return;
         }
 
+        priceInput.step = '1';
+
         form.addEventListener('submit', event => {
             reviewInput.step = 'any';
             priceInput.step = 'any';

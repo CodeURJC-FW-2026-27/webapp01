@@ -9,8 +9,12 @@ import { UPLOADS_FOLDER_NAME } from '../config/load_initdata.js';
 export const PENDING_UPLOADS_FOLDER_NAME = path.join(UPLOADS_FOLDER_NAME, 'pending');
 await fs.mkdir(PENDING_UPLOADS_FOLDER_NAME, { recursive: true });
 
-export const editUpload = multer({ dest: PENDING_UPLOADS_FOLDER_NAME });
+export const pendingMulter = multer({ dest: PENDING_UPLOADS_FOLDER_NAME });
+export const uploadMulter = multer({ dest: UPLOADS_FOLDER_NAME });
 
+const router = express.Router();
+
+//REMOVE AN IMAGE IN THE FOLDERS
 export async function removeImageUpload(filename) {
     if (typeof filename === 'string' && filename && path.basename(filename) === filename) {
         await fs.rm(path.join(UPLOADS_FOLDER_NAME, filename), { force: true });
@@ -28,14 +32,13 @@ export async function removeImagePending(filename){
     }
 } 
 
+//REMOVE ALL IMAGES IN THE PENDING FOLDER
 export async function removeAllPendingImages() {
     const filenames = await fs.readdir(PENDING_UPLOADS_FOLDER_NAME);
     await Promise.all(filenames.map(filename =>
         fs.rm(path.join(PENDING_UPLOADS_FOLDER_NAME, filename), { recursive: true, force: true })
     ));
 }
-
-const router = express.Router();
 
 // Routes to return the download image
 router.get('/image/:id', async (req, res) => {
@@ -63,7 +66,7 @@ router.get('/pending-image/:filename', (req, res) => {
 
 
 //Routes to handle the pending image upload and removal
-router.post('/save-pending-image', editUpload.single('dishImage'), async (req, res) => {
+router.post('/save-pending-image', pendingMulter.single('dishImage'), async (req, res) => {
 
     if (!req.file) {
         return res.status(400).json({
@@ -76,7 +79,6 @@ router.post('/save-pending-image', editUpload.single('dishImage'), async (req, r
     });
 });
 
-
 router.get('/remove-pending-image', async (req, res) => {
     try {
         await removeAllPendingImages();
@@ -86,5 +88,18 @@ router.get('/remove-pending-image', async (req, res) => {
         return res.sendStatus(500);
     }
 });
+
+router.get('/remove-previous-upload-image', async (req, res) => {
+    const imageFileName = req.query.imageFileName;
+
+    try {
+        await removeImageUpload(imageFileName);
+        return res.sendStatus(204);
+    } catch (error) {
+        console.error('Could not remove upload images:', error);
+        return res.sendStatus(500);
+    }
+});
+
 
 export default router;
