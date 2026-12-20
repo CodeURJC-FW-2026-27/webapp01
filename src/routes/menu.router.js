@@ -2,6 +2,7 @@ import express from 'express';
 
 import * as board from '../board.js';
 import { getMenuCategories } from '../config/menu-categories.js';
+import * as ingredientHelpers from '../services/ingredient-helpers.js';
 
 const router = express.Router();
 
@@ -72,12 +73,7 @@ router.get('/show_dish', async (req, res) => {
     const dish = await board.getPost(dishId);
     const dishIngredients = Array.isArray(dish?.ingredients) ? dish.ingredients : [];
     const ingredients = dishIngredients.map(ingredient => {
-        const dietaryLabels = [
-            ingredient.lactoseIntolerancy === true && 'Lactose intolerance',
-            ingredient.celiac === true && 'Celiac',
-            ingredient.organic === true && 'Organic',
-            ingredient.vegan === true && 'Vegan'
-        ].filter(Boolean).join(', ');
+        const dietaryLabels = ingredientHelpers.getDietaryLabels(ingredient);
 
         return { ...ingredient, dishId, dietaryLabels };
     });

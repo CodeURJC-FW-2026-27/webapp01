@@ -9,7 +9,9 @@
     <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
     <link href="/css/styles.css" rel="stylesheet" />
     <link rel="stylesheet" href="/css/new_dish.css">
-    <link href="https://fonts.googleapis.com/css?family=Raleway:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css?family=Raleway:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css?family=Lora:400,400i,700,700i" rel="stylesheet" />
 </head>
 
@@ -27,13 +29,15 @@
                         </h2>
 
                         <!-- Formulario apuntando a la ruta de edición con POST -->
-                        <form class="ingredient-form" action="/dish/{{dishId}}/ingredient/edit" method="POST">
-                            
+                        <form onsubmit="editIngredient(event)" class="ingredient-form" action="/edit_dish_ingredient/{{dishId}}" method="POST">
+
                             <!-- Input oculto para recordar el nombre original del ingrediente -->
                             <input type="hidden" name="oldName" value="{{oldName}}">
 
-                            <label for="ingredientName" class="form-label text-start d-block">Enter Ingredient Name</label>
-                            <input type="text" class="form-control mb-3" id="ingredientName" name="name" value="{{ingredient.name}}" required>
+                            <label for="ingredientName" class="form-label text-start d-block">Enter Ingredient
+                                Name</label>
+                            <input type="text" class="form-control mb-3" id="ingredientName" name="name"
+                                value="{{ingredient.name}}" required>
 
                             <fieldset class="dietary-options text-start mb-4">
                                 <legend class="dietary-options-title">Dietary properties</legend>
@@ -41,32 +45,38 @@
 
                                 <div class="form-check dietary-option">
                                     <!-- Usamos {{#ingredient.lactoseIntolerancy}}checked{{/ingredient.lactoseIntolerancy}} para marcarlo si ya era true -->
-                                    <input type="checkbox" class="form-check-input" id="edit_lactose" name="lactoseIntolerancy" value="true" {{#ingredient.lactoseIntolerancy}}checked{{/ingredient.lactoseIntolerancy}}>
+                                    <input type="checkbox" class="form-check-input" id="edit_lactose"
+                                        name="lactoseIntolerancy" value="true"
+                                        {{#ingredient.lactoseIntolerancy}}checked{{/ingredient.lactoseIntolerancy}}>
                                     <label for="edit_lactose" class="form-check-label">Lactose intolerance</label>
                                 </div>
 
                                 <div class="form-check dietary-option">
-                                    <input type="checkbox" class="form-check-input" id="edit_celiac" name="celiac" value="true" {{#ingredient.celiac}}checked{{/ingredient.celiac}}>
+                                    <input type="checkbox" class="form-check-input" id="edit_celiac" name="celiac"
+                                        value="true" {{#ingredient.celiac}}checked{{/ingredient.celiac}}>
                                     <label for="edit_celiac" class="form-check-label">Celiac</label>
                                 </div>
 
                                 <div class="form-check dietary-option">
-                                    <input type="checkbox" class="form-check-input" id="edit_organic" name="organic" value="true" {{#ingredient.organic}}checked{{/ingredient.organic}}>
+                                    <input type="checkbox" class="form-check-input" id="edit_organic" name="organic"
+                                        value="true" {{#ingredient.organic}}checked{{/ingredient.organic}}>
                                     <label for="edit_organic" class="form-check-label">Organic</label>
                                 </div>
 
                                 <div class="form-check dietary-option">
-                                    <input type="checkbox" class="form-check-input" id="edit_vegan" name="vegan" value="true" {{#ingredient.vegan}}checked{{/ingredient.vegan}}>
+                                    <input type="checkbox" class="form-check-input" id="edit_vegan" name="vegan"
+                                        value="true" {{#ingredient.vegan}}checked{{/ingredient.vegan}}>
                                     <label for="edit_vegan" class="form-check-label">Vegan</label>
                                 </div>
                             </fieldset>
 
                             <div class="row g-3">
                                 <div class="col-12 col-sm-6">
-                                    <button class="btn btn-primary btn-lg w-100" type="submit">Save Changes</button>
+                                    <button  type="submit" class="btn btn-primary btn-lg w-100">Save Changes</button>
                                 </div>
                                 <div class="col-12 col-sm-6">
-                                    <a href="/show_dish?dishId={{dishId}}" class="btn btn-secondary btn-lg w-100 d-flex align-items-center justify-content-center text-decoration-none">Cancel</a>
+                                    <button type="button" onclick="cancelEditIngredient()"
+                                        class="btn btn-secondary btn-lg w-100 d-flex align-items-center justify-content-center text-decoration-none">Cancel</button>
                                 </div>
                             </div>
                         </form>
@@ -91,7 +101,9 @@
                                     <span class="section-heading-upper">A VERY SPECIAL KITCHEN</span>
                                 </h2>
                                 <h4>
-                                    <span class="section-heading-lower">At Tonio’s, every single ingredient matters. Adjust the details to keep the balance of flavors and healing properties intact.</span>
+                                    <span class="section-heading-lower">At Tonio’s, every single ingredient matters.
+                                        Adjust the details to keep the balance of flavors and healing properties
+                                        intact.</span>
                                 </h4>
                             </div>
                         </div>

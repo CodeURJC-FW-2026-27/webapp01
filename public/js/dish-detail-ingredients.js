@@ -1,13 +1,109 @@
 
 
+let originalContent;
+
+
+async function editIngredientShowForm(id, ingredientName) {
+
+    if (!confirm("Edit this ingredient?")) {
+        return;
+    }
+    try {
+
+        const url = `/edit_dish_ingredient/${id}?name=${encodeURIComponent(ingredientName)}`;
+
+        const response = await fetch(url);
+
+        if (response.ok) {
+            //We use DOMParser because the page to charge includes <html> and the fetch can only give us text
+            const editPage = new DOMParser().parseFromString(await response.text(), 'text/html');
+
+            const actualContent = document.getElementsByTagName("html")[0];
+            const editPageContent = editPage.getElementsByTagName("html")[0];
+
+            originalContent = actualContent.innerHTML;
+            actualContent.innerHTML = editPageContent.innerHTML;
+        }
+        else {
+            const res = await response.json();
+            alert(res.errors?.reason ?? "Ingredient couldn't be edited");
+        }
+
+    } catch (error) {
+        console.error(error);
+        alert("An error has ocurred trying to reach the router or with json files.");
+    };
+
+}
+
+
+async function cancelEditIngredient() {
+    const actualContent = document.getElementsByTagName("html")[0];
+    actualContent.innerHTML = originalContent;
+};
+
+
+
+async function editIngredient(event) {
+    event.preventDefault();
+
+    if (!confirm("Save changes to this Ingredient?")) { // Ask for deleting confirmation
+        alert("Ingredient was not edited")
+        return;
+    }
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    try {
+        const response = await fetch(form.action, {
+            method: 'POST',
+            body: new URLSearchParams(formData)
+        });
+        const res = await response.json();
+
+        if (response.ok) {
+
+            const actualContent = document.getElementsByTagName("html")[0];
+
+            // originalPageContent can't be used because it contains the last version of the dish, without
+            // the edited ingredient, so we need to fetch the updated version and transform it with DOMParser to recognise the <html>
+            const updatedPage = await fetch(`/show_dish?dishId=${encodeURIComponent(res.dishId)}`);
+            const updatedPageContent = new DOMParser().parseFromString(
+                await updatedPage.text(),
+                "text/html"
+            );
+
+            actualContent.innerHTML = updatedPageContent.documentElement.innerHTML;
+
+            alert("Ingredient has been updated!");
+        }
+        else {
+
+            if (res.errors?.name) {
+                alert(res.errors.name);
+            }
+            else {
+                alert(res.errors?.reason ?? "The Ingredient couldn't be edited.");
+            };
+        }
+    } catch (error) {
+        console.error(error);
+        alert("An error has ocurred trying to reach the router or with json files.");
+    }
+};
+
+
+
 async function newIngredient(event) {
+
+    event.preventDefault();
+
     if (!confirm("Add this ingredient to the dish?")) { // Ask for deleting confirmation
         alert("Element was not added to the dish")
         return;
     }
 
-
-    event.preventDefault();
 
     const form = event.currentTarget;
     const errorInName = document.getElementById("error_name");
@@ -23,40 +119,20 @@ async function newIngredient(event) {
             body: new URLSearchParams(formData)
         });
 
-        const res = await response.json();
-
 
         if (response.ok) {
             alert("New Ingredient has been saved!");
 
-            const ingredient = res.ingredient;
-            const dishId = new URL(form.action).pathname.split("/")[2]; // Pathname obtains the path of the url, we split it by "/" and take the third element which is the dishId ( [2] )
-            
-            // We can't just add the ingredient as it is because it won't adquire the list attributes withour recharging
-            // We create the elements used in the detail page to add the new ingredient with the properties that all of them have on the list
-            const item = document.createElement("li");
-            item.className = "d-flex flex-column flex-md-row align-items-md-center gap-2";
-            item.id = `ingredient-list-${ingredient.name}`;
+            const list = document.getElementById("ingredient-list");
 
-            item.innerHTML = `
-                <div class="d-flex gap-2 ms-md-auto align-items-center">
-                     <a class="btn btn-sm btn-tertiary">Edit</a>
-                     <button type="button" class="btn btn-sm btn-tertiary">Delete</button>
-                </div>`;
+            list.innerHTML = await response.text();
 
-            item.prepend(document.createTextNode(ingredient.name));
-
-            const editButton = item.querySelector("a");
-            editButton.href =
-                `/dish/${dishId}/ingredient/edit?name=${encodeURIComponent(ingredient.name)}`;
-
-            item.querySelector("button").onclick = () =>
-                deleteIngredient(dishId, ingredient.name);
-
-            document.getElementById("ingredient-list").append(item);
+            form.reset();
 
         }
         else {
+            const res = await response.json();
+
             if (res.errors?.name) {
                 alert(res.errors.name);
                 errorInName.innerHTML = res.errors.name;
@@ -73,6 +149,14 @@ async function newIngredient(event) {
         alert("An error has ocurred trying to reach the router or with json files.");
     }
 
+};
+
+
+async function cancelNewIngredient() {
+    let errorWarningInForm = document.getElementById("error_name");
+    if (errorWarningInForm.style.display === "block") {
+        errorWarningInForm.style.display = "none";
+    };
 };
 
 

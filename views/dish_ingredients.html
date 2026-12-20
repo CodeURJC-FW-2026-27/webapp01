@@ -1,0 +1,16 @@
+{{#dish.ingredients}}
+<li class="d-flex flex-column flex-md-row align-items-md-center gap-2" id="ingredient-list-{{name}}">
+    {{name}}
+    {{#dietaryLabels}}
+    <span class="ingredient-label">({{dietaryLabels}})</span>
+    {{/dietaryLabels}}
+    <div class="d-flex gap-2 ms-md-auto align-items-center">
+        <button type="button" onclick="editIngredientShowForm('{{dish._id}}', '{{name}}');"
+            class="btn btn-sm btn-tertiary">Edit</button>
+
+        <button type="button" onclick="deleteIngredient('{{dish._id}}', '{{name}}');"
+            class="btn btn-sm btn-tertiary">Delete</button>
+
+    </div>
+</li>
+{{/dish.ingredients}}

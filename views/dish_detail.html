@@ -85,19 +85,7 @@
             </div>
 
             <ul class="ingredient-list d-flex flex-column gap-3 detail-copy" id="ingredient-list">
-                {{#dish.ingredients}}
-                <li class="d-flex flex-column flex-md-row align-items-md-center gap-2" id="ingredient-list-{{name}}">
-                    {{name}}
-                    {{#dietaryLabels}}
-                    <span class="ingredient-label">({{dietaryLabels}})</span>
-                    {{/dietaryLabels}}
-                    <div class="d-flex gap-2 ms-md-auto align-items-center">
-                        <a href="/dish/{{dish._id}}/ingredient/edit?name={{name}}" class="btn btn-sm btn-tertiary">Edit</a>
-                        <button type="button" onclick="deleteIngredient('{{dish._id}}', '{{name}}');" class="btn btn-sm btn-tertiary">Delete</button>
-
-                    </div>
-                </li>
-                {{/dish.ingredients}}
+                {{>dish_ingredients}}
             </ul>
 
             <h3 class="menu-description chef-section-title">Chef</h3>
@@ -120,12 +108,15 @@
                     <div class="col-xl-9 mx-auto">
                         <div class="cta-inner bg-white text-center rounded">
                             <h2 class="section-heading mb-4">
-                                <span class="section-heading-lower text-decoration-soft-underline">New Ingredient</span>
+                                <span class="section-heading-lower text-decoration-soft-underline">New
+                                    Ingredient</span>
                             </h2>
 
-                            <form class="ingredient-form" action="/dish/{{dish._id}}/ingredient" method="post" onsubmit="newIngredient(event)">
+                            <form class="ingredient-form" action="/dish/{{dish._id}}/ingredient" method="post"
+                                onsubmit="newIngredient(event)">
 
-                                <label for="newIngredient_name" class="form-label text-start d-block">Enter Ingredient
+                                <label for="newIngredient_name" class="form-label text-start d-block">Enter
+                                    Ingredient
                                     Name</label>
                                 <input type="text" class="form-control mb-3" id="newIngredient_name"
                                     placeholder="Example: Tomato, Onion, Garlic..." name="name" required>
@@ -163,10 +154,11 @@
 
                                 <div class="row g-3">
                                     <div class="col-12 col-sm-6">
-                                        <button class="btn btn-primary btn-lg w-100" type="submit" >Submit</button>
+                                        <button class="btn btn-primary btn-lg w-100" type="submit">Submit</button>
                                     </div>
                                     <div class="col-12 col-sm-6">
-                                        <button class="btn btn-secondary btn-lg w-100" type="reset">Cancel</button>
+                                        <button onclick="cancelNewIngredient();" class="btn btn-secondary btn-lg w-100"
+                                            type="reset">Cancel</button>
                                     </div>
                                 </div>
                             </form>
