@@ -437,3 +437,22 @@ I was responsible for developing the functionality of the detail page, including
 - `src/services/ingredient-helpers.js`
 - `src/services`
 - `src/router.js`
+
+### Diana Grovas
+I've developed the new dish functionality(newDish view, AJAX validation and server validation). I've also created the AJAX form validation template, which also is used in the edit field. I also implemented some db functions for the server needs.
+
+**My most significant commits were:**
+-[Implementacion de la redireccion a la pagina edit una vez se haya introducido el nuevo elemento principal a la BD](d2b0b21ee2e99b663a028f5c5fb324b7e20012aa)
+-[Implementacion de la validacion en js del formulario Creacion](https://github.com/CodeURJC-FW-2026-27/webapp01/commit/3c0e794cd8b4a4e5dfd378e3b870e7f97421cd63)
+-[Implementacion cuadros de dialogo de control de flujo en creacion de entidad principal](https://github.com/CodeURJC-FW-2026-27/webapp01/commit/289a54d5d076b08ec83c58fe181de72d65a4563a)
+
+**Files I've contributed to:**
+-`public/js/validationsElementNew_Edit.js`
+- `src/router.js`
+-`src\routes\create-dish.router.js`
+- `src/board.js`
+- `views/`
+- `Readme.md`
+
+
+
