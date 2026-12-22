@@ -426,7 +426,7 @@ I was responsible for developing the functionality of the detail page, including
 - `public/js/dish-detail-ingredients.js`
 - `src/`
 - `src/routes`
-- `views/
+- `views/`
 - `views/dish_detail.html`
 - `views/dish_ingredients.html`
 - `views/edit_ingredients.html`
