@@ -438,7 +438,7 @@ I was responsible for developing the functionality of the detail page, including
 - `src/services`
 - `src/router.js`
 
-### Diana Grovas
+### Javier Méndez
 I've developed the new dish functionality(newDish view, AJAX validation and server validation). I've also created the AJAX form validation template, which also is used in the edit field. I also implemented some db functions for the server needs.
 
 **My most significant commits were:**
