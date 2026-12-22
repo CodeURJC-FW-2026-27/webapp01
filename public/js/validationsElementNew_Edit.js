@@ -35,6 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const formulario = document.getElementById("productForm");
     const nameInput = document.getElementById("newdishName");
     const imageInput = document.getElementById("newDishImage");
+    const spinner = document.getElementById("dish-spinner");
 
     nameInput.addEventListener("input", () => {
         nameInput.setCustomValidity("");
@@ -82,11 +83,23 @@ document.addEventListener('DOMContentLoaded', () => {
             newdishName: nameInput.value,
             dishId: typeForm === "edit" ? document.getElementById("dishId").getAttribute("value") : ''
         });
-        const validationResponse = await fetch("/dish-validations", {
-            method: "POST",
-            body: validationData
-        });
-        const validationResult = await validationResponse.json();
+        spinner.hidden = false;
+        let validationResponse;
+        let validationResult;
+
+        try {
+            validationResponse = await fetch("/dish-validations", {
+                method: "POST",
+                body: validationData
+            });
+            validationResult = await validationResponse.json();
+        } catch (error) {
+            spinner.hidden = true;
+            console.error("Could not validate the dish:", error);
+            showDishServerErrors({ error: "Could not validate the dish. Please try again." });
+            return;
+        }
+        spinner.hidden = true;
 
         if (!validationResponse.ok) {
             console.error("Dish validation failed on the server:", validationResult);
@@ -111,67 +124,70 @@ document.addEventListener('DOMContentLoaded', () => {
         const endpoint = typeForm === "edit"
             ? `/edit_dish/${document.getElementById("dishId").getAttribute("value")}`
             : "/new_dish";
-
         const confirm = window.confirm(confirmMessage);
-        if (confirm) {
-            document.getElementById("dish-spinner").hidden = false;
+        if (!confirm) {
+            return;
+        }
+
+        spinner.hidden = false;
+        try {
             const response = await fetch(endpoint, {
                 method: "POST",
                 body: formData
             });
-
-
             const dishData = await response.json();
-            console.log(dishData);
-            console.log(response.status);
-            console.log(response.ok);
 
-            //To remove the pending image (on the pending folder) if the dish was created successfully
-            if (response.ok) {
-                console.log("DishErrorMessage: " + dishData.dishErrorMessage);
-
-                // Remove the previous upload only when a replacement was sent.
-                if (typeForm === "edit" && imageInput.files.length) {
-
-                    const imageFileName = document.getElementById('previous-image')?.getAttribute('value') || '';
-                    if (imageFileName) {
-                        const cleanupUploadResponse = await fetch(`/remove-previous-upload-image?imageFileName=${imageFileName}`);
-                        if (!cleanupUploadResponse.ok) {
-                            console.error('Could not remove upload images.');
-                        }
-                    } else {
-                        console.error('The previous image name couldnot be found');
-                    }
-                }
-
-                const cleanupPendindResponse = await fetch('/remove-pending-image');
-                if (!cleanupPendindResponse.ok) {
-                    console.error('Could not remove pending images.');
-                }
-
-                alert(finishMessage);
-                if (typeForm === "edit") {
-                    const editedDishId = document.getElementById("dishId").getAttribute("value");
-                    window.location.href = `/show_dish?dishId=${editedDishId}`;
-                } else {
-                    const responseLastId = await fetch('/new_dish/toEdit', {
-                        method: "POST",
-                        body: formData
-                    });
-                    const data = await responseLastId.json();
-
-                    if (responseLastId.ok) {
-                        window.location.href = `/show_dish?dishId=${data.newId}`;
-                    } else {
-                        document.getElementById("dish-spinner").hidden = true;
-                        alert("Error al redirigir al plato creado");
-                    }
-                }
-            } else {
-                document.getElementById("dish-spinner").hidden = true;
+            if (!response.ok) {
+                spinner.hidden = true;
                 console.error("Dish save failed on the server:", dishData);
                 showDishServerErrors(dishData);
+                return;
             }
+
+            // Remove the previous upload only when a replacement was sent.
+            if (typeForm === "edit" && imageInput.files.length) {
+
+                const imageFileName = document.getElementById('previous-image')?.getAttribute('value') || '';
+                if (imageFileName) {
+                    const cleanupUploadResponse = await fetch(`/remove-previous-upload-image?imageFileName=${imageFileName}`);
+                    if (!cleanupUploadResponse.ok) {
+                        console.error('Could not remove upload images.');
+                    }
+                } else {
+                    console.error('The previous image name couldnot be found');
+                }
+            }
+
+            const cleanupPendindResponse = await fetch('/remove-pending-image');
+            if (!cleanupPendindResponse.ok) {
+                console.error('Could not remove pending images.');
+            }
+
+            if (typeForm === "edit") {
+                const editedDishId = document.getElementById("dishId").getAttribute("value");
+                spinner.hidden = true;
+                alert(finishMessage);
+                window.location.href = `/show_dish?dishId=${editedDishId}`;
+            } else {
+                const responseLastId = await fetch('/new_dish/toEdit', {
+                    method: "POST",
+                    body: formData
+                });
+                const data = await responseLastId.json();
+
+                if (responseLastId.ok) {
+                    spinner.hidden = true;
+                    alert(finishMessage);
+                    window.location.href = `/show_dish?dishId=${data.newId}`;
+                } else {
+                    spinner.hidden = true;
+                    alert("Error al redirigir al plato creado");
+                }
+            }
+        } catch (error) {
+            spinner.hidden = true;
+            console.error("Could not save the dish:", error);
+            showDishServerErrors({ error: "Could not save the dish. Please try again." });
         }
     });
 

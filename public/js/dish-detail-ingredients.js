@@ -27,10 +27,11 @@ async function editIngredientShowForm(id, ingredientName) {
     if (!confirm("Edit this ingredient?")) {
         return;
     }
+    const spinner = document.getElementById('dish-spinner');
+    spinner.hidden = false;
+
     try {
-
         const url = `/edit_dish_ingredient/${id}?name=${encodeURIComponent(ingredientName)}`;
-
         const response = await fetch(url);
 
         if (response.ok) {
@@ -49,13 +50,12 @@ async function editIngredientShowForm(id, ingredientName) {
                 Object.values(res.errors ?? {}).filter(message => typeof message === "string")
             );
         }
-
     } catch (error) {
-         showIngredientServerErrors(
-                Object.values(res.errors ?? {}).filter(message => typeof message === "string")
-            );
         console.error(error);
-    };
+        showIngredientServerErrors(["Could not load the ingredient edit form."]);
+    } finally {
+        spinner.hidden = true;
+    }
 
 }
 
@@ -88,6 +88,8 @@ async function editIngredient(event) {
         return;
     }
 
+    const spinner = document.getElementById('dish-spinner');
+    spinner.hidden = false;
     const formData = new FormData(form);
 
     try {
@@ -124,10 +126,10 @@ async function editIngredient(event) {
             );
         }
     } catch (error) {
-         showIngredientServerErrors(
-                Object.values(res.errors ?? {}).filter(message => typeof message === "string")
-            );
         console.error(error);
+        showIngredientServerErrors(["Could not save the ingredient."]);
+    } finally {
+        spinner.hidden = true;
     }
 };
 
@@ -156,7 +158,6 @@ async function newIngredient(event) {
     }
 
     const spinner = document.getElementById('dish-spinner');
-
     spinner.hidden = false;
 
     const formData = new FormData(form);
@@ -193,13 +194,11 @@ async function newIngredient(event) {
         };
 
     } catch (error) {
-         showIngredientServerErrors(
-                Object.values(res.errors ?? {}).filter(message => typeof message === "string")
-            );
         console.error(error);
+        showIngredientServerErrors(["Could not add the ingredient."]);
+    } finally {
+        spinner.hidden = true;
     }
-
-    spinner.hidden = true;
 
 };
 
@@ -219,6 +218,9 @@ async function deleteIngredient(id, ingredientName) {
         return;
     }
 
+    const spinner = document.getElementById('dish-spinner');
+    spinner.hidden = false;
+
     try {
 
         const url = `/delete_dish_ingredient/${id}?name=${ingredientName}`;
@@ -235,9 +237,9 @@ async function deleteIngredient(id, ingredientName) {
             );
         };
     } catch (error) {
-         showIngredientServerErrors(
-                Object.values(res.errors ?? {}).filter(message => typeof message === "string")
-            );
         console.error(error);
-    };
+        showIngredientServerErrors(["Could not remove the ingredient."]);
+    } finally {
+        spinner.hidden = true;
+    }
 };

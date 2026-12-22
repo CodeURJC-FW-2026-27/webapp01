@@ -7,6 +7,10 @@
         "/^node --check public/js/validationsElementNew_Edit\\.js && git diff --check -- public/js/validationsElementNew_Edit\\.js$/": {
             "approve": true,
             "matchCommandLine": true
+        },
+        "/^node --check public/js/dish-detail-ingredients\\.js && git diff --check -- public/js/dish-detail-ingredients\\.js views/edit_ingredients\\.html$/": {
+            "approve": true,
+            "matchCommandLine": true
         }
     }
 }
