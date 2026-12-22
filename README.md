@@ -378,6 +378,7 @@ npm run watch
 ## Vídeo demostrativo
 
 Vídeo demostrativo de las funcionalidades de la Práctica 3:
+https://youtu.be/JqnEJDGFJFU
 
 ## Participación de miembros
 
@@ -406,3 +407,33 @@ I was responsible for extensively restructuring the application to improve its o
 - `src/router.js`
 - `src/services/route-helpers.js`
 - `views/`
+
+
+### Diana Grovas
+
+I was responsible for developing the functionality of the detail page, including the dynamic addition and deletion of secondary elements using AJAX. I also implemented the transition to an edit view, featuring a form similar to the creation form but adapted for editing existing secondary elements. Additionally, I implemented the option to delete an element. I also contributed to the implementation of Bootstrap form validations on the page. I also made the video for the practice.
+
+**My most significant commits were:**
+
+- [Dish detail page without reloading the page](https://github.com/CodeURJC-FW-2026-27/webapp01/commit/7096433e7edca9eb23fcb776eb1008718a30a851)
+- [All detail page](https://github.com/CodeURJC-FW-2026-27/webapp01/commit/d114084d0161b65448986da4b9c59a70a5cc84ea)
+- [Delete option dish](https://github.com/CodeURJC-FW-2026-27/webapp01/commit/8d815f57ce532467dd6a404eef7b3074892d76bc)
+- [More images for example dishes](https://github.com/CodeURJC-FW-2026-27/webapp01/commit/4cfd007b4ee5abc3572a068948877f70e97c81a4)
+
+
+**Files I've contributed to:**
+- `public/`
+- `public/js/dish-detail-ingredients.js`
+- `src/`
+- `src/routes`
+- `views/
+- `views/dish_detail.html`
+- `views/dish_ingredients.html`
+- `views/edit_ingredients.html`
+- `src/routes/ingredient.router.js`
+- `src/routes/ajax/ingredient.router.js`
+- `src/routes/ajax/delete-dish.router.js`
+- `src/routes/menu.router.js`
+- `src/services/ingredient-helpers.js`
+- `src/services`
+- `src/router.js`
