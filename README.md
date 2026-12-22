@@ -164,27 +164,16 @@ Durante el desarrollo también se puede usar `npm run watch` para reiniciar auto
 
 ### Aplicación y acceso a datos
 
-- `src/app.js`: configura Express, Mustache, los archivos estáticos y el análisis de formularios; inicia el servidor en el puerto 3000.
-- `src/router.js`: reúne los routers de menú, platos, ingredientes e imágenes y los registra en la aplicación.
+- `src/app.js`: configura Express, el motor de plantillas Mustache, los ficheros estáticos y el procesamiento de formularios; inicia el servidor en el puerto 3000.
+- `src/router.js`: define las rutas de la aplicación para mostrar y filtrar el menú, buscar platos, ver detalles y crear, editar o borrar platos e ingredientes. También selecciona las vistas de confirmación y error.
 - `src/board.js`: encapsula el acceso a MongoDB y las operaciones sobre platos e ingredientes, como consultas, paginación, inserciones, actualizaciones y borrados.
-- `src/config/load_initdata.js`: crea las carpetas de imágenes y carga los datos e imágenes de ejemplo cuando la colección `DISHES` está vacía.
-- `src/config/menu-categories.js`: define las categorías disponibles en el menú y sus enlaces de filtrado.
-- `src/routes/menu.router.js`: gestiona las páginas principales, los filtros por categoría y nombre, y la vista de detalle de un plato.
-- `src/routes/create-dish.router.js`: gestiona la creación de platos y sus validaciones.
-- `src/routes/edit-dish.router.js`: gestiona la carga y actualización de platos existentes.
-- `src/routes/delete-dish.router.js`: gestiona la confirmación y eliminación de platos.
-- `src/routes/ingredient.router.js`: gestiona la creación y edición de ingredientes asociados a un plato.
-- `src/routes/images.router.js`: gestiona imágenes pendientes, imágenes definitivas y las rutas de descarga de imágenes.
-- `src/services/route-helpers.js`: contiene validaciones compartidas por los routers, como la validación del precio.
-- `src/routes/ajax/ingredient.router.js`: gestiona mediante AJAX la eliminación de ingredientes.
-- `src/routes/ajax/scrollRouter.js`: atiende las peticiones AJAX para comprobar y cargar nuevas páginas del menú.
+- `src/load_data.js`: configura las categorías del menú, crea la carpeta de imágenes subidas y carga los datos e imágenes de ejemplo cuando la colección está vacía.
 
 ### Vistas HTML de Express
 
 - `views/index.html`: página principal con el menú, los resultados de búsqueda y los controles de paginación y filtrado.
 - `views/dish_detail.html`: muestra la información de un plato y permite gestionar sus ingredientes.
-- `views/new_dish.html`: formulario para crear un plato.
-- `views/edit_dish.html`: formulario para editar un plato existente.
+- `views/new_dish.html`: formulario compartido para crear un plato y editar uno existente.
 - `views/edit_ingredients.html`: formulario precargado para editar un ingrediente.
 - `views/about.html`: página informativa del restaurante.
 - `views/store.html`: página de reservas e información del establecimiento.
@@ -198,12 +187,8 @@ Durante el desarrollo también se puede usar `npm run watch` para reiniciar auto
 - `public/css/styles.css`: estilos generales y tema visual compartido.
 - `public/css/menu.css`: estilos del menú y sus elementos.
 - `public/css/details.css`: estilos de la página de detalle del plato y sus ingredientes.
-- `public/css/new_dish.css`: estilos de los formularios de creación y edición de platos.
-- `public/js/scripts.js`: comportamiento JavaScript común del lado del cliente.
-- `public/js/scrollIndex.js`: implementa la carga dinámica de nuevas páginas del menú mediante AJAX.
-- `public/js/dish-detail-ingredients.js`: gestiona la creación y edición de ingredientes desde la vista de detalle.
-- `public/js/dish-image-manager.js`: gestiona la carga, previsualización y eliminación de imágenes pendientes.
-- `public/js/validationsElementNew_Edit.js`: contiene las validaciones del cliente para formularios de platos.
+- `public/css/new_dish.css`: estilos de los formularios de platos.
+- `public/js/scripts.js`: comportamiento JavaScript del lado del cliente.
 - `public/jsonfiles/dishesbbdd_mongodb.json`: datos iniciales de los platos de ejemplo que se insertan en MongoDB si la colección está vacía.
 - `public/images/example_dishes/`: imágenes asociadas a los platos de ejemplo; se copian a `uploads/` para que la aplicación pueda servirlas.
 - `public/images/`: imágenes decorativas del restaurante, fondos, iconos y otros recursos gráficos usados por las vistas.
@@ -214,6 +199,7 @@ Durante el desarrollo también se puede usar `npm run watch` para reiniciar auto
 - `package-lock.json`: fija las versiones instaladas de las dependencias para reproducir la instalación.
 
 ## Video demostrativo
+Vídeo demostrativo de las funcionalidades de la Práctica 2:
 https://youtu.be/vTyGLKDHz7U
 
 
@@ -282,3 +268,141 @@ I implemented the functionality of the Dish Detail page, including the ability t
 - `scripts.js`
 - `new_dish.css`
 - `README.md`
+
+# Práctica 3
+
+## Requisitos
+
+- Git.
+- Node.js 18 o superior y npm. Express 5 requiere Node.js 18 o superior.
+- MongoDB Server 4.2 o superior, ejecutándose en el equipo local en el puerto `27017`.
+
+La aplicación se conecta a `mongodb://localhost:27017`, utiliza la base de datos `RISTORANTE` y la colección `DISHES`, y carga automáticamente los datos de ejemplo si la colección está vacía.
+
+## Instrucciones de ejecución
+
+1. Clonar el repositorio y entrar en la carpeta del proyecto:
+
+   ```sh
+   git clone https://github.com/CodeURJC-FW-2026-27/webapp01.git
+   cd webapp01
+   ```
+
+2. Instalar las dependencias:
+
+   ```sh
+   npm install
+   ```
+
+3. Iniciar MongoDB antes de arrancar la aplicación:
+
+   ```sh
+   sudo systemctl start mongod
+   ```
+
+   En Windows, inicia el servicio MongoDB desde **Servicios** o con `net start MongoDB` en una terminal con permisos de administrador. En macOS, inicia el servicio con el método usado para instalar MongoDB.
+
+4. Arrancar el servidor web:
+
+   ```sh
+   npm start
+   ```
+
+5. Abrir [http://localhost:3000](http://localhost:3000). Para detener el servidor, pulsa `Ctrl+C`.
+
+Para reiniciar automáticamente la aplicación durante el desarrollo:
+
+```sh
+npm run watch
+```
+
+## Descripción de ficheros
+
+### Aplicación y acceso a datos
+
+- `src/app.js`: configura Express, Mustache, los archivos estáticos, el análisis de formularios y el puerto 3000.
+- `src/router.js`: registra los routers de menú, platos, ingredientes e imágenes.
+- `src/board.js`: gestiona el acceso a MongoDB y las operaciones de consulta, paginación, inserción, actualización y eliminación de platos e ingredientes.
+- `src/config/load_initdata.js`: crea las carpetas necesarias y carga los platos e imágenes de ejemplo cuando la colección está vacía.
+- `src/config/menu-categories.js`: define las categorías disponibles en el menú y sus enlaces de filtrado.
+- `src/routes/menu.router.js`: gestiona las páginas principales, filtros, vista de detalle y presentación de platos.
+- `src/routes/create-dish.router.js`: gestiona la creación de platos y las respuestas de validación.
+- `src/routes/edit-dish.router.js`: gestiona la carga y actualización de platos existentes.
+- `src/routes/delete-dish.router.js`: gestiona la eliminación clásica de platos y las páginas de confirmación o error.
+- `src/routes/images.router.js`: gestiona imágenes pendientes, definitivas y descargas de imágenes.
+- `src/routes/ajax/delete-dish.router.js`: gestiona mediante AJAX la eliminación de platos.
+- `src/routes/ajax/ingredient.router.js`: gestiona mediante AJAX la creación, edición y eliminación de ingredientes.
+- `src/routes/ajax/scrollRouter.js`: atiende la carga dinámica y paginada del menú.
+- `src/services/route-helpers.js`: contiene validaciones compartidas de las rutas.
+- `src/services/ingredient-helpers.js`: contiene la lógica auxiliar para procesar ingredientes.
+
+### Vistas HTML
+
+- `views/index.html`: página principal con menú, búsqueda, filtros y carga dinámica.
+- `views/dish_detail.html`: detalle de un plato y gestión de sus ingredientes sin recargar toda la página.
+- `views/dish_ingredients.html`: fragmentos y formularios usados por las operaciones AJAX de ingredientes.
+- `views/new_dish.html`: formulario para crear platos con validación, diálogo de confirmación y gestión de imágenes.
+- `views/edit_dish.html`: formulario para editar platos, con validación y previsualización de imágenes.
+- `views/edit_ingredients.html`: formulario precargado para editar un ingrediente.
+- `views/about.html`: página informativa del restaurante.
+- `views/store.html`: página de reservas e información del establecimiento.
+- `views/extraviews/confirmation.html`: confirma operaciones completadas.
+- `views/extraviews/error.html`: muestra errores de operación y permite volver a la aplicación.
+- `views/headermenus.html`: cabecera y navegación compartidas.
+- `views/footer.html`: pie de página compartido.
+- `views/dishItem.html`: fragmento utilizado para representar elementos del menú.
+
+### Estilos, scripts y datos
+
+- `public/css/styles.css`: estilos generales y tema visual compartido.
+- `public/css/menu.css`: estilos del menú y sus elementos.
+- `public/css/details.css`: estilos de la página de detalle y sus ingredientes.
+- `public/css/new_dish.css`: estilos de los formularios de creación y edición.
+- `public/js/scripts.js`: comportamiento JavaScript común del lado del cliente.
+- `public/js/scrollIndex.js`: carga incremental de platos al desplazarse por el menú.
+- `public/js/delete-edit-dish.js`: gestiona las acciones AJAX de eliminación y edición de platos.
+- `public/js/dish-detail-ingredients.js`: gestiona la creación, edición y eliminación AJAX de ingredientes y los mensajes de error.
+- `public/js/dish-image-manager.js`: gestiona previsualización, selección por arrastrar y soltar y eliminación de imágenes.
+- `public/js/validationsElementNew_Edit.js`: valida los formularios de creación y edición de platos en el cliente.
+- `public/jsonfiles/dishesbbdd_mongodb.json`: datos iniciales de los platos de ejemplo.
+- `public/images/example_dishes/`: imágenes de los platos de ejemplo.
+- `public/images/`: imágenes decorativas, fondos, iconos y recursos usados por las vistas.
+- `uploads/`: directorio donde se almacenan las imágenes cargadas o copiadas por la aplicación.
+
+### Otros ficheros
+
+- `package.json`: metadatos, dependencias y comandos `npm start` y `npm run watch`.
+- `package-lock.json`: fija las versiones exactas de las dependencias.
+- `README.md`: documentación del proyecto.
+
+## Vídeo demostrativo
+
+Vídeo demostrativo de las funcionalidades de la Práctica 3:
+
+## Participación de miembros
+
+### Álvaro Blanco
+
+I was responsible for extensively restructuring the application to improve its organization and overall functionality. I implemented the infinite scrolling functionality, including its integration with filters, and developed the editing functionality for existing elements, incorporating AJAX validation. I also handled the entire image management logic, including image previews, drag-and-drop functionality, and the correct handling of default images when editing elements. Additionally, I integrated Bootstrap's client-side form validation and modal components, fixed numerous bugs throughout the application, and resolved issues arising from the integration of different features to ensure a more consistent and reliable user experience.
+
+**My most significant commits were:**
+
+- [image preview part2 (resolving bugs)](https://github.com/CodeURJC-FW-2026-27/webapp01/commit/3cc56569adef46848b9ddd50f65f02d3c200c872)
+- [Finish InfinityScroll with filters](https://github.com/CodeURJC-FW-2026-27/webapp01/commit/3934606cf433904dfdcc793002280a96f040d524)
+- [Pagina de editar con validacion AJAX y solucionando todos los errores en la app](https://github.com/CodeURJC-FW-2026-27/webapp01/commit/ff09a35f9bb3319808feb86b0b3828427979685b)
+- [Drag and drop en las imagenes ademas se tiene en cuenta la imagen por defecto en edit y mas arreglos relacionados con imagenes](https://github.com/CodeURJC-FW-2026-27/webapp01/commit/fc00fe4c0773f38d8ea0b243e6453fa89ecb0fe2)
+- [Validacion con boostrap y modals.](https://github.com/CodeURJC-FW-2026-27/webapp01/commit/6afe680b66c5aba59b85c846a00c84eb957ef3a1)
+
+
+**Files I've contributed to:**
+- `public/`
+- `public/scrollIndex.js`
+- `public/validationsElementNew_Edit.js`
+- `public/dish-image-manager.js`
+- `src/`
+- `src/routes`
+- `src/config`
+- `src/board.js`
+- `src/router.js`
+- `src/services/route-helpers.js`
+- `views/`
