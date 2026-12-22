@@ -47,7 +47,6 @@ router.post('/edit_dish/:id', uploadMulter.single('newdishImage'), async (req, r
     const currentDish = await board.getPost(dishId);
     if (!currentDish) return res.status(404).json({ dishErrorMessage: 'Dish not found.' });
 
-    //The object response does NOT include the image error. @Alvaro
     const response = {
         nameError: '',
         healingPropertiesError: '',
@@ -124,7 +123,6 @@ router.post('/edit_dish/:id', uploadMulter.single('newdishImage'), async (req, r
         response.errorFlag = true;
     }
 
-    //If something went wrong with the validations returns this
     if (response.errorFlag) return res.status(400).json(response);
 
     try {
@@ -132,7 +130,6 @@ router.post('/edit_dish/:id', uploadMulter.single('newdishImage'), async (req, r
         const dishExists = allDishes.some(dish =>
             typeof dish.name === 'string' && dish.name.trim().toLowerCase() === name.toLowerCase() && dish.name !== name
         );
-        //If the dishName already exists returns here
         if (dishExists) {
             response.dishExists = true;
             response.dishErrorMessage = 'This dish name already exists!';
@@ -161,7 +158,6 @@ router.post('/edit_dish/:id', uploadMulter.single('newdishImage'), async (req, r
 
         await removeAllPendingImages();
 
-        //If the fetch is OK:
         if (!response.errorFlag) return res.json(response);
 
     } catch (error) {

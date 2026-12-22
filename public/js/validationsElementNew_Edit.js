@@ -144,7 +144,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // Remove the previous upload only when a replacement was sent.
             if (typeForm === "edit" && imageInput.files.length) {
 
                 const imageFileName = document.getElementById('previous-image')?.getAttribute('value') || '';

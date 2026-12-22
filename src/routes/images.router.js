@@ -14,7 +14,6 @@ export const uploadMulter = multer({ dest: UPLOADS_FOLDER_NAME });
 
 const router = express.Router();
 
-//REMOVE AN IMAGE IN THE FOLDERS
 export async function removeImageUpload(filename) {
     if (typeof filename === 'string' && filename && path.basename(filename) === filename) {
         await fs.rm(path.join(UPLOADS_FOLDER_NAME, filename), { force: true });
@@ -32,7 +31,6 @@ export async function removeImagePending(filename){
     }
 } 
 
-//REMOVE ALL IMAGES IN THE PENDING FOLDER
 export async function removeAllPendingImages() {
     const filenames = await fs.readdir(PENDING_UPLOADS_FOLDER_NAME);
     await Promise.all(filenames.map(filename =>
@@ -40,7 +38,6 @@ export async function removeAllPendingImages() {
     ));
 }
 
-// Routes to return the download image
 router.get('/image/:id', async (req, res) => {
     const post = await board.getPost(req.params.id);
     if (!post?.imageFilename) {
@@ -65,7 +62,6 @@ router.get('/pending-image/:filename', (req, res) => {
 });
 
 
-//Routes to handle the pending image upload and removal
 router.post('/save-pending-image', pendingMulter.single('dishImage'), async (req, res) => {
 
     if (!req.file) {

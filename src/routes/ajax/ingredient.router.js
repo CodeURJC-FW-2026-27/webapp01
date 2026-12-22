@@ -7,7 +7,6 @@ import * as ingredientHelpers from '../../services/ingredient-helpers.js';
 const router = express.Router();
 
 
-// Create new ingredient
 router.post('/new_dish_ingredient/:id', async (req, res) => {
     const dishId = req.params.id;
     const ingredientName = typeof req.body.name === 'string' ? req.body.name.trim() : '';
@@ -16,7 +15,7 @@ router.post('/new_dish_ingredient/:id', async (req, res) => {
         return res.status(400).json({ errors: { name: "Ingredient name can't be empty." } });
     }
 
-    try { // We add a try catch in case the error doesn't come from the form, but instead from board functions.
+    try {
         const dish = await board.getPost(dishId);
         if (!dish) {
             return res.status(404).json({ errors: { reason: 'Dish not found.' } });
@@ -37,9 +36,7 @@ router.post('/new_dish_ingredient/:id', async (req, res) => {
             return res.status(400).json({ errors: { reason: "The ingredient couldn't be added to the dish." } });
         }
         else {
-            const updatedDish = await board.getPost(dishId);  // We get the updated dish and it's ingredients to renderize the new list of ingredients
-            // Each ingredient keeps its existing fields and gains its labels, for example:
-            // { name: 'Leche', lactoseIntolerancy: true, dietaryLabels: 'Lactose intolerance' }
+            const updatedDish = await board.getPost(dishId);
             const newDishIngredients = updatedDish.ingredients.map(ingredient => ({
                 ...ingredient,
                 dietaryLabels: ingredientHelpers.getDietaryLabels(ingredient)
@@ -55,12 +52,11 @@ router.post('/new_dish_ingredient/:id', async (req, res) => {
 });
 
 
-// Delete ingredient
 router.post('/delete_dish_ingredient/:id', async (req, res) => {
     const dishId = req.params.id;
     const ingredientName = req.query.name;
 
-    try { // We add a try catch in case the error doesn't come from deleting the ingredient, but instead from board functions.
+    try {
 
         const dish = await board.getPost(dishId);
         const ingredient = dish.ingredients?.some(ingredient => ingredient.name === ingredientName);
@@ -73,7 +69,7 @@ router.post('/delete_dish_ingredient/:id', async (req, res) => {
         if (!success) {
             return res.status(400).json({ errors: { reason: "The ingredient couldn't be deleted from the dish." } });
         }
-        return res.sendStatus(204); // We return a 204 No Content status code to indicate successful deletion without returning any content.
+        return res.sendStatus(204);
     } catch (error) {
         console.error(error);
         return res.status(500).json({ errors: { reason: "A database error occurred while deleting the ingredient." } });
@@ -82,7 +78,6 @@ router.post('/delete_dish_ingredient/:id', async (req, res) => {
 });
 
 
-// Edit ingredient render form
 router.get('/edit_dish_ingredient/:id', async (req, res) => {
     const dishId = req.params.id;
     const ingredientName = req.query.name;
@@ -107,7 +102,6 @@ router.get('/edit_dish_ingredient/:id', async (req, res) => {
 });
 
 
-// Edit ingredient
 router.post('/edit_dish_ingredient/:id', async (req, res) => {
     const dishId = req.params.id;
     const oldName = req.body.oldName;

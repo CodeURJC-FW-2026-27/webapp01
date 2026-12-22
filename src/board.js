@@ -37,25 +37,22 @@ export async function getPosts() {
     return await posts.find().toArray();
 }
 
-//Its gets a Page of Dishes || NO FILTERS
 async function getPagePost(page = 1) {
 
     return await posts.find().limit(6).skip((page - 1) * 6).toArray();
 }
 
-//Its gets a Page of Dishes by its name ||NAME FILTER  
 async function getPagePostByName(name ,page = 1) {
     let result;
 
     if (name) {
         result= await posts.find({
-            name:{$regex:name, $options:'i'}//i makes the function do not care about capital letters
+            name:{$regex:name, $options:'i'}
         }).limit(6).skip((page - 1) * 6).toArray(); 
     }
     return result;
 }
 
-//Its gets a Page of Dishes by its category ||CATEGORY FILTER
 async function getPagePostByCategory(category, page = 1){
     let result;
 
@@ -67,13 +64,12 @@ async function getPagePostByCategory(category, page = 1){
     return result;
 }
 
-//This function builds a query object for filtering or not filtering dishes based on name or category
 export async function getDishesPage(filter, page = 1) {
     let dishes;
 
     if (filter === undefined || filter === '') {
         dishes = await getPagePost(page);
-    } else if (MENU_CATEGORIES.some(({ value }) => value === filter)) { //Check if the filter is a valid category in a map
+    } else if (MENU_CATEGORIES.some(({ value }) => value === filter)) {
         dishes = await getPagePostByCategory(filter, page);
     } else {
         dishes = await getPagePostByName(filter, page);
@@ -90,7 +86,7 @@ export async function getPost(id) {
 export async function saveDish(dish){
     if(dish){
         let result= await posts.insertOne(dish)
-        return result.acknowledged; //This returns the state of the query, true if was successfully, false otherwise
+        return result.acknowledged;
     }
     return false;
 }
@@ -103,9 +99,9 @@ export async function addIngredientDish(dishId, ingredient) {
             { _id: new ObjectId(dishId) },
             { $push: { ingredients: ingredient } }
         );
-        return result.modifiedCount > 0; // Returns true if the dish was updated, false otherwise
+        return result.modifiedCount > 0;
     }
-    return false; // If there's no dishID or ingredient, returns false
+    return false;
 }
 
 
@@ -115,13 +111,13 @@ export async function deleteIngredientDish(dishId, ingredientName) {
             {_id: new ObjectId(dishId) },
             { $pull: { ingredients: { name: ingredientName } } }
         );
-        return result.modifiedCount > 0; // Returns true if the dish was updated, false otherwise
+        return result.modifiedCount > 0;
     }
-    return false; // If there's no dishID or ingredient, returns false
+    return false;
 }
 
 export async function updateIngredientDish(dishId, oldName, ingredient) {
-    if (!dishId || !oldName || !ingredient?.name) {  // We check if the dishId, oldName, and ingredient are provided if not return false
+    if (!dishId || !oldName || !ingredient?.name) {
         return false;  
     }
 
@@ -134,7 +130,7 @@ export async function updateIngredientDish(dishId, oldName, ingredient) {
 }
 
 export async function updateDish(dishId, updatedDish) {
-    if ((!dishId || !updatedDish)) { // We check if the dishId and the dish to update are provided, if not return false
+    if ((!dishId || !updatedDish)) {
         return false;
     }
 

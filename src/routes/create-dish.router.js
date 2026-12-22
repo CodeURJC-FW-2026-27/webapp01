@@ -18,7 +18,6 @@ router.post('/new_dish/toEdit', async (req, res) => {
     let idResponse = {
         newId: ''
     }
-    //Picks the last id 
     const lastDish =await board.getLastID();
 
     idResponse.newId = lastDish;
@@ -58,7 +57,6 @@ router.post('/dish-validations', async (req, res) => {
 router.post('/new_dish', uploadMulter.single('newdishImage'), async (req, res) => {
     console.log("ENTRA AL SERVER");
 
-    //The object response does NOT include the image error. @Alvaro
     const response = {
         nameError: '',
         healingPropertiesError: '',
@@ -136,7 +134,6 @@ router.post('/new_dish', uploadMulter.single('newdishImage'), async (req, res) =
         response.errorFlag = true;
     }
 
-    //If something went wrong with the validations returns this
     if (response.errorFlag) return res.status(400).json(response);
 
     try {
@@ -144,7 +141,6 @@ router.post('/new_dish', uploadMulter.single('newdishImage'), async (req, res) =
         const dishExists = allDishes.some(dish =>
             typeof dish.name === 'string' && dish.name.trim().toLowerCase() === name.toLowerCase()
         );
-        //If the dishName already exists returns here
         if (dishExists) {
             response.dishExists = true;
             response.dishErrorMessage = 'This dish name already exists!';
@@ -173,7 +169,6 @@ router.post('/new_dish', uploadMulter.single('newdishImage'), async (req, res) =
 
         await removeAllPendingImages();
 
-        //If the fetch is OK:
         if (!response.errorFlag) return res.json(response);
 
     } catch (error) {

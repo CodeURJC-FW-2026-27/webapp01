@@ -119,7 +119,6 @@ h1, h2, h3, h4, h5, h6 {
     padding: 0px;
     margin-bottom: 20px;
 }
-/* Make de image smaller in mobile devices */
 @media(max-width: 768px) {
     .imagen_newdish {
         width: 50%;

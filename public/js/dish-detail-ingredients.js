@@ -35,7 +35,6 @@ async function editIngredientShowForm(id, ingredientName) {
         const response = await fetch(url);
 
         if (response.ok) {
-            //We use DOMParser because the page to charge includes <html> and the fetch can only give us text
             const editPage = new DOMParser().parseFromString(await response.text(), 'text/html');
 
             const actualContent = document.getElementsByTagName("html")[0];
@@ -83,7 +82,7 @@ async function editIngredient(event) {
         return;
     }
 
-    if (!confirm("Save changes to this Ingredient?")) { // Ask for deleting confirmation
+    if (!confirm("Save changes to this Ingredient?")) {
         alert("Ingredient was not edited")
         return;
     }
@@ -103,8 +102,6 @@ async function editIngredient(event) {
 
             const actualContent = document.getElementsByTagName("html")[0];
 
-            // originalPageContent can't be used because it contains the last version of the dish, without
-            // the edited ingredient, so we need to fetch the updated version and transform it with DOMParser to recognise the <html>
             const updatedPage = await fetch(`/show_dish?dishId=${encodeURIComponent(res.dishId)}`);
             const updatedPageContent = new DOMParser().parseFromString(
                 await updatedPage.text(),
@@ -152,7 +149,7 @@ async function newIngredient(event) {
         return;
     }
 
-    if (!confirm("Add this ingredient to the dish?")) { // Ask for deleting confirmation
+    if (!confirm("Add this ingredient to the dish?")) {
         alert("Element was not added to the dish")
         return;
     }
@@ -163,8 +160,7 @@ async function newIngredient(event) {
     const formData = new FormData(form);
 
     try {
-        //Load the data from the form with post
-        const response = await fetch(form.action, { //form.action represents the url in action on the form
+        const response = await fetch(form.action, {
             method: 'POST',
             body: new URLSearchParams(formData)
         });
@@ -214,7 +210,7 @@ async function cancelNewIngredient() {
 
 async function deleteIngredient(id, ingredientName) {
 
-    if (!confirm("Remove this ingredient from the dish?")) { // Ask for deleting confirmation
+    if (!confirm("Remove this ingredient from the dish?")) {
         return;
     }
 
@@ -224,7 +220,7 @@ async function deleteIngredient(id, ingredientName) {
     try {
 
         const url = `/delete_dish_ingredient/${id}?name=${ingredientName}`;
-        const response = await fetch(url, { method: 'POST' }); // The navegator can anticipate get requests, so it's safer to use a post method even if it's not a form
+        const response = await fetch(url, { method: 'POST' });
 
         if (response.ok) {
             document.getElementById(`ingredient-list-${ingredientName}`).remove();

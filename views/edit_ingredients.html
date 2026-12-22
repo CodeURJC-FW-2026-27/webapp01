@@ -18,7 +18,6 @@
 <body>
     {{> headermenus}}
 
-    <!-- Spinner -->
     <div id="dish-spinner" class="position-fixed top-0 start-0 w-100 h-100" style="z-index: 2000;" hidden>
         <div class="position-absolute top-50 start-50 translate-middle text-center">
             <div class="spinner-border text-primary" aria-hidden="true"></div>
@@ -35,10 +34,8 @@
                             <span class="section-heading-lower text-decoration-soft-underline">Edit Ingredient</span>
                         </h2>
 
-                        <!-- Formulario apuntando a la ruta de edición con POST -->
                         <form onsubmit="editIngredient(event)" class="ingredient-form" action="/edit_dish_ingredient/{{dishId}}" method="POST" novalidate>
 
-                            <!-- Input oculto para recordar el nombre original del ingrediente -->
                             <input type="hidden" name="oldName" value="{{oldName}}">
 
                             <label for="ingredientName" class="form-label text-start d-block">Enter Ingredient
@@ -111,7 +108,6 @@
         </div>
     </div>
 
-    <!-- Sección decorativa inferior (la misma de Chibi Tonio) -->
     <section class="page-section">
         <div class="container">
             <div class="about-heading-content">

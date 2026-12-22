@@ -4,12 +4,10 @@ document.addEventListener('DOMContentLoaded', () => {
    const loadMoreElement = document.getElementById('loadMoreElement');
    const dishesElements = document.getElementById('dishes');
    const loadingSpinner = document.getElementById('loadingSpinner');
-   // Flag to prevent multiple simultaneous fetch requests
    let isLoading = false;
 
 
    const observer = new IntersectionObserver(async ([entry]) => {
-      // If the loadMoreElement is not intersecting or if a fetch request is already in progress, do nothing
       if (!entry.isIntersecting || isLoading) {
          return;
       }
@@ -19,9 +17,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const searchTerm = document.getElementById('searchTerm')?.value || '';
       const filter = category || searchTerm;
 
-      //Just append each param like is a URL behind the ? and separate each param with &. The value of each param is the value of the variable we have defined before
       const params = new URLSearchParams({
-         page: String(page), //Int to String because URLSearchParams only accepts strings
+         page: String(page),
          filter
       });
       
@@ -33,7 +30,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
          const hasMore = await responseHasMore.json();
 
-         // Stop observing if there are no more dishes to load
          if (!hasMore) {
             observer.unobserve(loadMoreElement); 
             return;
@@ -47,7 +43,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
          const dishesHTML = await responseDishes.text();
          dishesElements.innerHTML += dishesHTML;
-         //When all is finish page++ to load the next page when the user scrolls down again
          page++;
 
       } catch (error) {

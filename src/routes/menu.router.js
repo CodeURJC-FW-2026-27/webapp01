@@ -20,7 +20,6 @@ router.get('/', async (req, res) =>{
 });
 
 router.get('/categoryFilter', async (req, res) => {
-    // Validate the category query parameter
     if(typeof req.query.category !== 'string' || req.query.category.trim() === ''){
         return res.status(400).render('error', {
             errorMessage: 'Category filter is missing or invalid.'
@@ -39,7 +38,6 @@ router.get('/categoryFilter', async (req, res) => {
 
 
 router.get('/nameFilter', async (req, res) => {
-       // Validate the search term from the request body
     const searchTerm = typeof req.query.searchTerm === 'string'
         ? req.query.searchTerm
         : '';
@@ -54,7 +52,6 @@ router.get('/nameFilter', async (req, res) => {
             categories: getMenuCategories()
         });
    } else {
-        // If the search term is empty, redirect to the home page or render an error message
         res.redirect('/#menu');
     }
 
