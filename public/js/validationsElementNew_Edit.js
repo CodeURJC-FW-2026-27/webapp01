@@ -1,223 +1,178 @@
 
+function showDishServerErrors(responseData) {
+    const errorMessages = [
+        responseData.nameError,
+        responseData.healingPropertiesError,
+        responseData.typeOfMealError,
+        responseData.chefError,
+        responseData.foodCriticReviewError,
+        responseData.dishPriceError,
+        responseData.descriptionError,
+        responseData.imageError,
+        responseData.dishErrorMessage,
+        responseData.error
+    ].filter(message => typeof message === "string" && message.trim() !== "");
+
+    const errorList = document.getElementById("dishServerErrors");
+    errorList.replaceChildren();
+
+    if (errorMessages.length === 0) {
+        errorMessages.push("The server could not process the form.");
+    }
+
+    errorMessages.forEach(message => {
+        const item = document.createElement("li");
+        item.textContent = message;
+        errorList.appendChild(item);
+    });
+
+    bootstrap.Modal.getOrCreateInstance(
+        document.getElementById("dishServerErrorModal")
+    ).show();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-    var formulario = document.getElementById("productForm");
-    formulario.addEventListener('submit', async (event) => {//Careful with the async
+    const formulario = document.getElementById("productForm");
+    const nameInput = document.getElementById("newdishName");
+    const imageInput = document.getElementById("newDishImage");
+
+    nameInput.addEventListener("input", () => {
+        nameInput.setCustomValidity("");
+        nameInput.classList.remove("is-invalid");
+    });
+    imageInput.addEventListener("change", () => {
+        imageInput.classList.remove("is-invalid");
+    });
+
+    formulario.addEventListener('submit', async (event) => {
         event.preventDefault();
+        formulario.classList.add("was-validated");
 
-        const formData = new FormData(event.target);
-        let errorFlag = false;
-        let dialogMessage = "";
-        //------------------------
-        //Form values:
-        let infoName = document.getElementById("newdishName")?.value.trim();
-        let infoHealingProperties = document.getElementById("newdishHealingProperties").value.trim();
-        let infoTypeOfMeal = document.getElementById("newdishTypeofmeal").value.trim();
-        let infoChef = document.getElementById("newdishChef").value.trim();
-        let infoFoodCriticReview = document.getElementById("newdishReview").value.trim();
-
-        let infoFoodCriticReviewNumber = parseFloat(infoFoodCriticReview);
-        let infoDishPrice = document.getElementById("newdishPrice").value.trim();
-
-        let infoDishPriceNumber = parseFloat(infoDishPrice);
-        let infoDishDescription = document.getElementById("newdishDescription").value.trim();
-
-
-        //--------------------
-        //Form ErrorLabels: (d-none is the class that hides the error labels)
-        let errorName = document.getElementById("newDishNameErrorLabel");
-        errorName.classList.replace("d-block", "d-none");
-
-        let errorHealingProperties = document.getElementById("newdishHealingPropertiesErrorLabel");
-        errorHealingProperties.classList.replace("d-block", "d-none");
-
-        let errorTypeOfMeal = document.getElementById("newdishTypeofmealErrorLabel");
-        errorTypeOfMeal.classList.replace("d-block", "d-none");
-
-        let errorChef = document.getElementById("newdishChefErrorLabel");
-        errorChef.classList.replace("d-block", "d-none");
-
-        let errorDishReview = document.getElementById("newdishReviewErrorLabel");
-        errorDishReview.classList.replace("d-block", "d-none");
-
-        let errorDishPrice = document.getElementById("newdishPriceErrorLabel");
-        errorDishPrice.classList.replace("d-block", "d-none");
-
-        let errorDescription = document.getElementById("newdishDescriptionErrorLabel");
-        errorDescription.classList.replace("d-block", "d-none");
-
-        let errorImage = document.getElementById("newdishImageErrorLabel");
-        errorImage.classList.replace("d-block", "d-none");
-        //----------------------
-
-
-        if (!infoName) {
-            errorFlag = true;
-            errorName.innerHTML = "This cannot be empty!";
-            errorName.classList.replace("d-none", "d-block");
-            // errorName.hidden=false;
-        } else if (infoName[0].toUpperCase() !== infoName[0]) {
-            errorFlag = true;
-            errorName.innerHTML = "The first letter must be a capital letter!";
-            errorName.classList.replace("d-none", "d-block");
-
-            dialogMessage += "The first letter of the name must be a capital letter!\n";
-        }
-        if (!infoHealingProperties) {
-            errorFlag = true;
-            errorHealingProperties.innerHTML = "This cannot be empty!";
-            errorHealingProperties.classList.replace("d-none", "d-block");
-
-            dialogMessage += "You cant skip the Healing Properties!\n";
-        }
-
-        if (!infoTypeOfMeal) {
-            errorFlag = true;
-            errorTypeOfMeal.innerHTML = "This must be selected!";
-            errorTypeOfMeal.classList.replace("d-none", "d-block");
-
-            dialogMessage += "The type of meal must be selected!\n";
-        }
-        if (!infoChef) {
-            errorFlag = true;
-            errorChef.innerHTML = "This must be selected!";
-            errorChef.classList.replace("d-none", "d-block");
-
-            dialogMessage += "The chef must be selected!\n";
-        }
-
-        if (!infoFoodCriticReview) {
-            errorFlag = true;
-            errorDishReview.innerHTML = "This cannot be empty";
-            errorDishReview.classList.replace("d-none", "d-block");
-            dialogMessage += "The food critic review can't be empty!\n";
-        } else if (!Number.isFinite(infoFoodCriticReviewNumber) || infoFoodCriticReviewNumber < 0 || infoFoodCriticReviewNumber > 5) {
-            errorFlag = true;
-            errorDishReview.innerHTML = "The review must be between 0 and 5";
-            errorDishReview.classList.replace("d-none", "d-block");
-
-            dialogMessage += "The review must be between 0 and 5!\n";
-        }
-
-
-        if (!infoDishPrice) {
-            errorFlag = true;
-            errorDishPrice.innerHTML = "This cannot be empty";
-            errorDishPrice.classList.replace("d-none", "d-block");
-            dialogMessage += "The dish price can't be empty!\n";
-        } else if (!Number.isFinite(infoDishPriceNumber) || infoDishPriceNumber < 0 || infoDishPriceNumber > 1000) {
-            errorFlag = true;
-            errorDishPrice.innerHTML = "The price must be between 0 and 1000, with at most two decimal places";
-            errorDishPrice.classList.replace("d-none", "d-block");
-            dialogMessage += "The price must be between 0 and 1000, with at most two decimal places\n";
-        }
-
-        if (!infoDishDescription) {
-            errorFlag = true;
-            errorDescription.innerHTML = "This cannot be empty";
-            errorDescription.classList.replace("d-none", "d-block");
-            dialogMessage += "The description can't be empty!\n";
-        }
-
-        // Check whether this form can use an existing image or needs a new file.
+        const nameFeedback = document.getElementById("newDishNameErrorLabel");
+        const imageFeedback = document.getElementById("newdishImageErrorLabel");
         const typeForm = document.getElementById("formMode").getAttribute("value");
         const hasSavedImage = Boolean(document.getElementById("previous-image")?.getAttribute("value"));
-        // The edit form sets this flag when its image preview is cleared with the X.
         const imageCleared = document.getElementById("imageCleared")?.value === "true";
-        // Require a file unless edit mode still has its saved image intact.
-        if (!document.getElementById("newDishImage").files.length && !(typeForm === "edit" && hasSavedImage && !imageCleared)) {
-            errorFlag = true;
-            errorImage.innerHTML = "Please select an image";
-            errorImage.classList.replace("d-none", "d-block");
-            dialogMessage += "Select an image!\n";
+        const formData = new FormData(formulario);
+
+        nameInput.setCustomValidity("");
+        nameInput.classList.remove("is-invalid");
+        imageInput.classList.remove("is-invalid");
+
+        const imageIsMissing = !imageInput.files.length &&
+            !(typeForm === "edit" && hasSavedImage && !imageCleared);
+        const formIsInvalid = !formulario.checkValidity();
+        const nameIsMissing = !nameInput.value.trim();
+
+        if (imageIsMissing) {
+            imageInput.classList.add("is-invalid");
+            imageFeedback.textContent = "Please select an image.";
         }
 
-        if (!errorFlag) {
+        if (nameIsMissing) {
+            nameInput.classList.add("is-invalid");
+            nameFeedback.textContent = "Enter a dish name.";
+        }
 
-            let endpoint = "/new_dish";
-            let confirmMessage = "¿Seguro que quieres realizar la accion?";
-            let finishMessage = "Accion realizada correctamente";
-            
-            if (typeForm === "edit") {
-                confirmMessage = "¿Seguro que quieres editar el plato?";
-                finishMessage = "Plato editado correctamente!"
-                endpoint = `/edit_dish/${document.getElementById("dishId").getAttribute("value")}`;
-            } else {
-                confirmMessage = "¿Seguro que quieres añadir el nuevo plato?";
-                finishMessage = "Plato insertado correctamente!";
-                endpoint = "/new_dish";
-            }
+        if (formIsInvalid || nameIsMissing || imageIsMissing) {
+            return;
+        }
 
-            const confirm = window.confirm(confirmMessage);
-            if (confirm) {
-                document.getElementById("dish-spinner").hidden = false;
-                const response = await fetch(endpoint, {
-                    method: "POST",
-                    body: formData
-                });
+        const validationData = new URLSearchParams({
+            newdishName: nameInput.value,
+            dishId: typeForm === "edit" ? document.getElementById("dishId").getAttribute("value") : ''
+        });
+        const validationResponse = await fetch("/dish-validations", {
+            method: "POST",
+            body: validationData
+        });
+        const validationResult = await validationResponse.json();
+
+        if (!validationResponse.ok) {
+            console.error("Dish validation failed on the server:", validationResult);
+            showDishServerErrors(validationResult);
+            return;
+        }
+
+        if (validationResult.nameError) {
+            nameInput.setCustomValidity(validationResult.nameError);
+            nameInput.classList.add("is-invalid");
+            nameFeedback.textContent = validationResult.nameError;
+            showDishServerErrors(validationResult);
+            return;
+        }
+
+        const confirmMessage = typeForm === "edit"
+            ? "¿Seguro que quieres editar el plato?"
+            : "¿Seguro que quieres añadir el nuevo plato?";
+        const finishMessage = typeForm === "edit"
+            ? "Plato editado correctamente!"
+            : "Plato insertado correctamente!";
+        const endpoint = typeForm === "edit"
+            ? `/edit_dish/${document.getElementById("dishId").getAttribute("value")}`
+            : "/new_dish";
+
+        const confirm = window.confirm(confirmMessage);
+        if (confirm) {
+            document.getElementById("dish-spinner").hidden = false;
+            const response = await fetch(endpoint, {
+                method: "POST",
+                body: formData
+            });
 
 
-                var dishData = await response.json();
-                console.log(dishData);
-                console.log(response.status);
-                console.log(response.ok);
+            const dishData = await response.json();
+            console.log(dishData);
+            console.log(response.status);
+            console.log(response.ok);
 
-                //To remove the pending image (on the pending folder) if the dish was created successfully
-                if (response.ok) {
-                    console.log("DishErrorMessage: " + dishData.dishErrorMessage);
+            //To remove the pending image (on the pending folder) if the dish was created successfully
+            if (response.ok) {
+                console.log("DishErrorMessage: " + dishData.dishErrorMessage);
 
-                    // Remove the previous upload only when a replacement was sent.
-                    if (typeForm === "edit" && document.getElementById("newDishImage").files.length) {
+                // Remove the previous upload only when a replacement was sent.
+                if (typeForm === "edit" && imageInput.files.length) {
 
-                        const imageFileName = document.getElementById('previous-image')?.getAttribute('value') || '';
-                        if(imageFileName){
-                         const cleanupUploadResponse = await fetch(`/remove-previous-upload-image?imageFileName=${imageFileName}`);
-                         if (!cleanupUploadResponse.ok) {
+                    const imageFileName = document.getElementById('previous-image')?.getAttribute('value') || '';
+                    if (imageFileName) {
+                        const cleanupUploadResponse = await fetch(`/remove-previous-upload-image?imageFileName=${imageFileName}`);
+                        if (!cleanupUploadResponse.ok) {
                             console.error('Could not remove upload images.');
                         }
-                        } else {
-                             console.error('The previous image name couldnot be found');
-                        } 
-                    }     
-
-                    const cleanupPendindResponse = await fetch('/remove-pending-image');
-                    if (!cleanupPendindResponse.ok) {
-                        console.error('Could not remove pending images.');
+                    } else {
+                        console.error('The previous image name couldnot be found');
                     }
-
-                    alert(finishMessage);
-                    //Relocates to INDEX if everything's ok from ajax (No need to touch router for this)
-                    // window.location.href = "/";
-                    if (typeForm === "edit") {
-                        const editedDishId = document.getElementById("dishId").getAttribute("value");
-                        window.location.href = `/show_dish?dishId=${editedDishId}`;
-                    }else{
-                        let responseLastId = await fetch('/new_dish/toEdit', {
-                            method: "POST",
-                            body: formData
-                        });
-                        const data = await responseLastId.json();
-
-                        if (responseLastId.ok) {
-                            window.location.href = `/show_dish?dishId=${data.newId}`;
-                        } else {
-                            document.getElementById("dish-spinner").hidden = true;
-                            alert("Error al redirigir al plato creado");
-                        }
-                    }
-
-
-                } else {
-                    document.getElementById("dish-spinner").hidden = true;
-                    if (dishData.dishErrorMessage !== '') {
-                        errorName.innerHTML = 'This dish name already exists!';
-                        errorName.classList.replace("d-none", "d-block"); }  
                 }
+
+                const cleanupPendindResponse = await fetch('/remove-pending-image');
+                if (!cleanupPendindResponse.ok) {
+                    console.error('Could not remove pending images.');
+                }
+
+                alert(finishMessage);
+                if (typeForm === "edit") {
+                    const editedDishId = document.getElementById("dishId").getAttribute("value");
+                    window.location.href = `/show_dish?dishId=${editedDishId}`;
+                } else {
+                    const responseLastId = await fetch('/new_dish/toEdit', {
+                        method: "POST",
+                        body: formData
+                    });
+                    const data = await responseLastId.json();
+
+                    if (responseLastId.ok) {
+                        window.location.href = `/show_dish?dishId=${data.newId}`;
+                    } else {
+                        document.getElementById("dish-spinner").hidden = true;
+                        alert("Error al redirigir al plato creado");
+                    }
+                }
+            } else {
+                document.getElementById("dish-spinner").hidden = true;
+                console.error("Dish save failed on the server:", dishData);
+                showDishServerErrors(dishData);
             }
-
-        } else {
-            alert(dialogMessage);
         }
-
     });
 
 });

@@ -50,63 +50,76 @@
                             <div id="formMode" value="new" hidden></div>
                             
                             <label for="newdishName" class="form-label text-start d-block">Enter Dish Name</label>
-                            <input type="text" class="form-control mb-3" name="newdishName" id="newdishName"
-                                value="{{dish.name}}" required placeholder="Be creative!">
-                            <!-- Healing properties!, Dish description!, Type of meal!, Chef!, Food critic review!, Price ....-->
-                              <label for="newdishReview" id="newDishNameErrorLabel" class="form-label text-start d-none" style="color: red;">ERROR</label>
+                            <div class="mb-3">
+                                <input type="text" class="form-control" name="newdishName" id="newdishName"
+                                    value="{{dish.name}}" required placeholder="Be creative!">
+                                <div id="newDishNameErrorLabel" class="invalid-feedback text-start">Enter a dish name.</div>
+                            </div>
 
                             <label for="newdishHealingProperties" class="form-label text-start d-block">Enter Dish
                                 Healing Properties</label>
-                            <input type="text" class="form-control mb-3" name="newdishHealingProperties"
-                                placeholder="Remember to be specific" id="newdishHealingProperties"
-                                value="{{dish.healingProperties}}" required>
-                             <label for="newdishReview" id="newdishHealingPropertiesErrorLabel" class="form-label text-start d-none" style="color: red;">ERROR</label>
+                            <div class="mb-3">
+                                <input type="text" class="form-control" name="newdishHealingProperties"
+                                    placeholder="Remember to be specific" id="newdishHealingProperties"
+                                    value="{{dish.healingProperties}}" required>
+                                <div class="invalid-feedback text-start">Enter the healing properties.</div>
+                            </div>
 
                             <label for="newdishTypeofmeal" class="form-label text-start d-block">Type of Meal</label>
-                            <select aria-required="true" name="newdishTypeofmeal" id="newdishTypeofmeal"
-                                data-selected="{{dish.typeOfMeal}}" required class="form-select mb-3">
-                                <option value="" {{^hasFormValues}}disabled selected{{/hasFormValues}}>--Selecciona--
-                                </option>
-                                <option value="Starters">Starters</option>
-                                <option value="Desserts">Breakfast/Dessert</option>
-                                <option value="Drinks">Drinks</option>
-                                <option value="Main Courses">Main courses</option>
-                                <option value="Side Dishes">Side dishes</option>
-                            </select>
-                             <label for="newdishReview" id="newdishTypeofmealErrorLabel" class="form-label text-start d-none" style="color: red;">ERROR</label>
+                            <div class="mb-3">
+                                <select aria-required="true" name="newdishTypeofmeal" id="newdishTypeofmeal"
+                                    data-selected="{{dish.typeOfMeal}}" required class="form-select">
+                                    <option value="" {{^hasFormValues}}disabled selected{{/hasFormValues}}>--Selecciona--
+                                    </option>
+                                    <option value="Starters">Starters</option>
+                                    <option value="Desserts">Breakfast/Dessert</option>
+                                    <option value="Drinks">Drinks</option>
+                                    <option value="Main Courses">Main courses</option>
+                                    <option value="Side Dishes">Side dishes</option>
+                                </select>
+                                <div class="invalid-feedback text-start">Select a type of meal.</div>
+                            </div>
 
                             <label for="newdishChef" class="form-label text-start d-block">Chef</label>
-                            <select name="newdishChef" id="newdishChef" data-selected="{{dish.chef}}" required
-                                class="form-select mb-3">
-                                <option value="" {{^hasFormValues}}disabled selected{{/hasFormValues}}>--Selecciona--
-                                </option>
-                                <option value="Tonio Trussardi">Tonio Trussardi</option>
-                                <option value="Joestar Giovanna">Joestar Giovanna</option>
-                                <option value="Bruno Bucciarati">Bruno Bucciarati</option>
-                                <option value="Gio-Gio Gourmand">Gio-Gio Gourmand</option>
-                                <option value="Brando d'Abruzzo">Brando d'Abruzzo</option>
-                                <option value="Ciocolata Sorbett">Ciocolata Sorbett</option>
-                            </select>
-                             <label for="newdishReview" id="newdishChefErrorLabel" class="form-label text-start d-none" style="color: red;">ERROR</label>
+                            <div class="mb-3">
+                               <select name="newdishChef" id="newdishChef" data-selected="{{dish.chef}}" required
+                                   class="form-select">
+                                   <option value="" {{^hasFormValues}}disabled selected{{/hasFormValues}}>--Selecciona--
+                                   </option>
+                                   <option value="Tonio Trussardi">Tonio Trussardi</option>
+                                   <option value="Joestar Giovanna">Joestar Giovanna</option>
+                                   <option value="Bruno Bucciarati">Bruno Bucciarati</option>
+                                   <option value="Gio-Gio Gourmand">Gio-Gio Gourmand</option>
+                                   <option value="Brando d'Abruzzo">Brando d'Abruzzo</option>
+                                   <option value="Ciocolata Sorbett">Ciocolata Sorbett</option>
+                               </select>
+                               <div class="invalid-feedback text-start">Select a chef.</div>
+                            </div>
 
                             <label for="newdishReview" class="form-label text-start d-block">Food Critic
                                 Review</label>
-                            <input type="number" name="newdishReview" id="newdishReview" step="0.1" min="0" max="5"
-                                class="form-control mb-3" value="{{dish.foodCriticReview}}">
-                            <label for="newdishReview" id="newdishReviewErrorLabel" class="form-label text-start d-none" style="color: red;">ERROR</label>
+                            <div class="mb-3">
+                                <input type="number" name="newdishReview" id="newdishReview" step="0.1" min="0" max="5"
+                                    class="form-control" value="{{dish.foodCriticReview}}" required>
+                                <div class="invalid-feedback text-start">Enter a review between 0 and 5.</div>
+                            </div>
 
 
 
                             <label for="newdishPrice" class="form-label text-start d-block">Dish Price</label>
-                            <input type="number" class="form-control mb-3" name="newdishPrice" step="1"
-                                id="newdishPrice" min="0" max="1000" value="{{dish.price}}" required>
-                                 <label for="newdishReview" id="newdishPriceErrorLabel" class="form-label text-start d-none" style="color: red;">ERROR</label>
+                            <div class="mb-3">
+                                <input type="number" class="form-control" name="newdishPrice" step="1"
+                                    id="newdishPrice" min="0" max="1000" value="{{dish.price}}" required>
+                                <div class="invalid-feedback text-start">Enter a price between 0 and 1000, with up to two decimal places.</div>
+                            </div>
 
                             <label for="newdishDescription" class="form-label text-start d-block">Enter Dish
                                 Description</label>
-                            <textarea class="form-control mb-3" name="newdishDescription" id="newdishDescription"
-                                placeholder="Tell us about your dish!" required>{{dish.dishDescription}}</textarea>
-                                 <label for="newdishReview" id="newdishDescriptionErrorLabel" class="form-label text-start d-none" style="color: red;">ERROR</label>
+                            <div class="mb-3">
+                                <textarea class="form-control" name="newdishDescription" id="newdishDescription"
+                                    placeholder="Tell us about your dish!" minlength="5" maxlength="30" required>{{dish.dishDescription}}</textarea>
+                                <div class="invalid-feedback text-start">Enter a description between 5 and 30 characters.</div>
+                            </div>
 
 
                             <label for="newDishImage" class="form-label text-start d-block">Dish Image</label>
@@ -115,8 +128,8 @@
                                 <p class="mb-2">Drag an image here or choose a file</p>
                                 <input type="file" name="newdishImage" id="newDishImage" accept=".jpg, .jpeg,image/jpeg"
                                     class="form-control" required>
+                                <div id="newdishImageErrorLabel" class="invalid-feedback text-start">Please select an image.</div>
                             </div>
-                                 <label for="newDishImage" id="newdishImageErrorLabel" class="form-label text-start d-none" style="color: red;">ERROR</label>
                             <div class="d-flex align-items-start gap-3 mb-4 pb-2">
                                 <span class="form-label text-start d-block">Preview:</span>
                                 <label class="fw-normal" id="notImageSelected">There isn't any image selected</label>
@@ -142,6 +155,24 @@
             </div>
         </div>
     </section>
+
+    <div class="modal fade" id="dishServerErrorModal" tabindex="-1" aria-labelledby="dishServerErrorTitle" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="dishServerErrorTitle">Error processing the dish</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>The server returned the following error(s):</p>
+                    <ul id="dishServerErrors" class="mb-0"></ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <section class="page-section">
         <div class="container">

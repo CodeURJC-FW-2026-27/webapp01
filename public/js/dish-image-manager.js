@@ -23,9 +23,6 @@ async function changePrewiewImage() {
     const imageFile = imageInput.files[0];
     // This image element displays the uploaded file's temporary preview.
     const preview = document.getElementById('dishImagePreview');
-    // This label displays image validation or upload errors.
-    const errorImage = document.getElementById('newdishImageErrorLabel');
-
     if (imageInput.files && imageFile) {
         const formData = new FormData();
         formData.append('dishImage', imageFile);
@@ -44,7 +41,7 @@ async function changePrewiewImage() {
             // This flag lets edit validation distinguish a cleared image from the saved one.
             const imageCleared = document.getElementById('imageCleared');
             if (imageCleared) imageCleared.value = 'false';
-            errorImage.hidden = true;
+            imageInput.classList.remove('is-invalid');
             previewContainer.hidden = false;
             emptyMessage.hidden = true;
         } else {

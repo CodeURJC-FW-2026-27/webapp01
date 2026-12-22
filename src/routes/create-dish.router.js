@@ -26,6 +26,35 @@ router.post('/new_dish/toEdit', async (req, res) => {
     res.json(idResponse);
 });
 
+router.post('/dish-validations', async (req, res) => {
+    const name = typeof req.body.newdishName === 'string'
+        ? req.body.newdishName.trim()
+        : '';
+    const dishId = typeof req.body.dishId === 'string' ? req.body.dishId : '';
+
+    if (name && name[0] !== name[0].toUpperCase()) {
+        return res.json({ nameError: 'The first letter of the dish name must be uppercase.' });
+    }
+
+    try {
+        const dishes = await board.getPosts();
+        const dishExists = dishes.some(dish =>
+            dish._id.toString() !== dishId &&
+            typeof dish.name === 'string' &&
+            dish.name.trim().toLowerCase() === name.toLowerCase()
+        );
+
+        if (dishExists) {
+            return res.json({ nameError: 'This dish name already exists!' });
+        }
+
+        return res.json({ nameError: '' });
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({ error: 'Could not validate the dish name.' });
+    }
+});
+
 router.post('/new_dish', uploadMulter.single('newdishImage'), async (req, res) => {
     console.log("ENTRA AL SERVER");
 
@@ -73,6 +102,9 @@ router.post('/new_dish', uploadMulter.single('newdishImage'), async (req, res) =
 
     if (!description) {
         response.descriptionError = "The description cannot be empty";
+        response.errorFlag = true;
+    } else if (description.length < 5 || description.length > 30) {
+        response.descriptionError = "The description must be between 5 and 30 characters.";
         response.errorFlag = true;
     }
 

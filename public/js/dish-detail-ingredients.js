@@ -2,6 +2,25 @@
 
 let originalContent;
 
+function showIngredientServerErrors(errors) {
+    const errorList = document.getElementById("ingredientServerErrors");
+    errorList.replaceChildren();
+
+    if (errors.length === 0) {
+        return;
+    }
+
+    errors.forEach(message => {
+        const item = document.createElement("li");
+        item.textContent = message;
+        errorList.appendChild(item);
+    });
+
+    bootstrap.Modal.getOrCreateInstance(
+        document.getElementById("ingredientServerErrorModal")
+    ).show();
+}
+
 
 async function editIngredientShowForm(id, ingredientName) {
 
@@ -26,12 +45,16 @@ async function editIngredientShowForm(id, ingredientName) {
         }
         else {
             const res = await response.json();
-            alert(res.errors?.reason ?? "Ingredient couldn't be edited");
+            showIngredientServerErrors(
+                Object.values(res.errors ?? {}).filter(message => typeof message === "string")
+            );
         }
 
     } catch (error) {
+         showIngredientServerErrors(
+                Object.values(res.errors ?? {}).filter(message => typeof message === "string")
+            );
         console.error(error);
-        alert("An error has ocurred trying to reach the router or with json files.");
     };
 
 }
@@ -47,12 +70,24 @@ async function cancelEditIngredient() {
 async function editIngredient(event) {
     event.preventDefault();
 
+    const form = event.currentTarget;
+    const nameInput = document.getElementById("ingredientName");
+    const nameFeedback = document.getElementById("ingredientName_feedback");
+    nameInput.setCustomValidity("");
+    nameInput.classList.remove("is-invalid");
+    nameFeedback.textContent = "Enter an ingredient name.";
+
+    if (!form.checkValidity()) {
+        nameInput.classList.add("is-invalid");
+        nameFeedback.textContent = "Enter an ingredient name.";
+        return;
+    }
+
     if (!confirm("Save changes to this Ingredient?")) { // Ask for deleting confirmation
         alert("Ingredient was not edited")
         return;
     }
 
-    const form = event.currentTarget;
     const formData = new FormData(form);
 
     try {
@@ -79,17 +114,20 @@ async function editIngredient(event) {
             alert("Ingredient has been updated!");
         }
         else {
-
             if (res.errors?.name) {
-                alert(res.errors.name);
+                nameInput.setCustomValidity(res.errors.name);
+                nameInput.classList.add("is-invalid");
+                nameFeedback.textContent = res.errors.name;
             }
-            else {
-                alert(res.errors?.reason ?? "The Ingredient couldn't be edited.");
-            };
+            showIngredientServerErrors(
+                Object.values(res.errors ?? {}).filter(message => typeof message === "string")
+            );
         }
     } catch (error) {
+         showIngredientServerErrors(
+                Object.values(res.errors ?? {}).filter(message => typeof message === "string")
+            );
         console.error(error);
-        alert("An error has ocurred trying to reach the router or with json files.");
     }
 };
 
@@ -99,6 +137,19 @@ async function newIngredient(event) {
 
     event.preventDefault();
 
+    const form = event.currentTarget;
+    const nameInput = document.getElementById("newIngredient_name");
+    const nameFeedback = document.getElementById("newIngredient_name_feedback");
+    nameInput.setCustomValidity("");
+    nameInput.classList.remove("is-invalid");
+    nameFeedback.textContent = "Enter an ingredient name.";
+
+    if (!form.checkValidity()) {
+        nameInput.classList.add("is-invalid");
+        nameFeedback.textContent = "Enter an ingredient name.";
+        return;
+    }
+
     if (!confirm("Add this ingredient to the dish?")) { // Ask for deleting confirmation
         alert("Element was not added to the dish")
         return;
@@ -107,11 +158,6 @@ async function newIngredient(event) {
     const spinner = document.getElementById('dish-spinner');
 
     spinner.hidden = false;
-
-    const form = event.currentTarget;
-    const errorInName = document.getElementById("error_name");
-    errorInName.innerHTML = ""; // We hide the error and delete the error message
-    errorInName.style.display = "none";
 
     const formData = new FormData(form);
 
@@ -137,19 +183,20 @@ async function newIngredient(event) {
             const res = await response.json();
 
             if (res.errors?.name) {
-                alert(res.errors.name);
-                errorInName.innerHTML = res.errors.name;
-                errorInName.style.display = "block";
+                nameInput.setCustomValidity(res.errors.name);
+                nameInput.classList.add("is-invalid");
+                nameFeedback.textContent = res.errors.name;
             }
-            else {
-                alert(res.errors?.reason ?? "Ingredient couldn't be saved"); // If res.errors.reason doesn't exist, the string loads instead.
-            };
-
+            showIngredientServerErrors(
+                Object.values(res.errors ?? {}).filter(message => typeof message === "string")
+            );
         };
 
     } catch (error) {
+         showIngredientServerErrors(
+                Object.values(res.errors ?? {}).filter(message => typeof message === "string")
+            );
         console.error(error);
-        alert("An error has ocurred trying to reach the router or with json files.");
     }
 
     spinner.hidden = true;
@@ -158,10 +205,11 @@ async function newIngredient(event) {
 
 
 async function cancelNewIngredient() {
-    let errorWarningInForm = document.getElementById("error_name");
-    if (errorWarningInForm.style.display === "block") {
-        errorWarningInForm.style.display = "none";
-    };
+    const nameInput = document.getElementById("newIngredient_name");
+    const nameFeedback = document.getElementById("newIngredient_name_feedback");
+    nameInput.setCustomValidity("");
+    nameInput.classList.remove("is-invalid");
+    nameFeedback.textContent = "Enter an ingredient name.";
 };
 
 
@@ -182,11 +230,14 @@ async function deleteIngredient(id, ingredientName) {
 
         } else {
             const res = await response.json();
-            alert(res.errors?.reason ?? "Ingredient couldn't be removed");
+            showIngredientServerErrors(
+                Object.values(res.errors ?? {}).filter(message => typeof message === "string")
+            );
         };
     } catch (error) {
+         showIngredientServerErrors(
+                Object.values(res.errors ?? {}).filter(message => typeof message === "string")
+            );
         console.error(error);
-        alert("An error has ocurred trying to reach the router or with json files.");
     };
 };
-

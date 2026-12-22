@@ -63,7 +63,7 @@
       {{/categories}}
 
       <!-- input search modification in order to be able to filter by dishName-->
-      <form class="d-flex" role="search" method="GET" action="/nameFilter#menu">
+      <form class="d-flex" role="search" method="GET" action="/nameFilter#menu" novalidate>
         <input class="form-control me-2" id="searchTerm" type="search" name="searchTerm" placeholder="Buscar..." value="{{searchTerm}}">
         <button class="btn btn-primary" type="submit">Buscar</button>
       </form>

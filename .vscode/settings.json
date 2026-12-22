@@ -1,0 +1,12 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^git diff --check -- public/js/dish-detail-ingredients\\.js views/dish_detail\\.html views/edit_ingredients\\.html && node --check public/js/dish-detail-ingredients\\.js$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^node --check public/js/validationsElementNew_Edit\\.js && git diff --check -- public/js/validationsElementNew_Edit\\.js$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}
