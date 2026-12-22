@@ -90,13 +90,15 @@
             <h3 class="menu-description chef-section-title">Chef</h3>
             <p class="detail-copy healing-properties-text">{{dish.chef}}</p>
 
-            {{#dish.hasDietaryLabels}}
-            <ul class="dietary-labels p-3 d-flex flex-wrap mt-4">
-                {{#dish.dietaryLabels}}
-                <li>{{.}}</li>
-                {{/dish.dietaryLabels}}
-            </ul>
-            {{/dish.hasDietaryLabels}}
+            <div id="dish-dietary-labels">
+                {{#dish.hasDietaryLabels}}
+                <ul class="dietary-labels p-3 d-flex flex-wrap mt-4">
+                    {{#dish.dietaryLabels}}
+                    <li>{{.}}</li>
+                    {{/dish.dietaryLabels}}
+                </ul>
+                {{/dish.hasDietaryLabels}}
+            </div>
 
         </div>
 

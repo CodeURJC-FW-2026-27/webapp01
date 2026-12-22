@@ -2,6 +2,22 @@
 
 let originalContent;
 
+async function refreshDishIngredientsAndLabels(dishId) {
+    const response = await fetch(`/show_dish?dishId=${encodeURIComponent(dishId)}`);
+    if (response.ok) {
+        const updatedPage = new DOMParser().parseFromString(await response.text(), "text/html");
+        document.getElementById("ingredient-list").innerHTML =
+            updatedPage.getElementById("ingredient-list").innerHTML;
+        document.getElementById("dish-dietary-labels").innerHTML =
+            updatedPage.getElementById("dish-dietary-labels").innerHTML;
+
+    }
+    else {
+        showIngredientServerErrors(["Could not refresh the dish details."]);
+    }
+
+}
+
 function showIngredientServerErrors(errors) {
     const errorList = document.getElementById("ingredientServerErrors");
     errorList.replaceChildren();
@@ -62,6 +78,9 @@ async function editIngredientShowForm(id, ingredientName) {
 async function cancelEditIngredient() {
     const actualContent = document.getElementsByTagName("html")[0];
     actualContent.innerHTML = originalContent;
+
+    const spinner = document.getElementById('dish-spinner');
+    spinner.hidden = true;
 };
 
 
@@ -168,10 +187,7 @@ async function newIngredient(event) {
 
         if (response.ok) {
             alert("New Ingredient has been saved!");
-
-            const list = document.getElementById("ingredient-list");
-
-            list.innerHTML = await response.text();
+            await refreshDishIngredientsAndLabels(form.action.split("/").pop());
 
             form.reset();
 
@@ -223,7 +239,7 @@ async function deleteIngredient(id, ingredientName) {
         const response = await fetch(url, { method: 'POST' });
 
         if (response.ok) {
-            document.getElementById(`ingredient-list-${ingredientName}`).remove();
+            await refreshDishIngredientsAndLabels(id);
             alert("Ingredient has been deleted.");
 
         } else {
