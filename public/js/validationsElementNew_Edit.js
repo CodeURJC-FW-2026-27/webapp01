@@ -116,11 +116,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const confirmMessage = typeForm === "edit"
-            ? "¿Seguro que quieres editar el plato?"
-            : "¿Seguro que quieres añadir el nuevo plato?";
+            ? "Do you want to edit the dish?"
+            : "¿Do youy want to add the new dish?";
         const finishMessage = typeForm === "edit"
-            ? "Plato editado correctamente!"
-            : "Plato insertado correctamente!";
+            ? "Dish edited succesfully!"
+            : "Dish inserted succesfully!";
         const endpoint = typeForm === "edit"
             ? `/edit_dish/${document.getElementById("dishId").getAttribute("value")}`
             : "/new_dish";
@@ -181,7 +181,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     window.location.href = `/show_dish?dishId=${data.newId}`;
                 } else {
                     spinner.hidden = true;
-                    alert("Error al redirigir al plato creado");
+                    alert("Error redirecting to the new dish.");
                 }
             }
         } catch (error) {
